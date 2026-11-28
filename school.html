@@ -119,14 +119,14 @@ canvas{max-height:260px}
     <div class="tabs"><button class="tab on" id="t-login" onclick="authTab('login')">🔐 تسجيل الدخول</button><button class="tab" id="t-reg" onclick="authTab('reg')">📝 تسجيل معلم جديد</button></div>
     <div id="auth-msg"></div>
     <form id="f-login" onsubmit="login(event)">
-      <div class="f"><label>البريد الرسمي أو اسم المستخدم</label><input id="l-user" dir="ltr" placeholder="t286020801426@moe.edu.kw" required autocomplete="username"></div>
+      <div class="f"><label>البريد الرسمي أو اسم المستخدم</label><input id="l-user" dir="ltr" placeholder="txxxxxxxxxxxx@moe.edu.kw" required autocomplete="username"></div>
       <div class="f"><label>كلمة المرور</label><input id="l-pass" type="password" required autocomplete="current-password"></div>
       <button class="btn" style="width:100%">دخول</button>
     </form>
     <form id="f-reg" class="hidden" onsubmit="register(event)">
       <div class="f"><label>اسم المعلم</label><input id="r-name" required placeholder="الاسم الثلاثي"></div>
       <div class="f"><label>القسم</label><input id="r-dept" required placeholder="مثال: قسم الحاسوب"></div>
-      <div class="f"><label>بريد وزارة التربية الرسمي</label><input id="r-email" dir="ltr" required placeholder="t286020801426@moe.edu.kw" autocomplete="username"></div>
+      <div class="f"><label>بريد وزارة التربية الرسمي</label><input id="r-email" dir="ltr" required placeholder="txxxxxxxxxxxx@moe.edu.kw" autocomplete="username"></div>
       <div class="f"><label>كلمة المرور (6 أحرف فأكثر)</label><input id="r-pass" type="password" required minlength="6" autocomplete="new-password"></div>
       <button class="btn gold" style="width:100%">إنشاء الحساب</button>
       <p class="small mt">سيصلك رمز تفعيل على بريد الوزارة للتأكد من أنك معلم. بعد التفعيل:</p>
