@@ -167,6 +167,8 @@ canvas{max-height:260px}
 <script>
 // ===================== CONFIG =====================
 const API_URL = "https://falduwairi-school.a-alabdulsalam86.workers.dev";
+// false = login only (before launch): the "register" tab is hidden. Set to true at launch.
+const REGISTRATION_OPEN = false;
 // ==================================================
 const STATUS = { present: "حاضر", absent: "غائب", excused: "غياب بعذر", sick: "مريض", field_trip: "رحلة/نشاط" };
 const WEEKS = [1,2,3,4,5,6,7,8,9,10,11,12];
@@ -188,7 +190,8 @@ const isOutside = () => USER && USER.role === "teacher" && USER.in_school === fa
 const clsByCode = code => ALLCLASSES.find(c => c.code === code) || { grade_label: code, section: "" };
 
 // ===================== AUTH =====================
-function authTab(t) { $("t-login").classList.toggle("on", t === "login"); $("t-reg").classList.toggle("on", t === "reg"); $("f-login").classList.toggle("hidden", t !== "login"); $("f-reg").classList.toggle("hidden", t !== "reg"); $("f-verify").classList.toggle("hidden", t !== "verify"); $("auth-msg").innerHTML = ""; }
+function authTab(t) { if (t === "reg" && !REGISTRATION_OPEN) t = "login";
+  $("t-login").classList.toggle("on", t === "login"); $("t-reg").classList.toggle("on", t === "reg"); $("f-login").classList.toggle("hidden", t !== "login"); $("f-reg").classList.toggle("hidden", t !== "reg"); $("f-verify").classList.toggle("hidden", t !== "verify"); $("auth-msg").innerHTML = ""; }
 let PENDING_EMAIL = "";
 function showVerify(email, msg, isErr) { PENDING_EMAIL = email; authTab("verify"); $("v-email").textContent = email; $("v-code").value = ""; $("v-code").focus(); if (msg) $("auth-msg").innerHTML = `<div class="${isErr ? "err" : "ok"}">${esc(msg)}</div>`; }
 async function verifyCode(e) {
@@ -220,6 +223,7 @@ async function register(e) {
 function logout() { TOKEN = ""; localStorage.removeItem("school_token"); location.reload(); }
 
 async function boot() {
+  if (!REGISTRATION_OPEN) { $("t-reg").remove(); $("f-reg").remove(); document.querySelector(".tabs").classList.add("hidden"); }
   try { ALLCLASSES = (await api("/classes/all")).classes; } catch (e) { $("auth-msg").innerHTML = `<div class="err">${esc(e.message)}</div>`; }
   if (TOKEN) { try { USER = (await api("/me")).user; await enter(); } catch { TOKEN = ""; localStorage.removeItem("school_token"); } }
 }
