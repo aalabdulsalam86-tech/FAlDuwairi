@@ -1,327 +1,195 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-type="software">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>عن المعلم | أ. عبدالله العبدالسلام</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عن المعلم: أ. عبدالله العبدالسلام، معلم الحاسوب في ثانوية فهد الدويري</title>
+<meta name="description" content="أ. عبدالله إبراهيم العبدالسلام، معلم الحاسوب في ثانوية فهد الدويري للبنين ومطوّر منصة مدرستي للمراجعة التفاعلية.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0b0f17">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="عن المعلم | مدرستي">
+<meta property="og:description" content="معلم الحاسوب في ثانوية فهد الدويري للبنين ومطوّر منصة مدرستي.">
+<meta property="og:image" content="https://madrisati.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-:root{--cyan:#00f5ff;--gold:#fbbf24;--purple:#c026d3;--dark:#020617;--dark2:#0f172a;--text:#f1f5f9;--muted:rgba(241,245,249,0.6);--border:rgba(0,245,255,0.15)}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:"Tajawal",sans-serif;background:var(--dark);color:var(--text);min-height:100vh;overflow-x:hidden}
-::-webkit-scrollbar{width:5px}
-::-webkit-scrollbar-track{background:var(--dark2)}
-::-webkit-scrollbar-thumb{background:rgba(0,245,255,0.3);border-radius:3px}
-
-/* Nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(2,6,23,0.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 48px;height:64px;display:flex;align-items:center;justify-content:space-between}
-.nav-logo{font-family:"Orbitron",sans-serif;font-size:14px;color:var(--cyan);letter-spacing:3px;text-shadow:0 0 20px rgba(0,245,255,0.5)}
-.nav-links{display:flex;gap:6px;list-style:none}
-.nav-links a{color:var(--muted);text-decoration:none;font-size:14px;padding:7px 16px;border-radius:8px;transition:all 0.2s}
-.nav-links a:hover{color:var(--text);background:rgba(255,255,255,0.06)}
-.nav-links a.active{color:var(--cyan);background:rgba(0,245,255,0.08)}
-
-/* Background animation canvas */
-#bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
-
-/* Page container */
-.page-container{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:100px 48px 60px}
-
-/* Hero / Header Section */
-.hero-about{text-align:center;padding:40px 20px 60px;position:relative;overflow:hidden}
-html,body{overflow-x:hidden}
-.hero-about::before{content:"";position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(0,245,255,0.08) 0%,transparent 70%);pointer-events:none;z-index:-1}
-.avatar-frame{width:180px;height:180px;border-radius:50%;border:3px solid var(--cyan);box-shadow:0 0 0 8px rgba(0,245,255,0.07),0 0 60px rgba(0,245,255,0.25);margin:0 auto 28px;animation:glowPulse 3.5s ease-in-out infinite;position:relative;overflow:hidden}
-.avatar-frame img{width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block}
-@keyframes glowPulse{0%,100%{box-shadow:0 0 0 8px rgba(0,245,255,0.07),0 0 60px rgba(0,245,255,0.25)}50%{box-shadow:0 0 0 14px rgba(0,245,255,0.04),0 0 90px rgba(0,245,255,0.35)}}
-.name{font-size:38px;font-weight:900;line-height:1.3;margin-bottom:10px;background:linear-gradient(135deg,#ffffff 0%,#b2f5ff 60%,var(--cyan) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.title-role{font-size:18px;color:var(--cyan);font-weight:600;margin-bottom:6px}
-.title-en{font-family:"Orbitron",sans-serif;font-size:11px;color:var(--muted);letter-spacing:3px;margin-bottom:10px}
-.school-name{font-size:16px;color:var(--gold);font-weight:500;margin-bottom:6px}
-.school-en{font-family:"Orbitron",sans-serif;font-size:10px;color:var(--muted);letter-spacing:2px}
-
-/* Quick stats row */
-.stats-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:40px 0 10px}
-.stat-card{background:rgba(15,23,42,0.6);border:1.5px solid var(--border);border-radius:14px;padding:18px 26px;min-width:160px;text-align:center;transition:transform 0.25s;backdrop-filter:blur(8px)}
-.stat-card:hover{transform:translateY(-3px);border-color:rgba(0,245,255,0.35)}
-.stat-value{font-family:"Orbitron",sans-serif;font-size:26px;font-weight:900;color:var(--cyan);margin-bottom:4px}
-.stat-label{font-size:12px;color:var(--muted);letter-spacing:1px}
-
-/* Section */
-.section{background:rgba(15,23,42,0.55);border:1.5px solid var(--border);border-radius:20px;padding:32px 36px;margin-bottom:26px;backdrop-filter:blur(10px);position:relative;overflow:hidden}
-.section::before{content:"";position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--purple));opacity:0.5}
-.section-header{display:flex;align-items:center;gap:14px;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.08)}
-.section-icon{font-size:32px;width:52px;height:52px;background:rgba(0,245,255,0.08);border:1.5px solid rgba(0,245,255,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.section-title-ar{font-size:22px;font-weight:900;margin-bottom:3px}
-.section-title-en{font-family:"Orbitron",sans-serif;font-size:10px;color:var(--muted);letter-spacing:2px}
-
-/* Bio section */
-.bio-text{font-size:16px;line-height:2;color:rgba(241,245,249,0.82)}
-.bio-text p{margin-bottom:14px}
-.bio-text p:last-child{margin-bottom:0}
-
-/* Credentials grid */
-.cred-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.cred-card{background:rgba(2,6,23,0.5);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:18px 20px;transition:all 0.2s}
-.cred-card:hover{border-color:rgba(0,245,255,0.25);transform:translateY(-2px)}
-.cred-icon{font-size:20px;margin-bottom:10px;display:inline-block}
-.cred-label{font-family:"Orbitron",sans-serif;font-size:10px;color:var(--muted);letter-spacing:1.5px;margin-bottom:6px}
-.cred-value{font-size:15px;font-weight:700;color:var(--text);line-height:1.5}
-.cred-detail{font-size:13px;color:var(--muted);margin-top:4px}
-
-/* Mission statement */
-.mission-quote{background:rgba(2,6,23,0.4);border:1px solid rgba(255,255,255,0.06);border-right:3px solid var(--cyan);border-radius:12px;padding:22px 26px;font-size:17px;line-height:2;color:rgba(241,245,249,0.85);font-style:italic;position:relative}
-.mission-quote::before{content:"❝";position:absolute;top:-10px;right:20px;font-size:44px;color:var(--cyan);opacity:0.3;font-family:serif}
-
-/* Acknowledgments */
-.ack-intro{text-align:center;font-size:15px;color:var(--muted);margin-bottom:26px;line-height:1.9;padding:0 10px}
-.ack-group{margin-bottom:24px}
-.ack-group:last-child{margin-bottom:0}
-.ack-group-label{display:inline-block;font-size:13px;font-weight:700;color:var(--gold);background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.25);border-radius:50px;padding:5px 18px;margin-bottom:14px}
-.ack-person{background:rgba(2,6,23,0.5);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:16px 22px;margin-bottom:10px;display:flex;align-items:center;gap:16px;transition:all 0.25s}
-.ack-person:hover{border-color:rgba(251,191,36,0.3);background:rgba(251,191,36,0.03)}
-.ack-person:last-child{margin-bottom:0}
-.ack-name{font-size:16px;font-weight:700;color:var(--text);margin-bottom:3px}
-.ack-role{font-size:13px;color:var(--muted)}
-.ack-medal{font-size:22px;opacity:0.7}
-
-/* Contact section */
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.contact-card{background:rgba(2,6,23,0.5);border:1.5px solid rgba(0,245,255,0.15);border-radius:12px;padding:18px 22px;display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text);transition:all 0.25s}
-.contact-card:hover{border-color:var(--cyan);transform:translateY(-2px);background:rgba(0,245,255,0.04)}
-.contact-icon{font-size:26px;flex-shrink:0}
-.contact-label{font-family:"Orbitron",sans-serif;font-size:10px;color:var(--muted);letter-spacing:1.5px;margin-bottom:3px}
-.contact-value{font-size:14px;font-weight:700;color:var(--cyan);word-break:break-all}
-
-/* Footer */
-footer{border-top:1px solid var(--border);padding:28px 48px;text-align:center;color:var(--muted);font-size:14px;margin-top:40px;background:rgba(2,6,23,0.6);position:relative;z-index:1}
-footer .ftxt{margin-bottom:6px}
-footer .fsub{font-family:"Orbitron",sans-serif;font-size:10px;letter-spacing:2px;opacity:0.6}
-
-/* Mobile */
-@media(max-width:768px){
-  nav{padding:0 20px}
-  .nav-links{gap:2px}
-  .nav-links a{padding:7px 10px;font-size:13px}
-  .page-container{padding:90px 20px 40px}
-  .name{font-size:28px}
-  .section{padding:24px 20px}
-  .cred-grid{grid-template-columns:1fr}
-  .contact-grid{grid-template-columns:1fr}
-  .hero-about{padding:20px 10px 40px}
-  .avatar-frame{width:150px;height:150px}
+.hero{min-height:100svh;padding:calc(var(--nav) + var(--s-7)) 0 var(--s-8);display:flex;align-items:center}
+.hero .grid{align-items:center;row-gap:var(--s-7)}
+.hero__copy{grid-column:1 / span 7;display:grid;gap:var(--s-5)}
+.hero__copy h1{font-size:var(--t-h1);font-weight:500;line-height:1.15;letter-spacing:-.015em}
+.hero__copy .lead{font-size:var(--t-lead);color:var(--muted);max-width:50ch;line-height:1.8}
+.hero__photo{grid-column:9 / span 4;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;background:var(--g-raise)}
+.hero__photo img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
+.hero .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-5);padding-top:var(--s-5);border-top:1px solid var(--line);margin-top:var(--s-3)}
+.bio .grid{row-gap:var(--s-6)}
+.bio__text{grid-column:1 / span 7;display:grid;align-content:start;gap:var(--s-4);font-size:18px;line-height:1.9}
+.bio__facts{grid-column:9 / span 4}
+.facts{border-top:1px solid var(--line)}
+.facts div{display:grid;gap:2px;padding:var(--s-4) 0;border-bottom:1px solid var(--line)}
+.facts dt{font-size:var(--t-label);font-weight:500;color:var(--muted)}
+.facts dd{margin:0;font-size:18px;font-weight:500}
+.facts dd small{display:block;font-size:var(--t-small);font-weight:400;color:var(--muted)}
+.mission{display:flex;align-items:center;min-height:70svh}
+.mission blockquote{margin:0;font-size:clamp(26px,1.6vw + 18px,40px);font-weight:500;line-height:1.6;letter-spacing:-.01em;max-width:30ch}
+.mission blockquote .muted{display:block;margin-top:var(--s-5);font-size:var(--t-small);font-weight:400;font-style:italic;letter-spacing:0}
+.thanks .grid > .card{grid-column:span 6}
+.thanks .card__text{font-size:16px}
+.contact .grid > .card{grid-column:span 6}
+.contact .card__title{direction:ltr;text-align:right;overflow-wrap:anywhere}
+@media (max-width:1023px){
+  .hero__copy{grid-column:1 / span 7}
+  .hero__photo{grid-column:9 / span 4}
+  .hero .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bio__text{grid-column:1 / -1}
+  .bio__facts{grid-column:1 / -1}
 }
-@media(max-width:640px){nav{padding:8px 12px 6px;height:auto;flex-direction:column;align-items:stretch;gap:6px}.nav-logo{text-align:center;font-size:12px;letter-spacing:2px}.nav-links{display:flex;gap:4px;overflow-x:auto;justify-content:flex-start;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.nav-links::-webkit-scrollbar{display:none}.nav-links a{font-size:13px;padding:6px 10px;white-space:nowrap;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1)}.page-container{padding:118px 16px 40px}}
+@media (max-width:767px){
+  .hero__photo{grid-column:1 / -1;order:-1;aspect-ratio:1/1;max-width:320px}
+  .hero__copy{grid-column:1 / -1}
+  .thanks .grid > .card,.contact .grid > .card{grid-column:1 / -1}
+  .mission{min-height:0}
+}
 </style>
 </head>
 <body>
-<canvas id="bg"></canvas>
+<header class="nav">
+  <div class="wrap">
+    <a class="skip-link" href="#top">انتقل إلى المحتوى</a>
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">م</span>مدرستي</a>
+    <nav class="nav__links" aria-label="القائمة الرئيسية">
+      <a href="./#gs">الصفوف</a>
+      <a href="assistant.html">المساعد الذكي</a>
+      <a href="about.html" aria-current="page">عن المعلم</a>
+      <a href="mailto:Aij86@icloud.com">تواصل</a>
+      <a class="btn btn--primary nav__sheet-cta" href="./#gs">اختر صفّك</a>
+    </nav>
+    <a class="btn btn--primary nav__cta" href="./#gs">اختر صفّك</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="فتح القائمة"><span></span></button>
+  </div>
+</header>
 
-<nav>
-  <div class="nav-logo">A · A · J</div>
-  <ul class="nav-links">
-    <li><a href="index.html">الرئيسية</a></li>
-    <li><a href="index.html" onclick="setTimeout(()=>document.getElementById('gs')?.scrollIntoView({behavior:'smooth'}),200)">الصفوف</a></li>
-    <li><a href="about.html" class="active">عن المعلم</a></li>
-    <li><a href="mailto:Aij86@icloud.com">📧 تواصل</a></li>
-  </ul>
-</nav>
+<main id="top">
 
-<div class="page-container">
-
-  <!-- HERO / HEADER -->
-  <section class="hero-about">
-    <div class="avatar-frame"><img src="profile.jpg" alt="أ. عبدالله العبدالسلام" loading="eager"></div>
-    <h1 class="name">عبدالله إبراهيم جاسم العبدالسلام</h1>
-    <div class="title-role">معلم الحاسوب</div>
-    <div class="title-en">COMPUTER SCIENCE TEACHER</div>
-    <div class="school-name">🏫 ثانوية فهد الدويري بنين</div>
-    <div class="school-en">FAHAD AL-DUWAIRI SECONDARY SCHOOL FOR BOYS</div>
-
-    <!-- Quick stats -->
-    <div class="stats-row">
-      <div class="stat-card">
-        <div class="stat-value">7+</div>
-        <div class="stat-label">سنوات خبرة</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value">٥</div>
-        <div class="stat-label">صفوف دراسية</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value">٨٨</div>
-        <div class="stat-label">لعبة مراجعة</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value">٣٠٠٠+</div>
-        <div class="stat-label">سؤال تفاعلي</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BIOGRAPHY -->
-  <section class="section">
-    <div class="section-header">
-      <div class="section-icon">📖</div>
-      <div>
-        <div class="section-title-ar">نبذة شخصية</div>
-        <div class="section-title-en">BIOGRAPHY</div>
-      </div>
-    </div>
-    <div class="bio-text">
-      <p>
-        أعمل معلمًا لمادة الحاسوب بثانوية فهد الدويري بنين، حاصلًا على درجة البكالوريوس في علوم الحاسوب من جامعة الخليج للعلوم والتكنولوجيا (GUST) عام ٢٠١٣، وأمتلك خبرة تدريسية تمتد لأكثر من سبع سنوات في التعليم الثانوي.
-      </p>
-      <p>
-        شغوف بتوظيف التقنية في خدمة العملية التعليمية وتطوير أدوات تفاعلية تساعد الطلاب على الفهم والمراجعة بأسلوب محبب وممتع، بعيدًا عن الحفظ التقليدي. وهذه المنصة التعليمية التي بين أيديكم هي ثمرة هذا التوجه، وتضم أكثر من ثلاثة آلاف سؤال تفاعلي تغطي مناهج المرحلة الثانوية كاملة.
-      </p>
-      <p>
-        أؤمن بأن دور المعلم في العصر الحديث لا يقتصر على نقل المعلومة، بل يمتد إلى إلهام الطلاب وإعدادهم لمستقبل تتشكل ملامحه بالتقنية والإبداع.
-      </p>
-    </div>
-  </section>
-
-  <!-- CREDENTIALS -->
-  <section class="section">
-    <div class="section-header">
-      <div class="section-icon">🎓</div>
-      <div>
-        <div class="section-title-ar">المؤهلات والخبرات</div>
-        <div class="section-title-en">QUALIFICATIONS &amp; EXPERIENCE</div>
-      </div>
-    </div>
-    <div class="cred-grid">
-      <div class="cred-card">
-        <div class="cred-icon">🎓</div>
-        <div class="cred-label">DEGREE</div>
-        <div class="cred-value">بكالوريوس علوم الحاسوب</div>
-        <div class="cred-detail">Bachelor of Computer Science</div>
-      </div>
-      <div class="cred-card">
-        <div class="cred-icon">🏛️</div>
-        <div class="cred-label">UNIVERSITY</div>
-        <div class="cred-value">جامعة الخليج للعلوم والتكنولوجيا</div>
-        <div class="cred-detail">Gulf University for Science &amp; Technology (GUST)</div>
-      </div>
-      <div class="cred-card">
-        <div class="cred-icon">📅</div>
-        <div class="cred-label">GRADUATION YEAR</div>
-        <div class="cred-value">٢٠١٣</div>
-        <div class="cred-detail">2013</div>
-      </div>
-      <div class="cred-card">
-        <div class="cred-icon">💼</div>
-        <div class="cred-label">EXPERIENCE</div>
-        <div class="cred-value">أكثر من ٧ سنوات في التدريس</div>
-        <div class="cred-detail">7+ years in secondary education</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- MISSION -->
-  <section class="section">
-    <div class="section-header">
-      <div class="section-icon">🎯</div>
-      <div>
-        <div class="section-title-ar">رسالتي التعليمية</div>
-        <div class="section-title-en">TEACHING PHILOSOPHY</div>
-      </div>
-    </div>
-    <div class="mission-quote">
-      رسالتي أن أُهيّئ بيئة تعليمية تشجع الطلاب على الاستكشاف والفهم، وأن أستثمر إمكانات التقنية لإعداد جيل واعٍ ومبدع قادر على مواجهة تحديات المستقبل بثقة وكفاءة.
-    </div>
-  </section>
-
-  <!-- ACKNOWLEDGMENTS -->
-  <section class="section">
-    <div class="section-header">
-      <div class="section-icon">🌟</div>
-      <div>
-        <div class="section-title-ar">كلمة شكر وتقدير</div>
-        <div class="section-title-en">ACKNOWLEDGMENTS</div>
-      </div>
-    </div>
-    <div class="ack-intro">
-      أتقدم بأسمى آيات الشكر والتقدير إلى الذين كان لهم الفضل بعد الله
-      في تهيئة البيئة المناسبة لإنجاز هذا العمل ودعمه.
-    </div>
-
-    <div class="ack-group">
-      <div class="ack-group-label">👑 تحت إشراف</div>
-      <div class="ack-person">
-        <span class="ack-medal">🎖️</span>
-        <div>
-          <div class="ack-name">الأستاذ / محمد يوسف المطوع</div>
-          <div class="ack-role">مدير ثانوية فهد الدويري بنين</div>
+<section class="hero">
+  <div class="wrap">
+    <div class="grid">
+      <div class="hero__copy" data-enter>
+        <h1>عبدالله إبراهيم جاسم العبدالسلام</h1>
+        <p class="lead">معلم الحاسوب في ثانوية فهد الدويري للبنين، ومطوّر منصة مدرستي للمراجعة التفاعلية.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="mailto:Aij86@icloud.com">راسلني على البريد</a>
+          <a class="btn btn--secondary" href="./#gs">تصفّح الصفوف</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b><bdi dir="ltr">7+</bdi></b><span>سنوات في التدريس</span></div>
+          <div class="stat"><b>٥</b><span>صفوف ومسارات</span></div>
+          <div class="stat"><b>٨٨</b><span>لعبة مراجعة</span></div>
+          <div class="stat"><b><bdi dir="ltr">٣٠٠٠+</bdi></b><span>سؤال تفاعلي</span></div>
         </div>
       </div>
+      <figure class="hero__photo" data-enter>
+        <img src="profile.jpg" alt="أ. عبدالله إبراهيم العبدالسلام" width="800" height="1000">
+      </figure>
     </div>
+  </div>
+</section>
 
-    <div class="ack-group">
-      <div class="ack-group-label">🧭 وتوجيه</div>
-      <div class="ack-person">
-        <span class="ack-medal">💎</span>
-        <div>
-          <div class="ack-name">الأستاذ / محمد ناصر القلاف</div>
-          <div class="ack-role">رئيس قسم الحاسوب</div>
-        </div>
+<section class="bio section--alt" id="bio">
+  <div class="wrap">
+    <div class="sec-head"><h2>نبذة عن المعلم</h2></div>
+    <div class="grid">
+      <div class="bio__text">
+        <p>أعمل معلمًا لمادة الحاسوب بثانوية فهد الدويري بنين، حاصلًا على درجة البكالوريوس في علوم الحاسوب من جامعة الخليج للعلوم والتكنولوجيا (GUST) عام ٢٠١٣، وأمتلك خبرة تدريسية تمتد لأكثر من سبع سنوات في التعليم الثانوي.</p>
+        <p>شغوف بتوظيف التقنية في خدمة العملية التعليمية وتطوير أدوات تفاعلية تساعد الطلاب على الفهم والمراجعة بأسلوب محبب وممتع، بعيدًا عن الحفظ التقليدي. وهذه المنصة التعليمية التي بين أيديكم هي ثمرة هذا التوجه، وتضم أكثر من ثلاثة آلاف سؤال تفاعلي تغطي مناهج المرحلة الثانوية كاملة.</p>
+        <p>أؤمن بأن دور المعلم في العصر الحديث لا يقتصر على نقل المعلومة، بل يمتد إلى إلهام الطلاب وإعدادهم لمستقبل تتشكل ملامحه بالتقنية والإبداع.</p>
+      </div>
+      <dl class="bio__facts facts">
+        <div><dt>المؤهل</dt><dd>بكالوريوس علوم الحاسوب<small class="latin">Bachelor of Computer Science</small></dd></div>
+        <div><dt>الجامعة</dt><dd>جامعة الخليج للعلوم والتكنولوجيا<small class="latin">Gulf University for Science &amp; Technology (GUST)</small></dd></div>
+        <div><dt>سنة التخرج</dt><dd>٢٠١٣</dd></div>
+        <div><dt>الخبرة</dt><dd>أكثر من ٧ سنوات في التدريس<small>في المرحلة الثانوية</small></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="mission" id="mission">
+  <div class="wrap">
+    <h2 class="label" style="margin-bottom:var(--s-5)">رسالتي التعليمية</h2>
+    <blockquote>
+      «رسالتي أن أُهيّئ بيئة تعليمية تشجع الطلاب على الاستكشاف والفهم، وأن أستثمر إمكانات التقنية لإعداد جيل واعٍ ومبدع قادر على مواجهة تحديات المستقبل بثقة وكفاءة.»
+      <span class="muted">أ. عبدالله العبدالسلام</span>
+    </blockquote>
+  </div>
+</section>
+
+<section class="thanks section--alt" id="thanks">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>شكر وتقدير</h2>
+      <p>أتقدم بأسمى آيات الشكر والتقدير إلى الذين كان لهم الفضل بعد الله في تهيئة البيئة المناسبة لإنجاز هذا العمل ودعمه.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <span class="label">تحت إشراف</span>
+        <h3 class="card__title">الأستاذ / محمد يوسف المطوع</h3>
+        <p class="card__text">مدير ثانوية فهد الدويري بنين</p>
+      </div>
+      <div class="card">
+        <span class="label">وتوجيه</span>
+        <h3 class="card__title">الأستاذ / محمد ناصر القلاف</h3>
+        <p class="card__text">رئيس قسم الحاسوب</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- CONTACT -->
-  <section class="section">
-    <div class="section-header">
-      <div class="section-icon">📬</div>
-      <div>
-        <div class="section-title-ar">تواصل معي</div>
-        <div class="section-title-en">GET IN TOUCH</div>
-      </div>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>تواصل معي</h2>
     </div>
-    <div class="contact-grid">
-      <a href="mailto:Aij86@icloud.com" class="contact-card">
-        <div class="contact-icon">📧</div>
-        <div>
-          <div class="contact-label">PERSONAL EMAIL</div>
-          <div class="contact-value">Aij86@icloud.com</div>
-        </div>
+    <div class="grid">
+      <a class="card" href="mailto:Aij86@icloud.com">
+        <span class="label">البريد الشخصي</span>
+        <span class="card__title">Aij86@icloud.com</span>
+        <span class="card__foot"><span></span><span class="card__go">أرسل رسالة<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
       </a>
-      <a href="mailto:t286020801426@moe.edu.kw" class="contact-card">
-        <div class="contact-icon">🏫</div>
-        <div>
-          <div class="contact-label">SCHOOL EMAIL</div>
-          <div class="contact-value">t286020801426@moe.edu.kw</div>
-        </div>
+      <a class="card" href="mailto:t286020801426@moe.edu.kw">
+        <span class="label">البريد المدرسي</span>
+        <span class="card__title">t286020801426@moe.edu.kw</span>
+        <span class="card__foot"><span></span><span class="card__go">أرسل رسالة<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
       </a>
     </div>
-  </section>
+  </div>
+</section>
 
-</div>
+</main>
 
-<footer>
-  <div class="ftxt">© ٢٠٢٦ أ. عبدالله إبراهيم العبدالسلام — جميع الحقوق محفوظة</div>
-  <div class="fsub">ABDULLAH AL-ABDULSALAM · COMPUTER SCIENCE EDUCATOR · KUWAIT</div>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <a class="brand" href="./"><span class="mark" aria-hidden="true">م</span>مدرستي</a>
+        <p class="footer__about">منصة مراجعة لطلاب ثانوية فهد الدويري للبنين وكل طلاب المرحلة الثانوية في الكويت.</p>
+      </div>
+      <div class="footer__cols">
+        <div><h3>المنصة</h3><ul><li><a href="./#gs">الصفوف</a></li><li><a href="assistant.html">المساعد الذكي</a></li></ul></div>
+        <div><h3>المعلم</h3><ul><li><a href="about.html">عن المعلم</a></li><li><a href="mailto:Aij86@icloud.com">البريد الإلكتروني</a></li></ul></div>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <span>© ٢٠٢٦ أ. عبدالله إبراهيم العبدالسلام. جميع الحقوق محفوظة.</span>
+      <span>معلم حاسوب، ثانوية فهد الدويري للبنين</span>
+    </div>
+  </div>
 </footer>
-
-<script>
-// Background animation — same network effect as main site
-const cv=document.getElementById('bg'),cx=cv.getContext('2d');let ns=[];
-function rsz(){cv.width=innerWidth;cv.height=innerHeight}
-function ini(){ns=Array.from({length:50},()=>{return{x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,r:Math.random()*2.5+1.2}})}
-function draw(){
-  cx.clearRect(0,0,cv.width,cv.height);
-  ns.forEach(n=>{n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>cv.width)n.vx*=-1;if(n.y<0||n.y>cv.height)n.vy*=-1});
-  for(let i=0;i<ns.length;i++)for(let j=i+1;j<ns.length;j++){
-    const dx=ns[i].x-ns[j].x,dy=ns[i].y-ns[j].y,d=Math.sqrt(dx*dx+dy*dy);
-    if(d<160){cx.beginPath();cx.moveTo(ns[i].x,ns[i].y);cx.lineTo(ns[j].x,ns[j].y);
-    cx.strokeStyle=`rgba(0,245,255,${(1-d/160)*.1})`;cx.lineWidth=.7;cx.stroke()}
-  }
-  ns.forEach(n=>{cx.beginPath();cx.arc(n.x,n.y,n.r,0,Math.PI*2);cx.fillStyle="rgba(0,245,255,0.22)";cx.fill()});
-  requestAnimationFrame(draw);
-}
-rsz();ini();draw();
-window.addEventListener("resize",()=>{rsz();ini()});
-</script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
