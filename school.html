@@ -128,9 +128,10 @@ canvas{max-height:260px}
       <div class="f"><label>القسم</label><input id="r-dept" required placeholder="مثال: قسم الحاسوب"></div>
       <div class="f"><label>بريد وزارة التربية الرسمي</label><input id="r-email" dir="ltr" required placeholder="t286020801426@moe.edu.kw" autocomplete="username"></div>
       <div class="f"><label>كلمة المرور (6 أحرف فأكثر)</label><input id="r-pass" type="password" required minlength="6" autocomplete="new-password"></div>
-      <div class="f"><label>الشعب التي تدرّسها</label><div class="cls-grid" id="r-classes"></div></div>
       <button class="btn gold" style="width:100%">إنشاء الحساب</button>
-      <p class="small mt">سيصلك رمز تفعيل على بريد الوزارة للتأكد من أنك معلم. بعد التفعيل ستتمكن من رؤية أسماء طلاب الشعب التي اخترتها وإدخال متابعتهم الأسبوعية.</p>
+      <p class="small mt">سيصلك رمز تفعيل على بريد الوزارة للتأكد من أنك معلم. بعد التفعيل:</p>
+      <p class="small">• معلمو ثانوية فهد الدويري يختارون الشعب التي يدرّسونها من قائمة المدرسة.</p>
+      <p class="small">• المعلمون من مدارس أخرى يرفعون كشف كل شعبة بصيغة PDF، فتُنشأ الشعبة مع صفحة التحليل نفسها.</p>
     </form>
     <form id="f-verify" class="hidden" onsubmit="verifyCode(event)">
       <h3 style="margin-bottom:6px">📧 تفعيل الحساب</h3>
@@ -151,11 +152,12 @@ canvas{max-height:260px}
       <h4>الإدارة</h4>
       <div class="nav">
         <button class="ni" onclick="go('teachers')">👩‍🏫 المعلمون</button>
+        <button class="ni" id="nav-staff" onclick="go('staff')">📋 قائمة معلمي المدرسة</button>
         <button class="ni" onclick="go('summary')">🏫 ملخص المدرسة</button>
       </div>
     </div>
     <h4>حسابي</h4>
-    <div class="nav"><button class="ni" onclick="editMyClasses()">⚙️ تعديل شعبي</button></div>
+    <div class="nav" id="nav-account"></div>
   </aside>
   <main class="main" id="main"></main>
 </div>
@@ -181,7 +183,8 @@ async function api(path, opt = {}) {
   if (!r.ok) throw Object.assign(new Error(d.error || ("HTTP " + r.status)), { data: d });
   return d;
 }
-const clsLabel = c => `${c.grade_label} — شعبة ${c.section}`;
+const clsLabel = c => c.owner_id ? c.grade_label : `${c.grade_label} — شعبة ${c.section}`;
+const isOutside = () => USER && USER.role === "teacher" && USER.in_school === false;
 const clsByCode = code => ALLCLASSES.find(c => c.code === code) || { grade_label: code, section: "" };
 
 // ===================== AUTH =====================
@@ -198,7 +201,7 @@ async function resendCode() {
   catch (err) { $("auth-msg").innerHTML = `<div class="err">${esc(err.message)}</div>`; }
 }
 function classCheckboxes(container, selected = []) {
-  const groups = {}; ALLCLASSES.forEach(c => (groups[c.grade_label] = groups[c.grade_label] || []).push(c));
+  const groups = {}; ALLCLASSES.filter(c => !c.owner_id).forEach(c => (groups[c.grade_label] = groups[c.grade_label] || []).push(c));
   container.innerHTML = Object.entries(groups).map(([g, arr]) => `<div class="grp">${esc(g)}</div>` + arr.map(c => `<label><input type="checkbox" value="${c.code}" ${selected.includes(c.code) ? "checked" : ""}> شعبة ${c.section}</label>`).join("")).join("");
 }
 async function login(e) {
@@ -208,7 +211,7 @@ async function login(e) {
 }
 async function register(e) {
   e.preventDefault(); $("auth-msg").innerHTML = "";
-  const classes = [...$("r-classes").querySelectorAll("input:checked")].map(i => i.value);
+  const classes = [];
   const email = $("r-email").value.trim().toLowerCase();
   if (!/^[a-z0-9._-]+@moe\.edu\.kw$/.test(email)) { $("auth-msg").innerHTML = `<div class="err">البريد يجب أن يكون بريد وزارة التربية الرسمي (…@moe.edu.kw)</div>`; return; }
   try { const d = await api("/auth/register", { method: "POST", body: { name: $("r-name").value, department: $("r-dept").value, email, password: $("r-pass").value, classes } }); showVerify(d.email, d.message); }
@@ -217,7 +220,7 @@ async function register(e) {
 function logout() { TOKEN = ""; localStorage.removeItem("school_token"); location.reload(); }
 
 async function boot() {
-  try { ALLCLASSES = (await api("/classes/all")).classes; classCheckboxes($("r-classes")); } catch (e) { $("auth-msg").innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+  try { ALLCLASSES = (await api("/classes/all")).classes; } catch (e) { $("auth-msg").innerHTML = `<div class="err">${esc(e.message)}</div>`; }
   if (TOKEN) { try { USER = (await api("/me")).user; await enter(); } catch { TOKEN = ""; localStorage.removeItem("school_token"); } }
 }
 async function enter() {
@@ -225,8 +228,22 @@ async function enter() {
   $("who").innerHTML = `<b>${esc(USER.name)}</b> · ${esc(USER.department)}${USER.role === "admin" ? " · <span style='color:var(--gold)'>مدير</span>" : ""}`;
   if (USER.role === "admin") $("admin-nav").classList.remove("hidden");
   CLASSES = (await api("/classes")).classes;
-  $("nav-classes").innerHTML = CLASSES.map(c => `<button class="ni" id="nav-${c.code}" onclick="openClass('${c.code}')"><span>${esc(clsLabel(c))}</span><span class="n">${c.n}</span></button>`).join("") || `<p class="small" style="padding:8px">لا شعب — اضغط «تعديل شعبي»</p>`;
-  if (CLASSES.length) openClass(CLASSES[0].code); else if (USER.role === "admin") go("teachers"); else $("main").innerHTML = `<div class="card">لم تختر أي شعبة بعد. استخدم «⚙️ تعديل شعبي» لاختيار الشعب التي تدرّسها.</div>`;
+  CLASSES.forEach(c => { if (!ALLCLASSES.find(a => a.code === c.code)) ALLCLASSES.push(c); });
+  const btn = c => `<button class="ni" id="nav-${c.code}" onclick="openClass('${c.code}')"><span>${esc(clsLabel(c))}</span><span class="n">${c.n}</span></button>`;
+  const school = CLASSES.filter(c => !c.owner_id), outside = CLASSES.filter(c => c.owner_id);
+  let navHtml = school.map(btn).join("");
+  if (USER.role === "admin" && outside.length) {
+    const byOwner = {}; outside.forEach(c => (byOwner[c.owner_name || ("#" + c.owner_id)] = byOwner[c.owner_name || ("#" + c.owner_id)] || []).push(c));
+    navHtml += `<h4 style="margin-top:14px">معلمون من خارج المدرسة</h4>` + Object.entries(byOwner).map(([n, arr]) => `<div class="small" style="margin:6px 8px 2px">${esc(n)}</div>` + arr.map(btn).join("")).join("");
+  } else navHtml += outside.map(btn).join("");
+  $("nav-classes").innerHTML = navHtml || `<p class="small" style="padding:8px">لا شعب بعد</p>`;
+  $("nav-account").innerHTML = USER.role === "admin" ? "" : isOutside()
+    ? `<button class="ni" onclick="uploadClass()">➕ رفع كشف شعبة (PDF)</button>`
+    : `<button class="ni" onclick="editMyClasses()">⚙️ تعديل شعبي</button>`;
+  if (CLASSES.length) openClass(CLASSES[0].code);
+  else if (USER.role === "admin") go("teachers");
+  else if (isOutside()) { $("main").innerHTML = `<div class="card"><h3 style="margin-bottom:8px">مرحباً ${esc(USER.name)}</h3><p>بريدك ليس في قائمة معلمي ثانوية فهد الدويري، لذلك تُنشئ شعبك بنفسك: ارفع كشف أسماء كل شعبة بصيغة PDF، وستظهر لك الأسماء لتراجعها قبل الحفظ.</p><div class="bar"><button class="btn" onclick="uploadClass()">➕ رفع كشف شعبة (PDF)</button></div></div>`; }
+  else { $("main").innerHTML = `<div class="card">اختر الشعب التي تدرّسها من قائمة المدرسة.</div>`; editMyClasses(); }
 }
 function setNav(id) { document.querySelectorAll(".ni").forEach(b => b.classList.remove("on")); const b = $(id); if (b) b.classList.add("on"); }
 
@@ -250,14 +267,15 @@ function renderClass() {
       <button class="chip ${cur.view === "entry" ? "on" : ""}" onclick="cur.view='entry';renderClass()">📝 إدخال الأسبوع</button>
       <button class="chip ${cur.view === "grid" ? "on" : ""}" onclick="cur.view='grid';renderClass()">📋 سجل الفصل</button>
       <button class="chip gold ${cur.view === "analysis" ? "on" : ""}" onclick="cur.view='analysis';renderClass()">📊 التحليل</button>
-      ${USER.role === "admin" ? `<button class="chip ${cur.view === "manage" ? "on" : ""}" onclick="cur.view='manage';renderClass()">🎓 إدارة الطلاب</button>` : ""}
+      ${canManage(c) ? `<button class="chip ${cur.view === "manage" ? "on" : ""}" onclick="cur.view='manage';renderClass()">🎓 إدارة الطلاب</button>` : ""}
     </div></div>
   <div id="view"></div>`;
   if (cur.view === "entry") renderEntry(weeksWithData);
   else if (cur.view === "grid") renderGrid();
   else if (cur.view === "analysis") renderAnalysis();
-  else if (cur.view === "manage") renderManage();
+  else if (cur.view === "manage") { if (canManage(c)) renderManage(); else { cur.view = "entry"; renderClass(); } }
 }
+const canManage = c => USER.role === "admin" || (c.owner_id && c.owner_id === USER.id);
 const scoreOf = r => r && r.status === "present" ? r2((+r.behavior || 0) + (+r.activities || 0) + (+r.practical || 0)) : null;
 const scoreCls = v => v == null ? "s-na" : v >= 4.5 ? "s-hi" : v >= 3 ? "s-mid" : "s-lo";
 
@@ -424,13 +442,13 @@ function editMyClasses() {
 async function saveMyClasses() { const classes = [...$("my-classes").querySelectorAll("input:checked")].map(i => i.value); await api("/me/classes", { method: "PATCH", body: { classes } }); USER.classes = classes; closeModal(); await enter(); }
 
 // ===================== ADMIN =====================
-function go(page) { setNav(null); if (page === "teachers") renderTeachers(); if (page === "summary") renderSummary(); }
+function go(page) { setNav(null); if (page === "teachers") renderTeachers(); if (page === "summary") renderSummary(); if (page === "staff") { setNav("nav-staff"); renderStaff(); } }
 async function renderTeachers() {
   $("main").innerHTML = `<div class="hdr"><h2>👩‍🏫 المعلمون المسجّلون</h2></div><p class="small">جاري التحميل…</p>`;
   const { teachers } = await api("/admin/teachers");
   $("main").innerHTML = `<div class="hdr"><h2>👩‍🏫 المعلمون المسجّلون</h2><span class="sub">${teachers.length} معلماً</span></div>
   <div class="tbl-wrap"><table><thead><tr><th>الاسم</th><th>القسم</th><th>البريد</th><th>الشعب</th><th>سجلات</th><th>الحالة</th><th></th></tr></thead><tbody>
-  ${teachers.map(t => `<tr><td class="name">${esc(t.name)}</td><td>${esc(t.department)}</td><td dir="ltr" style="text-align:left" class="small">${esc(t.email)}</td><td>${t.classes.map(c => `<span class="flag f-gray">${esc(clsLabel(clsByCode(c)))}</span>`).join("") || "—"}</td><td>${t.records}</td><td>${t.active ? "<span class='flag f-grn'>نشط</span>" : "<span class='flag f-red'>موقوف</span>"}${t.verified ? "<span class='flag f-grn'>✓ البريد مؤكد</span>" : `<span class='flag f-yel'>بانتظار التفعيل</span> <button class="btn ghost sm" title="اعتماد يدوي" onclick="approveTeacher(${t.id})">✓</button>`}</td>
+  ${teachers.map(t => `<tr><td class="name">${esc(t.name)}</td><td>${esc(t.department)}</td><td dir="ltr" style="text-align:left" class="small">${esc(t.email)}</td><td>${t.classes.map(c => `<span class="flag f-gray">${esc(clsLabel(clsByCode(c)))}</span>`).join("") || "—"}</td><td>${t.records}</td><td>${t.in_school ? "<span class='flag f-grn'>من المدرسة</span>" : "<span class='flag f-yel'>من خارج المدرسة</span>"}${t.active ? "<span class='flag f-grn'>نشط</span>" : "<span class='flag f-red'>موقوف</span>"}${t.verified ? "<span class='flag f-grn'>✓ البريد مؤكد</span>" : `<span class='flag f-yel'>بانتظار التفعيل</span> <button class="btn ghost sm" title="اعتماد يدوي" onclick="approveTeacher(${t.id})">✓</button>`}</td>
     <td style="white-space:nowrap"><button class="btn ghost sm" onclick='editTeacher(${JSON.stringify(t).replace(/'/g, "&#39;")})'>✏️</button> <button class="btn ghost sm" onclick="viewTeacherData(${t.id})">📊</button> <button class="btn ghost sm" onclick="toggleTeacher(${t.id},${t.active ? 0 : 1})">${t.active ? "⏸" : "▶"}</button> <button class="btn danger sm" onclick="delTeacher(${t.id})">🗑</button></td></tr>`).join("") || "<tr><td colspan='7' class='small'>لا يوجد معلمون مسجّلون بعد</td></tr>"}
   </tbody></table></div>
   <div class="bar"><button class="btn ghost" onclick="cur.teacherFilter=null;alert('سيُعرض الآن مجموع بيانات كل المعلمين في الشعب');">👁 عرض بيانات الجميع</button><button class="btn ghost" onclick="exportAll()">⬇ تصدير كل البيانات CSV</button></div>`;
@@ -452,7 +470,7 @@ async function exportAll() {
 }
 async function renderSummary() {   // notebook: ADMIN SUMMARY across all classes
   $("main").innerHTML = `<div class="hdr"><h2>🏫 ملخص المدرسة</h2></div><p class="small">جاري التحميل…</p>`;
-  const { progress } = await api("/admin/progress/all");
+  const progress = (await api("/admin/progress/all")).progress.filter(r => r.owner_id == null);   // school classes only
   if (!progress.length) { $("main").innerHTML = `<div class="hdr"><h2>🏫 ملخص المدرسة</h2></div><div class="card">لا توجد بيانات بعد.</div>`; return; }
   const byClass = {}; progress.forEach(r => (byClass[r.class_code] = byClass[r.class_code] || []).push(r));
   const rows = Object.entries(byClass).map(([code, rs]) => { const pr = rs.filter(r => r.status === "present"); const avg = pr.length ? r2(pr.reduce((a, r) => a + scoreOf(r), 0) / pr.length) : null; const fin = rs.filter(r => r.week === 12 && r.final_result != null); const favg = fin.length ? r2(fin.reduce((a, r) => a + r.final_result, 0) / fin.length) : null; return { code, n: new Set(rs.map(r => r.student_id)).size, att: r2(pr.length / rs.length * 100), avg, favg, risk: fin.filter(r => r.final_result < 10).length }; }).sort((a, b) => (b.avg || 0) - (a.avg || 0));
@@ -464,12 +482,190 @@ async function renderSummary() {   // notebook: ADMIN SUMMARY across all classes
   ${fin.filter(r => r.final_result < 10).length ? `<div class="panel mt"><h3>⚠ الطلاب في خطر الرسوب</h3><div class="tbl-wrap"><table><thead><tr><th>الطالب</th><th>الشعبة</th><th>النهائي</th><th>المعلم</th></tr></thead><tbody>${fin.filter(r => r.final_result < 10).map(r => `<tr><td class="name">${esc(r.name)}</td><td>${r.class_code}</td><td class="score s-lo">${r.final_result}</td><td class="small">${esc(r.teacher_name || "admin")}</td></tr>`).join("")}</tbody></table></div></div>` : ""}`;
 }
 function renderManage() {
-  $("view").innerHTML = `<div class="bar"><input class="inp" style="width:280px;text-align:right" id="new-name" placeholder="اسم طالب جديد"><button class="btn sm" onclick="addStudent()">➕ إضافة</button></div>
+  const c = clsByCode(cur.cls);
+  $("view").innerHTML = (c.owner_id ? `<div class="bar"><input class="inp" style="width:280px;text-align:right" id="cls-label" value="${esc(c.grade_label)}" aria-label="اسم الشعبة"><button class="btn ghost sm" onclick="renameClass()">حفظ اسم الشعبة</button><span class="sp"></span><button class="btn danger sm" onclick="deleteClass()">🗑 حذف الشعبة وسجلاتها</button></div>` : "") + `<div class="bar"><input class="inp" style="width:280px;text-align:right" id="new-name" placeholder="اسم طالب جديد"><button class="btn sm" onclick="addStudent()">➕ إضافة</button></div>
   <div class="tbl-wrap"><table><thead><tr><th>م</th><th>الاسم</th><th></th></tr></thead><tbody>${cur.students.map(s => `<tr><td class="n">${s.seq}</td><td><input class="note" style="width:320px" value="${esc(s.name)}" onchange="renameStudent(${s.id},this.value)"></td><td><button class="btn danger sm" onclick="removeStudent(${s.id})">🗑 حذف</button></td></tr>`).join("")}</tbody></table></div>`;
 }
-async function addStudent() { const name = $("new-name").value.trim(); if (!name) return; await api("/admin/students", { method: "POST", body: { class_code: cur.cls, name } }); openClass(cur.cls, "manage"); }
-async function renameStudent(id, name) { await api("/admin/students/" + id, { method: "PATCH", body: { name } }); }
-async function removeStudent(id) { if (!confirm("إزالة الطالب من الشعبة؟ (تبقى سجلاته محفوظة)")) return; await api("/admin/students/" + id, { method: "DELETE" }); openClass(cur.cls, "manage"); }
+async function addStudent() { const name = $("new-name").value.trim(); if (!name) return; await api("/students", { method: "POST", body: { class_code: cur.cls, name } }); openClass(cur.cls, "manage"); }
+async function renameStudent(id, name) { await api("/students/" + id, { method: "PATCH", body: { name } }); }
+async function removeStudent(id) { if (!confirm("إزالة الطالب من الشعبة؟ (تبقى سجلاته محفوظة)")) return; await api("/students/" + id, { method: "DELETE" }); openClass(cur.cls, "manage"); }
+async function renameClass() { const label = $("cls-label").value.trim(); if (!label) return; await api("/me/own-classes/" + cur.cls, { method: "PATCH", body: { label } }); const c = clsByCode(cur.cls); c.grade_label = label; await enter(); openClass(cur.cls, "manage"); }
+async function deleteClass() { if (!confirm("حذف هذه الشعبة وكل طلابها وسجلاتها نهائياً؟ لا يمكن التراجع.")) return; await api("/me/own-classes/" + cur.cls, { method: "DELETE" }); cur.cls = null; await enter(); }
+
+// ===================== PDF READING =====================
+// Text is read in the browser with pdf.js; the PDF itself is never uploaded or stored.
+const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+let pdfjsReady = null;
+function loadPdfJs() {
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  if (!pdfjsReady) pdfjsReady = new Promise((ok, fail) => {
+    const s = document.createElement("script"); s.src = PDFJS + "pdf.min.js";
+    s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + "pdf.worker.min.js"; ok(window.pdfjsLib); };
+    s.onerror = () => { pdfjsReady = null; fail(new Error("تعذّر تحميل قارئ PDF — تحقق من الاتصال بالإنترنت")); };
+    document.head.appendChild(s);
+  });
+  return pdfjsReady;
+}
+// Arabic text from some PDFs comes out in visual (reversed) order; detect and fix per line.
+const AR = /[؀-ۿ]/;
+function looksReversed(s) {
+  const w = s.split(/\s+/).filter(x => AR.test(x));
+  if (w.length < 2) return false;
+  let rev = 0, fwd = 0;
+  w.forEach(x => { if (/^[ةى]/.test(x) || /لا$/.test(x) && !/^لا$/.test(x)) rev++; if (/^ال/.test(x) || /[ةى]$/.test(x)) fwd++; });
+  return rev > fwd;
+}
+const fixLine = s => {
+  s = s.normalize("NFKC").replace(/[‎‏‪-‮ـ]/g, "").replace(/\s+/g, " ").trim();
+  return looksReversed(s) ? s.split(" ").reverse().map(w => AR.test(w) ? [...w].reverse().join("") : w).join(" ") : s;
+};
+async function pdfLines(file) {
+  const lib = await loadPdfJs();
+  const doc = await lib.getDocument({ data: await file.arrayBuffer() }).promise;
+  const lines = [];
+  for (let p = 1; p <= doc.numPages; p++) {
+    const items = (await (await doc.getPage(p)).getTextContent()).items.filter(i => i.str && i.str.trim());
+    const rows = [];   // group by baseline, then order right-to-left
+    items.forEach(i => { const y = i.transform[5], x = i.transform[4], h = Math.abs(i.transform[3]) || i.height || 10; let r = rows.find(r => Math.abs(r.y - y) < h * 0.4); if (!r) rows.push(r = { y, parts: [] }); r.parts.push({ x, w: i.width || 0, h, s: i.str }); });
+    rows.sort((a, b) => b.y - a.y).forEach(r => {
+      // right to left; glue pieces that touch, put a space where the page shows a gap
+      const ps = r.parts.sort((a, b) => (b.x + b.w) - (a.x + a.w)); let s = "";
+      ps.forEach((q, k) => { if (k) { const prev = ps[k - 1], gap = prev.x - (q.x + q.w); s += gap > q.h * 0.18 ? " " : ""; } s += q.s; });
+      lines.push(fixLine(s));
+    });
+  }
+  return lines.filter(Boolean);
+}
+
+// words that are column headings or nationality, never part of a name
+const NOT_NAME = new Set(("م الاسم اسم الطالب الطلاب الرقم المدني رقم الجنسية الصف الشعبة شعبة فصل الفصل المدرسة ثانوية مدرسة وزارة التربية منطقة التعليمية العام الدراسي كشف أسماء اسماء قائمة طلاب طالب الطالب " +
+  "كويتي كويتية سعودي سعودية مصري مصرية سوري سورية أردني اردني أردنية لبناني عراقي يمني فلسطيني بحريني قطري عماني إماراتي اماراتي ايراني إيراني هندي باكستاني بنغالي سوداني بدون غير محدد " +
+  "العاشر الحادي الثاني عشر علمي أدبي ادبي ملاحظات التوقيع المجموع العدد").split(" "));
+function shortName(full) {   // MoE rule: first and second name only
+  const w = String(full || "").replace(/[^؀-ۿ\s]/g, " ").trim().split(/\s+/).filter(Boolean);
+  const out = [];
+  for (let i = 0; i < w.length && out.length < 2; i++) {
+    if (/^(عبد|أبو|ابو|أبي|ابي)$/.test(w[i]) && w[i + 1]) { out.push(w[i] + " " + w[i + 1]); i++; } else out.push(w[i]);
+  }
+  return out.join(" ");
+}
+function nameFromLine(line) {
+  const words = line.replace(/[0-9٠-٩]+/g, " ").replace(/[^؀-ۿ\s]/g, " ").split(/\s+/).filter(w => w.length > 1 && !NOT_NAME.has(w));
+  return words.length >= 2 ? words.join(" ") : "";
+}
+const HEADER_HINT = /(ثانوية|مدرسة|وزارة|منطقة|كشف|قائمة|العام الدراسي|التوقيع|المجموع|الإجمالي|صفحة)/;
+function parseStudents(lines) {
+  // a student row: a name of 2+ Arabic words, usually with a serial number or civil ID on the same line
+  const rows = lines.filter(l => !HEADER_HINT.test(l)).map(l => ({ l, n: shortName(nameFromLine(l)), d: /[0-9٠-٩]/.test(l) }))
+    .filter(r => r.n.split(" ").length >= 2);
+  const numbered = rows.filter(r => r.d);
+  return (numbered.length >= 3 ? numbered : rows).map(r => r.n);
+}
+function guessClassLabel(lines) {
+  const head = lines.slice(0, 12).join(" ");
+  const g = (head.match(/(العاشر|الحادي عشر|الثاني عشر)(\s*[-–—]?\s*(علمي|أدبي|ادبي))?/) || [])[0];
+  const s = (head.match(/(?:شعبة|الشعبة|فصل|الفصل)\s*[:：]?\s*([0-9٠-٩]{1,2})/) || [])[1];
+  return g ? (g.trim() + (s ? " — شعبة " + s : "")) : "";
+}
+const DEPT_RE = /\s(?:قسم\s)?(?:الحاسوب|الحاسب|تقنية المعلومات|الرياضيات|الفيزياء|الكيمياء|الأحياء|الاحياء|الجيولوجيا|اللغة العربية|العربية|اللغة العربي|اللغة الإنجليزية|اللغة الانجليزية|الإنجليزية|الانجليزية|الانجليزي|اللغة الفرنسية|الفرنسية|التربية الإسلامية|التربية الاسلامية|الإسلامية|الاسلامية|الاجتماعيات|التاريخ|الجغرافيا|الفلسفة|علم النفس|التربية البدنية|البدنية|التربية الفنية|الفنية|الموسيقى|المكتبة|الإدارة|الادارة|الخدمة الاجتماعية|الخدمة النفسية|المختبرات)$/;
+function parseStaff(lines) {
+  // a staff row carries a civil ID (12 digits → t<ID>@moe.edu.kw) or an email, plus the name
+  const out = []; const seen = new Set();
+  lines.forEach(l => {
+    const L = l.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+    const mail = (L.match(/[a-z0-9._-]+@moe\.edu\.kw/i) || [])[0];
+    const cid = (L.match(/(?<!\d)[23]\d{11}(?!\d)/) || [])[0];
+    const email = (mail || (cid ? "t" + cid + "@moe.edu.kw" : "")).toLowerCase();
+    let name = nameFromLine(L.replace(/[a-z0-9._-]+@moe\.edu\.kw/ig, " ")), department = "";
+    const m = name.match(DEPT_RE); if (m) { department = m[0].trim(); name = name.slice(0, m.index).trim(); }
+    if (email && name && !seen.has(email)) { seen.add(email); out.push({ name, email, department }); }
+  });
+  return out;
+}
+
+// ===================== OUTSIDE TEACHER: UPLOAD A CLASS =====================
+function uploadClass() {
+  modal(`<h3>➕ رفع كشف شعبة</h3>
+    <p class="small" style="margin-bottom:12px">اختر ملف PDF لكشف أسماء الشعبة. يُقرأ الملف على جهازك فقط ولا يُرفع؛ ويُحفظ الاسم الأول والثاني لكل طالب فقط، حسب تعليمات الوزارة.</p>
+    <div class="f"><label for="up-file">ملف الكشف (PDF)</label><input id="up-file" type="file" accept="application/pdf,.pdf" onchange="readClassPdf(this.files[0])"></div>
+    <div id="up-msg"></div>
+    <div class="f"><label for="up-label">اسم الشعبة</label><input id="up-label" placeholder="مثال: الحادي عشر علمي — شعبة 3" maxlength="60"></div>
+    <div class="f"><label for="up-names">أسماء الطلاب: اسم في كل سطر <span id="up-count"></span></label>
+      <textarea id="up-names" rows="12" oninput="countNames()" placeholder="تظهر الأسماء هنا بعد قراءة الملف، ويمكنك تعديلها أو لصقها يدوياً"></textarea></div>
+    <div class="bar"><button class="btn" id="up-save" onclick="saveUploadedClass()">إنشاء الشعبة</button><button class="btn ghost" onclick="closeModal()">إلغاء</button></div>`);
+}
+function countNames() { const n = $("up-names").value.split("\n").map(s => s.trim()).filter(Boolean).length; $("up-count").textContent = n ? `(${n} طالباً)` : ""; }
+async function readClassPdf(file) {
+  if (!file) return;
+  $("up-msg").innerHTML = `<p class="small">جاري قراءة الملف…</p>`;
+  try {
+    const lines = await pdfLines(file);
+    if (!lines.length) { $("up-msg").innerHTML = `<div class="err">لا يحتوي الملف على نص قابل للقراءة (قد يكون صورة ممسوحة ضوئياً). الصق الأسماء يدوياً في المربع أدناه.</div>`; return; }
+    const names = parseStudents(lines);
+    if (!$("up-label").value) $("up-label").value = guessClassLabel(lines);
+    $("up-names").value = names.join("\n"); countNames();
+    $("up-msg").innerHTML = names.length ? `<div class="ok">قُرئ ${names.length} اسماً. راجع الأسماء وصحّح أي خطأ قبل الحفظ.</div>`
+      : `<div class="err">لم نتعرّف على أسماء في الملف. الصق الأسماء يدوياً في المربع أدناه.</div>`;
+  } catch (e) { $("up-msg").innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+}
+async function saveUploadedClass() {
+  const label = $("up-label").value.trim();
+  const students = $("up-names").value.split("\n").map(s => shortName(s.trim())).filter(s => s.split(" ").length >= 1 && s.length >= 2);
+  if (!label) { $("up-msg").innerHTML = `<div class="err">اكتب اسم الشعبة.</div>`; $("up-label").focus(); return; }
+  if (!students.length) { $("up-msg").innerHTML = `<div class="err">لا توجد أسماء طلاب.</div>`; return; }
+  $("up-save").disabled = true;
+  try { const d = await api("/me/own-classes", { method: "POST", body: { label, students } }); closeModal(); await enter(); openClass(d.class.code, "entry"); }
+  catch (e) { $("up-msg").innerHTML = `<div class="err">${esc(e.message)}</div>`; $("up-save").disabled = false; }
+}
+
+// ===================== ADMIN: SCHOOL STAFF LIST =====================
+let STAFF_DRAFT = [];
+async function renderStaff() {
+  $("main").innerHTML = `<div class="hdr"><h2>📋 قائمة معلمي المدرسة</h2></div><p class="small">جاري التحميل…</p>`;
+  let staff = [];
+  try { staff = (await api("/admin/staff")).staff; } catch (e) { $("main").innerHTML = `<div class="hdr"><h2>📋 قائمة معلمي المدرسة</h2></div><div class="err">${esc(e.message)}. هل نفّذت ملف migrate_staff_and_own_classes.sql في D1؟</div>`; return; }
+  $("main").innerHTML = `<div class="hdr"><h2>📋 قائمة معلمي المدرسة</h2><span class="sub">${staff.length} معلماً</span></div>
+  <div class="card" style="margin-bottom:12px">
+    <p style="margin-bottom:6px">المعلم الذي يطابق بريده هذه القائمة يختار شعب المدرسة عند التسجيل. غيره يرفع كشوف شعبه بنفسه.</p>
+    <p class="small">${staff.length ? "" : "⚠ القائمة فارغة الآن، لذلك يُعامَل كل المعلمين المسجّلين كمعلمين في المدرسة. "}البريد يُبنى من الرقم المدني: t + الرقم المدني + @moe.edu.kw</p>
+    <div class="bar"><label class="btn ghost" style="cursor:pointer">⬆ رفع كشف المعلمين (PDF)<input type="file" accept="application/pdf,.pdf" style="display:none" onchange="readStaffPdf(this.files[0])"></label>
+      <button class="btn ghost" onclick="addStaffRow()">➕ إضافة معلم يدوياً</button></div>
+    <div id="staff-msg"></div><div id="staff-draft"></div>
+  </div>
+  <div class="tbl-wrap"><table><thead><tr><th>الاسم</th><th>القسم</th><th>البريد</th><th>سجّل في البوابة؟</th><th></th></tr></thead><tbody>
+  ${staff.map(s => `<tr><td class="name">${esc(s.name)}</td><td>${esc(s.department || "—")}</td><td dir="ltr" style="text-align:left" class="small">${esc(s.email)}</td><td>${s.registered ? "<span class='flag f-grn'>نعم</span>" : "<span class='flag f-gray'>لا</span>"}</td><td><button class="btn danger sm" onclick="delStaff('${esc(s.email)}')">🗑</button></td></tr>`).join("") || "<tr><td colspan='5' class='small'>لا يوجد أحد في القائمة بعد</td></tr>"}
+  </tbody></table></div>`;
+}
+async function readStaffPdf(file) {
+  if (!file) return;
+  $("staff-msg").innerHTML = `<p class="small">جاري قراءة الملف…</p>`;
+  try {
+    const lines = await pdfLines(file);
+    STAFF_DRAFT = parseStaff(lines);
+    $("staff-msg").innerHTML = !lines.length ? `<div class="err">لا يحتوي الملف على نص قابل للقراءة (قد يكون صورة ممسوحة ضوئياً). أضف المعلمين يدوياً.</div>`
+      : STAFF_DRAFT.length ? `<div class="ok">قُرئ ${STAFF_DRAFT.length} معلماً. راجع الأسماء والبريد ثم احفظ.</div>`
+      : `<div class="err">لم نجد أرقاماً مدنية أو عناوين بريد في الملف. أضف المعلمين يدوياً، أو أرسل الملف لتعديل طريقة القراءة.</div>`;
+    drawStaffDraft();
+  } catch (e) { $("staff-msg").innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+}
+function addStaffRow() { syncStaffDraft(); STAFF_DRAFT.push({ name: "", email: "", department: "" }); drawStaffDraft(); }
+function syncStaffDraft() { document.querySelectorAll("#staff-draft tbody tr").forEach((tr, i) => { STAFF_DRAFT[i] = { name: tr.querySelector(".sn").value.trim(), email: tr.querySelector(".se").value.trim().toLowerCase(), department: tr.querySelector(".sd").value.trim() }; }); }
+function drawStaffDraft() {
+  if (!STAFF_DRAFT.length) { $("staff-draft").innerHTML = ""; return; }
+  $("staff-draft").innerHTML = `<div class="tbl-wrap mt"><table><thead><tr><th>الاسم</th><th>البريد</th><th>القسم (اختياري)</th><th></th></tr></thead><tbody>
+    ${STAFF_DRAFT.map((s, i) => `<tr><td><input class="note sn" style="width:220px" value="${esc(s.name)}" aria-label="الاسم"></td><td><input class="note se" dir="ltr" style="width:230px" value="${esc(s.email)}" aria-label="البريد"></td><td><input class="note sd" style="width:140px" value="${esc(s.department)}" aria-label="القسم"></td><td><button class="btn ghost sm" onclick="syncStaffDraft();STAFF_DRAFT.splice(${i},1);drawStaffDraft()" aria-label="حذف الصف">✕</button></td></tr>`).join("")}
+  </tbody></table></div>
+  <div class="bar"><button class="btn" onclick="saveStaff(false)">💾 إضافة إلى القائمة</button><button class="btn ghost" onclick="saveStaff(true)">استبدال القائمة كلها بهذه</button><button class="btn ghost" onclick="STAFF_DRAFT=[];drawStaffDraft();$('staff-msg').innerHTML=''">إلغاء</button></div>`;
+}
+async function saveStaff(replace) {
+  syncStaffDraft();
+  const bad = STAFF_DRAFT.filter(s => !s.name || !/^[a-z0-9._-]+@moe\.edu\.kw$/.test(s.email));
+  if (bad.length) { $("staff-msg").innerHTML = `<div class="err">${bad.length} صفوف ينقصها الاسم أو بريد صحيح (…@moe.edu.kw). صحّحها أو احذفها.</div>`; return; }
+  if (replace && !confirm("سيُحذف كل من في القائمة الحالية ويُستبدل بهذه الأسماء. متابعة؟")) return;
+  try { const d = await api("/admin/staff", { method: "PUT", body: { staff: STAFF_DRAFT, replace } }); STAFF_DRAFT = []; await renderStaff(); $("staff-msg").innerHTML = `<div class="ok">✓ حُفظ ${d.saved} معلماً</div>`; }
+  catch (e) { $("staff-msg").innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+}
+async function delStaff(email) { if (!confirm("إزالة هذا المعلم من قائمة المدرسة؟ إن كان مسجّلاً سيفقد الوصول إلى شعب المدرسة.")) return; await api("/admin/staff/" + encodeURIComponent(email), { method: "DELETE" }); renderStaff(); }
 
 boot();
 </script>
