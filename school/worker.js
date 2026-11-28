@@ -16,6 +16,8 @@ const STATUSES = ["present", "absent", "excused", "sick", "field_trip"];
 const CODE_TTL = 15 * 60;       // verification code valid 15 minutes
 const CODE_MAX_TRIES = 5;       // wrong attempts before a new code is needed
 const RESEND_COOLDOWN = 60;     // seconds between code emails
+const MAX_OWN_CLASSES = 20;     // classes an outside teacher may upload
+const MAX_CLASS_SIZE = 80;      // students per uploaded class
 
 // ---------- helpers ----------
 const enc = new TextEncoder();
@@ -49,11 +51,38 @@ async function readToken(env, req) {
   if (p.role === "teacher") {
     const row = await env.DB.prepare("SELECT id,email,name,department,classes,active,verified FROM teachers WHERE id=?").bind(p.id).first();
     if (!row || !row.active || !row.verified) return null;
-    return { ...p, name: row.name, department: row.department, classes: JSON.parse(row.classes || "[]") };
+    const in_school = await inSchool(env, row.email);
+    const own = (await env.DB.prepare("SELECT code FROM classes WHERE owner_id=?").bind(row.id).all()).results.map(r => r.code);
+    return { ...p, name: row.name, department: row.department, in_school, own,
+      classes: in_school ? JSON.parse(row.classes || "[]") : [] };
   }
   return p;
 }
 const isMoeEmail = (e) => /^[a-z0-9._-]+@moe\.edu\.kw$/i.test(e);
+
+// ---------- school staff list ----------
+// A teacher whose email is on the staff list is "in school": they pick from the school's classes.
+// Anyone else uploads their own class lists. While the staff list is empty, everyone counts as in school.
+async function inSchool(env, email) {
+  try {
+    const n = (await env.DB.prepare("SELECT COUNT(*) AS n FROM staff").first()).n;
+    if (!n) return true;
+    return !!(await env.DB.prepare("SELECT 1 AS x FROM staff WHERE email=?").bind(String(email).toLowerCase()).first());
+  } catch { return true; }   // staff table not created yet → old behaviour
+}
+// MoE rule: keep the first and second name only ("عبد الله" / "أبو بكر" stay together)
+function shortName(full) {
+  const w = String(full || "").replace(/[^\u0600-\u06FFa-zA-Z\s]/g, " ").trim().split(/\s+/).filter(Boolean);
+  const out = [];
+  for (let i = 0; i < w.length && out.length < 2; i++) {
+    if (/^(عبد|أبو|ابو|أبي|ابي)$/.test(w[i]) && w[i + 1]) { out.push(w[i] + " " + w[i + 1]); i++; }
+    else out.push(w[i]);
+  }
+  return out.join(" ");
+}
+async function schoolCodes(env) {
+  return (await env.DB.prepare("SELECT code FROM classes WHERE owner_id IS NULL").all()).results.map(r => r.code);
+}
 const nowSec = () => Math.floor(Date.now() / 1000);
 
 // ---------- email verification ----------
@@ -77,7 +106,11 @@ async function sendVerifyCode(env, row) {
     .bind(await hmac(env.SESSION_SECRET, row.email + ":" + code), nowSec() + CODE_TTL, nowSec(), row.id).run();
 }
 const canResend = (row) => !row.verify_sent || nowSec() - row.verify_sent >= RESEND_COOLDOWN;
-const userOut = (row) => ({ role: "teacher", id: row.id, email: row.email, name: row.name, department: row.department, classes: JSON.parse(row.classes || "[]") });
+async function userOut(env, row) {
+  const in_school = await inSchool(env, row.email);
+  return { role: "teacher", id: row.id, email: row.email, name: row.name, department: row.department, in_school,
+    classes: in_school ? JSON.parse(row.classes || "[]") : [] };
+}
 
 // ---------- main ----------
 export default {
@@ -103,20 +136,21 @@ export default {
       // ---------- public ----------
       if (path === "/" && method === "GET") return json({ ok: true, service: "falduwairi-school" }, 200, cors);
       if (path === "/classes/all" && method === "GET") {
-        const r = await env.DB.prepare("SELECT code,grade,grade_label,section FROM classes ORDER BY grade,section").all();
+        const r = await env.DB.prepare("SELECT code,grade,grade_label,section FROM classes WHERE owner_id IS NULL ORDER BY grade,section").all();
         return json({ classes: r.results }, 200, cors);
       }
       if (path === "/auth/register" && method === "POST") {
         const email = String(body.email || "").trim().toLowerCase();
         const { password, name, department } = body;
-        const classes = Array.isArray(body.classes) ? body.classes.map(String) : [];
+        let classes = Array.isArray(body.classes) ? body.classes.map(String) : [];
         if (!isMoeEmail(email)) return json({ error: "البريد يجب أن يكون بريد وزارة التربية الرسمي (…@moe.edu.kw)" }, 400, cors);
         if (!password || password.length < 6) return json({ error: "كلمة المرور يجب ألا تقل عن 6 أحرف" }, 400, cors);
         if (!name || !department) return json({ error: "اسم المعلم والقسم مطلوبان" }, 400, cors);
-        if (!classes.length) return json({ error: "اختر شعبة واحدة على الأقل" }, 400, cors);
-        const valid = (await env.DB.prepare("SELECT code FROM classes").all()).results.map(r => r.code);
-        const bad = classes.filter(c => !valid.includes(c));
-        if (bad.length) return json({ error: "شعبة غير معروفة: " + bad.join(", ") }, 400, cors);
+        // classes are chosen after the email is confirmed; any sent now must be school classes and the teacher on the staff list
+        if (classes.length) {
+          const valid = await schoolCodes(env);
+          classes = (await inSchool(env, email)) ? classes.filter(c => valid.includes(c)) : [];
+        }
         const exists = await env.DB.prepare("SELECT * FROM teachers WHERE email=?").bind(email).first();
         if (exists && exists.verified) return json({ error: "هذا البريد مسجّل مسبقاً — سجّل الدخول" }, 409, cors);
         if (exists && !canResend(exists)) return json({ pending: true, email, error: "أُرسل رمز قبل قليل — انتظر دقيقة ثم أعد المحاولة" }, 429, cors);
@@ -149,7 +183,7 @@ export default {
         await env.DB.prepare("UPDATE teachers SET verified=1,verify_hash=NULL,verify_exp=NULL,verify_tries=0 WHERE id=?").bind(row.id).run();
         if (!row.active) return json({ error: "تم التفعيل، لكن الحساب موقوف — تواصل مع المدير" }, 403, cors);
         const token = await makeToken(env, { role: "teacher", id: row.id, email });
-        return json({ token, user: userOut(row) }, 200, cors);
+        return json({ token, user: await userOut(env, row) }, 200, cors);
       }
       if (path === "/auth/resend" && method === "POST") {
         const email = String(body.email || "").trim().toLowerCase();
@@ -179,26 +213,29 @@ export default {
           return json({ pending: true, email: row.email, error: "لم يُفعَّل الحساب بعد — أدخل الرمز المرسل إلى بريدك" }, 403, cors);
         }
         const token = await makeToken(env, { role: "teacher", id: row.id, email: row.email });
-        return json({ token, user: userOut(row) }, 200, cors);
+        return json({ token, user: await userOut(env, row) }, 200, cors);
       }
 
       // ---------- authenticated ----------
       const me = await readToken(env, request);
       if (!me) return json({ error: "يلزم تسجيل الدخول" }, 401, cors);
       const isAdmin = me.role === "admin";
-      const canSee = (code) => isAdmin || me.classes.includes(code);
+      const canSee = (code) => isAdmin || me.classes.includes(code) || (me.own || []).includes(code);
+      const owns = (code) => isAdmin || (me.own || []).includes(code);
 
       if (path === "/me" && method === "GET") return json({ user: me }, 200, cors);
 
       if (path === "/me/classes" && method === "PATCH") {       // teacher updates own classes
         if (isAdmin) return json({ error: "n/a" }, 400, cors);
-        const classes = Array.isArray(body.classes) ? body.classes.map(String) : [];
+        if (!me.in_school) return json({ error: "اختيار شعب المدرسة متاح لمعلمي ثانوية فهد الدويري فقط. ارفع كشوف شعبك بدلاً من ذلك." }, 403, cors);
+        const valid = await schoolCodes(env);
+        const classes = (Array.isArray(body.classes) ? body.classes.map(String) : []).filter(c => valid.includes(c));
         await env.DB.prepare("UPDATE teachers SET classes=? WHERE id=?").bind(JSON.stringify(classes), me.id).run();
         return json({ ok: true, classes }, 200, cors);
       }
 
       if (path === "/classes" && method === "GET") {
-        const r = await env.DB.prepare("SELECT c.code,c.grade,c.grade_label,c.section,(SELECT COUNT(*) FROM students s WHERE s.class_code=c.code AND s.active=1) AS n FROM classes c ORDER BY c.grade,c.section").all();
+        const r = await env.DB.prepare("SELECT c.code,c.grade,c.grade_label,c.section,c.owner_id,t.name AS owner_name,(SELECT COUNT(*) FROM students s WHERE s.class_code=c.code AND s.active=1) AS n FROM classes c LEFT JOIN teachers t ON t.id=c.owner_id ORDER BY c.owner_id IS NOT NULL,t.name,c.grade,c.section").all();
         return json({ classes: r.results.filter(c => canSee(c.code)) }, 200, cors);
       }
 
@@ -207,6 +244,66 @@ export default {
         if (!code || !canSee(code)) return json({ error: "غير مصرّح بهذه الشعبة" }, 403, cors);
         const r = await env.DB.prepare("SELECT id,class_code,seq,name FROM students WHERE class_code=? AND active=1 ORDER BY seq").bind(code).all();
         return json({ students: r.results }, 200, cors);
+      }
+
+      // ---------- outside teachers: their own uploaded classes ----------
+      if (path === "/me/own-classes" && method === "POST") {
+        if (isAdmin || me.in_school) return json({ error: "رفع الكشوف متاح للمعلمين من خارج ثانوية فهد الدويري فقط" }, 403, cors);
+        const label = String(body.label || "").trim().slice(0, 60);
+        const names = (Array.isArray(body.students) ? body.students : []).map(shortName).filter(n => n.length >= 2);
+        if (!label) return json({ error: "اكتب اسم الشعبة (مثال: الحادي عشر علمي — شعبة 3)" }, 400, cors);
+        if (!names.length) return json({ error: "لا توجد أسماء طلاب في الكشف" }, 400, cors);
+        if (names.length > MAX_CLASS_SIZE) return json({ error: `الحد الأقصى ${MAX_CLASS_SIZE} طالباً في الشعبة` }, 400, cors);
+        const mine = (me.own || []).length;
+        if (mine >= MAX_OWN_CLASSES) return json({ error: `الحد الأقصى ${MAX_OWN_CLASSES} شعبة لكل معلم` }, 400, cors);
+        const mx = await env.DB.prepare("SELECT COALESCE(MAX(section),0) AS m FROM classes WHERE owner_id=?").bind(me.id).first();
+        const section = mx.m + 1, code = `X${me.id}-${section}`;
+        const stmts = [env.DB.prepare("INSERT INTO classes(code,grade,grade_label,section,owner_id) VALUES(?,?,?,?,?)").bind(code, "ext", label, section, me.id)];
+        names.forEach((n, i) => stmts.push(env.DB.prepare("INSERT INTO students(class_code,seq,name) VALUES(?,?,?)").bind(code, i + 1, n)));
+        await env.DB.batch(stmts);
+        return json({ ok: true, class: { code, grade: "ext", grade_label: label, section, owner_id: me.id, n: names.length } }, 200, cors);
+      }
+      const mO = path.match(/^\/me\/own-classes\/([A-Za-z0-9-]+)$/);
+      if (mO && method === "PATCH") {
+        if (!owns(mO[1])) return json({ error: "غير مصرّح" }, 403, cors);
+        const label = String(body.label || "").trim().slice(0, 60);
+        if (!label) return json({ error: "اسم الشعبة مطلوب" }, 400, cors);
+        await env.DB.prepare("UPDATE classes SET grade_label=? WHERE code=? AND owner_id IS NOT NULL").bind(label, mO[1]).run();
+        return json({ ok: true }, 200, cors);
+      }
+      if (mO && method === "DELETE") {
+        const code = mO[1];
+        if (!owns(code)) return json({ error: "غير مصرّح" }, 403, cors);
+        const cls = await env.DB.prepare("SELECT owner_id FROM classes WHERE code=?").bind(code).first();
+        if (!cls || cls.owner_id == null) return json({ error: "لا يمكن حذف شعب المدرسة" }, 400, cors);
+        await env.DB.batch([
+          env.DB.prepare("DELETE FROM progress WHERE student_id IN (SELECT id FROM students WHERE class_code=?)").bind(code),
+          env.DB.prepare("DELETE FROM students WHERE class_code=?").bind(code),
+          env.DB.prepare("DELETE FROM classes WHERE code=?").bind(code)
+        ]);
+        return json({ ok: true }, 200, cors);
+      }
+      // add / rename / remove students: the admin anywhere, an outside teacher in their own classes
+      if (path === "/students" && method === "POST") {
+        const { class_code, name } = body;
+        if (!class_code || !name) return json({ error: "الشعبة والاسم مطلوبان" }, 400, cors);
+        if (!owns(class_code)) return json({ error: "غير مصرّح بهذه الشعبة" }, 403, cors);
+        const nm = isAdmin ? String(name).trim() : shortName(name);
+        const mx = await env.DB.prepare("SELECT COALESCE(MAX(seq),0) AS m FROM students WHERE class_code=?").bind(class_code).first();
+        const r = await env.DB.prepare("INSERT INTO students(class_code,seq,name) VALUES(?,?,?)").bind(class_code, mx.m + 1, nm).run();
+        return json({ ok: true, id: r.meta.last_row_id, seq: mx.m + 1 }, 200, cors);
+      }
+      const mSt = path.match(/^\/students\/(\d+)$/);
+      if (mSt && (method === "PATCH" || method === "DELETE")) {
+        const st = await env.DB.prepare("SELECT class_code FROM students WHERE id=?").bind(Number(mSt[1])).first();
+        if (!st || !owns(st.class_code)) return json({ error: "غير مصرّح" }, 403, cors);
+        if (method === "DELETE") await env.DB.prepare("UPDATE students SET active=0 WHERE id=?").bind(Number(mSt[1])).run();
+        else {
+          const name = isAdmin ? String(body.name || "").trim() : shortName(body.name);
+          if (!name) return json({ error: "الاسم مطلوب" }, 400, cors);
+          await env.DB.prepare("UPDATE students SET name=? WHERE id=?").bind(name, Number(mSt[1])).run();
+        }
+        return json({ ok: true }, 200, cors);
       }
 
       if (path === "/progress" && method === "GET") {
@@ -254,7 +351,9 @@ export default {
       if (!isAdmin) return json({ error: "صلاحية المدير مطلوبة" }, 403, cors);
 
       if (path === "/admin/teachers" && method === "GET") {
-        const r = await env.DB.prepare("SELECT id,email,name,department,classes,active,verified,created_at,(SELECT COUNT(*) FROM progress p WHERE p.teacher_id=teachers.id) AS records FROM teachers ORDER BY created_at DESC").all();
+        let staffN = 0; try { staffN = (await env.DB.prepare("SELECT COUNT(*) AS n FROM staff").first()).n; } catch {}
+        const r = await env.DB.prepare(`SELECT id,email,name,department,classes,active,verified,created_at,(SELECT COUNT(*) FROM progress p WHERE p.teacher_id=teachers.id) AS records,
+          ${staffN ? "(SELECT COUNT(*) FROM staff s WHERE s.email=teachers.email)" : "1"} AS in_school FROM teachers ORDER BY created_at DESC`).all();
         return json({ teachers: r.results.map(t => ({ ...t, classes: JSON.parse(t.classes || "[]") })) }, 200, cors);
       }
       const mT = path.match(/^\/admin\/teachers\/(\d+)$/);
@@ -271,7 +370,12 @@ export default {
         return json({ ok: true }, 200, cors);
       }
       if (mT && method === "DELETE") {
-        await env.DB.batch([env.DB.prepare("DELETE FROM progress WHERE teacher_id=?").bind(Number(mT[1])), env.DB.prepare("DELETE FROM teachers WHERE id=?").bind(Number(mT[1]))]);
+        const tid = Number(mT[1]);
+        await env.DB.batch([
+          env.DB.prepare("DELETE FROM progress WHERE teacher_id=?").bind(tid),
+          env.DB.prepare("DELETE FROM students WHERE class_code IN (SELECT code FROM classes WHERE owner_id=?)").bind(tid),
+          env.DB.prepare("DELETE FROM classes WHERE owner_id=?").bind(tid),
+          env.DB.prepare("DELETE FROM teachers WHERE id=?").bind(tid)]);
         return json({ ok: true }, 200, cors);
       }
 
@@ -297,8 +401,30 @@ export default {
         await env.DB.prepare("UPDATE students SET active=0 WHERE id=?").bind(Number(mS[1])).run();
         return json({ ok: true }, 200, cors);
       }
+      // ---------- school staff list ----------
+      if (path === "/admin/staff" && method === "GET") {
+        const r = await env.DB.prepare("SELECT s.email,s.name,s.department,s.added_at,(SELECT COUNT(*) FROM teachers t WHERE t.email=s.email) AS registered FROM staff s ORDER BY s.name").all();
+        return json({ staff: r.results }, 200, cors);
+      }
+      if (path === "/admin/staff" && method === "PUT") {          // add or update many; replace=true clears the list first
+        const list = (Array.isArray(body.staff) ? body.staff : [])
+          .map(s => ({ email: String(s.email || "").trim().toLowerCase(), name: String(s.name || "").trim().slice(0, 120), department: String(s.department || "").trim().slice(0, 80) }))
+          .filter(s => isMoeEmail(s.email) && s.name);
+        if (!list.length) return json({ error: "لا توجد صفوف صالحة (يلزم الاسم وبريد …@moe.edu.kw)" }, 400, cors);
+        const up = env.DB.prepare("INSERT INTO staff(email,name,department) VALUES(?,?,?) ON CONFLICT(email) DO UPDATE SET name=excluded.name,department=excluded.department");
+        const stmts = list.map(s => up.bind(s.email, s.name, s.department || null));
+        if (body.replace) stmts.unshift(env.DB.prepare("DELETE FROM staff"));
+        await env.DB.batch(stmts);
+        return json({ ok: true, saved: list.length }, 200, cors);
+      }
+      const mStaff = path.match(/^\/admin\/staff\/(.+)$/);
+      if (mStaff && method === "DELETE") {
+        await env.DB.prepare("DELETE FROM staff WHERE email=?").bind(decodeURIComponent(mStaff[1]).toLowerCase()).run();
+        return json({ ok: true }, 200, cors);
+      }
+
       if (path === "/admin/progress/all" && method === "GET") {  // full export
-        const r = await env.DB.prepare("SELECT p.*,s.name,s.class_code,t.name AS teacher_name,t.email AS teacher_email FROM progress p JOIN students s ON s.id=p.student_id LEFT JOIN teachers t ON t.id=p.teacher_id ORDER BY s.class_code,s.seq,p.week").all();
+        const r = await env.DB.prepare("SELECT p.*,s.name,s.class_code,c.owner_id,t.name AS teacher_name,t.email AS teacher_email FROM progress p JOIN students s ON s.id=p.student_id LEFT JOIN classes c ON c.code=s.class_code LEFT JOIN teachers t ON t.id=p.teacher_id ORDER BY s.class_code,s.seq,p.week").all();
         return json({ progress: r.results }, 200, cors);
       }
       if (path === "/admin/progress" && method === "DELETE") {  // wipe a teacher's records (or all with teacher=all)
