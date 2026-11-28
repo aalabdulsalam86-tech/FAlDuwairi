@@ -9,6 +9,7 @@
      ALLOWED_ORIGINS  Text    https://aalabdulsalam86-tech.github.io
      RESEND_API_KEY   Secret  API key from resend.com (sends the verification codes)
      MAIL_FROM        Text    e.g. بوابة المعلمين <noreply@madrisati.com>
+     REGISTRATION     Text    optional: "closed" blocks new teacher sign-ups (login still works)
    ============================================================ */
 
 const TOKEN_TTL = 60 * 60 * 24 * 7;   // 7 days
@@ -140,6 +141,7 @@ export default {
         return json({ classes: r.results }, 200, cors);
       }
       if (path === "/auth/register" && method === "POST") {
+        if (String(env.REGISTRATION || "").toLowerCase() === "closed") return json({ error: "التسجيل مغلق حالياً — ستُفتح بوابة المعلمين قريباً" }, 403, cors);
         const email = String(body.email || "").trim().toLowerCase();
         const { password, name, department } = body;
         let classes = Array.isArray(body.classes) ? body.classes.map(String) : [];
