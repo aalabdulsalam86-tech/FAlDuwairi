@@ -22,7 +22,15 @@ CREATE TABLE IF NOT EXISTS classes (
   code TEXT PRIMARY KEY,                -- "10-1", "11S-2", "11A-1", "12S-6", "12A-1"
   grade TEXT NOT NULL,
   grade_label TEXT NOT NULL,
-  section INTEGER NOT NULL
+  section INTEGER NOT NULL,
+  owner_id INTEGER                      -- NULL = school class; else the outside teacher who uploaded it
+);
+CREATE INDEX IF NOT EXISTS idx_classes_owner ON classes(owner_id);
+CREATE TABLE IF NOT EXISTS staff (      -- Fahad Al-Duwairi teachers (uploaded by the admin)
+  email TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  department TEXT,
+  added_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE TABLE IF NOT EXISTS students (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
