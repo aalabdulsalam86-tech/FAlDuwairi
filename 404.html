@@ -8,11 +8,11 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<meta name="theme-color" content="#0b0f17">
+<meta name="theme-color" content="#14254A">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
-.lost{min-height:100svh;display:flex;align-items:center;padding:calc(var(--nav) + var(--s-7)) 0 var(--s-8)}
+.lost{min-height:60vh;display:flex;align-items:center;padding:calc(var(--nav) + var(--s-7)) 0 var(--s-8)}
 .lost__copy{display:grid;gap:var(--s-5);max-width:640px}
 .lost__code{font-size:clamp(96px,10vw + 40px,180px);font-weight:500;line-height:1;letter-spacing:-.03em;color:var(--action);direction:ltr;text-align:right}
 .lost h1{font-size:var(--t-h2);font-weight:500;line-height:1.2}
@@ -20,12 +20,25 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#top">انتقل إلى المحتوى</a>
 <header class="nav">
-  <div class="wrap">
-    <a class="skip-link" href="#top">انتقل إلى المحتوى</a>
-    <a class="brand" href="/"><span class="mark" aria-hidden="true">م</span>مدرستي</a>
-    <a class="btn btn--secondary" href="/" style="margin-inline-start:auto">الصفحة الرئيسية</a>
-  </div>
+  <div class="topbar"><div class="wrap">
+    <span>ثانوية فهد الدويري للبنين · منطقة حولي التعليمية</span>
+    <div class="topbar__links"><a href="/assistant.html">المساعد الذكي</a><a href="/school.html">دخول المعلمين</a><a href="mailto:Aij86@icloud.com">تواصل معنا</a></div>
+  </div></div>
+  <div class="masthead"><div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">م</span><span><b>مدرستي</b><small>منصة المراجعة التفاعلية للمرحلة الثانوية</small></span></a>
+    <a class="btn btn--primary nav__cta" href="/">الصفحة الرئيسية</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="فتح القائمة"><span></span></button>
+  </div></div>
+  <nav class="mainnav nav__links" aria-label="القائمة الرئيسية"><div class="wrap">
+    <a href="/">الرئيسية</a>
+    <a href="/#gs">الصفوف الدراسية</a>
+    <a href="/assistant.html">المساعد الذكي</a>
+    <a href="/about.html">عن المعلم</a>
+    <a href="/school.html">دخول المعلمين</a>
+    <a href="mailto:Aij86@icloud.com">تواصل</a>
+  </div></nav>
 </header>
 <main id="top">
   <section class="lost" style="padding-top:calc(var(--nav) + var(--s-7))">

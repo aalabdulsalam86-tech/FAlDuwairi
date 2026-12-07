@@ -6,13 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مدرستي: ألعاب مراجعة وحصص تفاعلية لطلاب الثانوية في الكويت</title>
 <meta name="description" content="منصة مدرستي لطلاب ثانوية فهد الدويري للبنين: أكثر من ٣٠٠٠ سؤال مراجعة مع الشرح، وحصص تفاعلية، ومساعد ذكي للصفوف من العاشر إلى الثاني عشر.">
-<meta name="page-type" content="software">
-<meta name="site-kind" content="software">
 <link rel="canonical" href="https://madrisati.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#0b0f17">
+<meta name="theme-color" content="#14254A">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://madrisati.com/">
 <meta property="og:title" content="مدرستي | أ. عبدالله العبدالسلام">
@@ -27,139 +25,120 @@
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
-/* ---- page CSS: hero visual and the course views ---- */
-.hero{position:relative;min-height:100svh;padding:calc(var(--nav) + var(--s-7)) 0 var(--s-8);display:flex;align-items:center;overflow:hidden;isolation:isolate}
-.hero__fx{position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(60% 55% at 22% 40%,rgba(34,211,238,.10),transparent 70%)}
-.hero__fx canvas{width:100%;height:100%;display:block;opacity:.8;
-  -webkit-mask-image:radial-gradient(70% 70% at 25% 45%,#000 30%,transparent 100%);mask-image:radial-gradient(70% 70% at 25% 45%,#000 30%,transparent 100%)}
-.hero .grid{align-items:center;row-gap:var(--s-7)}
-.hero__copy{grid-column:1 / span 6;display:grid;gap:var(--s-5)}
-.hero__copy h1{font-size:var(--t-h1);font-weight:500;line-height:1.15;letter-spacing:-.015em}
-.hero__copy .lead{font-size:var(--t-lead);color:var(--muted);max-width:52ch;line-height:1.8}
-.hero__copy .btn-row{margin-top:var(--s-3)}
-.hero__visual{grid-column:8 / span 5}
-.fx-pause{position:absolute;inset-inline-end:var(--gut);bottom:var(--s-5);width:44px;height:44px;border-radius:var(--r-btn);border:1px solid var(--line);background:var(--g-main);color:var(--muted);display:grid;place-items:center;cursor:pointer;transition:color var(--t-fast),border-color var(--t-fast)}
-.fx-pause:hover{color:var(--ink);border-color:var(--line-strong)}
-.fx-pause svg{width:16px;height:16px}
+/* search in the masthead */
+.search{position:relative;flex:0 1 380px;margin-inline-start:auto}
+.search form{display:flex;gap:var(--s-2)}
+.search input{flex:1;min-width:0;height:44px;border:1px solid var(--line-strong);border-radius:var(--r-btn);padding:0 14px;font-size:15px;background:#fff}
+.search input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--navy)}
+.search button{height:44px;padding:0 18px;border:0;border-radius:var(--r-btn);background:var(--navy);color:#fff;font-weight:700;cursor:pointer}
+.search__results{position:absolute;inset-inline:0;top:calc(100% + 6px);z-index:25;background:#fff;border:1px solid var(--line-strong);border-radius:var(--r-lg);box-shadow:0 12px 28px rgba(20,37,74,.12);padding:var(--s-2);display:none;max-height:360px;overflow:auto}
+.search__results.is-open{display:block}
+.search__results button{display:flex;width:100%;align-items:center;gap:var(--s-3);min-height:44px;padding:var(--s-2) var(--s-3);border:0;background:transparent;border-radius:var(--r-md);cursor:pointer;text-align:start;font-size:16px}
+.search__results button:hover,.search__results button:focus-visible{background:var(--action-soft)}
+.search__results small{color:var(--muted);margin-inline-start:auto;font-size:14px}
+.search__results p{padding:var(--s-3);color:var(--muted);font-size:15px}
+@media (max-width:1023px){.search{flex-basis:300px}}
+@media (max-width:639px){.search{display:none}}
 
-/* the game, as live HTML */
-.app-frame{background:var(--g-raise);border:1px solid var(--line-strong);border-radius:var(--r-lg);overflow:hidden}
-.app-frame__bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);padding:var(--s-4) var(--s-5);border-bottom:1px solid var(--line);font-size:var(--t-small)}
-.app-frame__bar b{font-weight:500}
-.app-frame__body{padding:var(--s-5);display:grid;gap:var(--s-4)}
-.progress{height:4px;border-radius:4px;background:var(--line);overflow:hidden}
-.progress i{display:block;height:100%;width:30%;background:var(--action);border-radius:4px}
-.q{font-size:20px;font-weight:500;line-height:1.5}
-.opts{display:grid;gap:var(--s-2)}
-.opt{display:flex;align-items:center;gap:var(--s-3);min-height:48px;padding:var(--s-2) var(--s-4);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px}
-.opt span{width:28px;height:28px;flex-shrink:0;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;font-size:var(--t-label);color:var(--muted)}
-.opt.is-right{border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.08)}
-.opt.is-right span{background:var(--ok);border-color:var(--ok);color:#052016}
-.opt.is-right{animation:m-right 3.2s var(--ease) infinite}
-@keyframes m-right{0%,22%{background:transparent;border-color:var(--line)}30%,100%{background:rgba(52,211,153,.08);border-color:rgba(52,211,153,.55)}}
-.explain{border-inline-start:2px solid var(--ok);padding:var(--s-2) var(--s-4);font-size:16px;color:var(--muted);line-height:1.7}
-.explain b{color:var(--ink);font-weight:500}
+/* hero */
+.hero{padding-top:var(--s-6) !important}
+.hero__panel{background:var(--navy);color:#fff;border-radius:var(--r-lg);overflow:hidden;display:flex;flex-wrap:wrap}
+.hero__copy{flex:1 1 520px;padding:56px 48px;display:flex;flex-direction:column;gap:var(--s-5)}
+.hero__copy .eyebrow{color:var(--gold-ink);font-size:15px;font-weight:500}
+.hero__copy h1{font-size:var(--t-h1);line-height:1.3;font-weight:700}
+.hero__copy .lead{font-size:var(--t-lead);line-height:1.8;color:var(--on-dark);max-width:52ch}
+.hero__visual{flex:1 1 380px;min-height:320px;background:var(--navy-2);display:flex;align-items:center;justify-content:center;padding:var(--s-6)}
+.qcard{background:#fff;color:var(--ink);border-radius:10px;padding:var(--s-5);width:100%;max-width:400px;display:flex;flex-direction:column;gap:var(--s-3)}
+.qcard__top{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.qcard__q{font-size:19px;font-weight:700}
+.qcard .opt{border:1px solid var(--line);border-radius:var(--r-md);padding:10px 14px;font-size:16px}
+.qcard .opt.is-right{border:2px solid var(--ok);background:var(--ok-soft);padding:9px 13px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.qcard .opt.is-right svg{width:18px;height:18px;color:var(--ok)}
+.qcard .explain{font-size:15px;color:var(--muted);line-height:1.7}
+@media (max-width:639px){.hero__copy{padding:36px 24px}.hero__visual{padding:var(--s-5)}}
+
+.stats{padding-top:var(--s-5) !important}
+
+/* services */
+.services .grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.services .card[hidden]{display:none}
 
 /* grades */
-.grades .card{min-height:200px}
-.grades .span-4{grid-column:span 4}
-.grades .span-6{grid-column:span 6}
-.grade__head{display:flex;align-items:center;gap:var(--s-3)}
-
-/* how it works */
-.steps .card{grid-column:span 4;min-height:220px}
-.step-n{width:36px;height:36px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;font-size:var(--t-small);font-weight:500;color:var(--action)}
-.stats{grid-column:1 / -1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-5);margin-top:var(--s-7);padding-top:var(--s-6);border-top:1px solid var(--line)}
-
-/* teacher */
-.teacher .grid{align-items:center}
-.teacher__photo{grid-column:1 / span 5;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;max-height:560px;background:var(--g-raise)}
-.teacher__photo img{width:100%;height:100%;object-fit:cover;object-position:center 15%;transition:transform 600ms var(--ease)}
-.teacher__photo:hover img{transform:scale(1.03)}
-.teacher__copy{grid-column:7 / span 6;display:grid;gap:var(--s-5)}
-.teacher__copy .role{font-size:var(--t-lead);color:var(--muted)}
-.teacher__copy p{max-width:58ch}
+.grades .grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.grades .card{min-height:180px}
 
 /* course views */
 .view{display:none}
 .view.is-active{display:block}
-.view-page{padding:calc(var(--nav) + var(--s-7)) 0 var(--s-9);min-height:100svh}
-.back{display:inline-flex;align-items:center;gap:var(--s-2);height:44px;padding:0 var(--s-4);margin-bottom:var(--s-6);border-radius:var(--r-btn);border:1px solid var(--line-strong);background:transparent;cursor:pointer;font-size:16px;font-weight:500;transition:border-color var(--t-fast),transform var(--t-fast)}
-.back:hover{border-color:var(--ink);transform:translateY(-1px)}
-.back:active{transform:translateY(1px)}
-.back svg{width:16px;height:16px}
-.view-head{display:flex;align-items:center;gap:var(--s-5);margin-bottom:var(--s-7)}
-.view-head__icon{width:64px;height:64px;flex-shrink:0;border-radius:var(--r-md);background:var(--g-raise);border:1px solid var(--line);display:grid;place-items:center;font-size:32px}
-.view-head h1{font-size:var(--t-h2);font-weight:500;line-height:1.2}
+.view-page{padding:var(--s-6) 0 var(--s-8)}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2);font-size:15px;color:var(--muted);margin-bottom:var(--s-5)}
+.crumbs button{background:none;border:0;padding:0;min-height:44px;color:var(--navy);font-weight:500;cursor:pointer}
+.crumbs button:hover{text-decoration:underline}
+.view-head{display:flex;align-items:center;gap:var(--s-5);margin-bottom:var(--s-6);background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:var(--r-lg);padding:var(--s-5)}
+.view-head__icon{width:64px;height:64px;flex-shrink:0;border-radius:var(--r-md);background:var(--action-soft);display:grid;place-items:center;font-size:32px}
+.view-head h1{font-size:var(--t-h2);font-weight:700;line-height:1.3;color:var(--navy)}
 .view-head p{color:var(--muted);margin-top:var(--s-1)}
-.subjects{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-.subjects .card{min-height:168px}
-.segmented{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-1);padding:var(--s-1);border:1px solid var(--line);border-radius:calc(var(--r-btn) + 4px);background:var(--g-alt);margin-bottom:var(--s-5)}
-.segmented button{min-height:64px;border:1px solid transparent;border-radius:var(--r-btn);background:transparent;cursor:pointer;display:grid;gap:2px;place-content:center;font-size:18px;font-weight:500;color:var(--muted);transition:color var(--t-fast),background-color var(--t-fast)}
+.subjects{grid-template-columns:repeat(auto-fill,minmax(220px,1fr)) !important}
+.subjects .card{min-height:160px}
+.segmented{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-1);padding:var(--s-1);border:1px solid var(--line);border-radius:calc(var(--r-btn) + 4px);background:#fff;margin-bottom:var(--s-5)}
+.segmented button{min-height:68px;border:1px solid transparent;border-radius:var(--r-btn);background:transparent;cursor:pointer;display:grid;gap:2px;place-content:center;font-size:18px;font-weight:700;color:var(--muted);transition:color var(--t-fast),background-color var(--t-fast)}
 .segmented button small{font-size:var(--t-small);font-weight:400}
-.segmented button:hover{color:var(--ink)}
-.segmented button[aria-pressed="true"]{background:var(--g-raise);border-color:var(--line-strong);color:var(--ink)}
-.segmented button[aria-pressed="true"] small{color:var(--muted)}
-.semesters .card{grid-column:span 6;min-height:200px}
-.sem-n{font-size:var(--t-stat);font-weight:500;color:var(--action);line-height:1}
-.rows{border-top:1px solid var(--line)}
-.row{display:flex;align-items:center;gap:var(--s-5);width:100%;min-height:80px;padding:var(--s-4) var(--s-2);background:transparent;border:0;border-bottom:1px solid var(--line);cursor:pointer;text-align:start;transition:background-color var(--t-fast)}
-.row:hover{background:var(--g-alt)}
-.row__n{width:44px;height:44px;flex-shrink:0;border-radius:var(--r-sm);border:1px solid var(--line-strong);display:grid;place-items:center;font-size:var(--t-small);font-weight:500;color:var(--action)}
+.segmented button:hover{color:var(--navy)}
+.segmented button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.segmented button[aria-pressed="true"] small{color:var(--on-dark)}
+.semesters .card{grid-column:span 6;min-height:190px}
+.sem-n{width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700}
+.rows{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.row{display:flex;align-items:center;gap:var(--s-5);width:100%;min-height:80px;padding:var(--s-4) var(--s-5);background:transparent;border:0;border-bottom:1px solid var(--line);cursor:pointer;text-align:start;transition:background-color var(--t-fast)}
+.row:last-child{border-bottom:0}
+.row:hover{background:var(--action-soft)}
+.row__n{width:44px;height:44px;flex-shrink:0;border-radius:var(--r-sm);background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700}
 .row__t{flex:1;min-width:0}
-.row__t b{display:block;font-size:18px;font-weight:500}
+.row__t b{display:block;font-size:18px;font-weight:700}
 .row__t span{display:block;font-size:var(--t-small);color:var(--muted);margin-top:2px}
-.row .card__go{flex-shrink:0}
-.empty{border:1px dashed var(--line-strong);border-radius:var(--r-lg);padding:var(--s-8) var(--s-5);text-align:center;color:var(--muted)}
-.empty h3{color:var(--ink);font-size:var(--t-h3);font-weight:500;margin-bottom:var(--s-2)}
-
-@media (max-width:1023px){
-  .hero__copy{grid-column:1 / -1}
-  .hero__visual{grid-column:1 / -1;max-width:560px}
-  .grades .span-4,.grades .span-6{grid-column:span 6}
-  .steps .card{grid-column:span 12;min-height:0}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .teacher__photo{grid-column:1 / span 5}
-  .teacher__copy{grid-column:6 / span 7}
-}
-@media (max-width:767px){
-  .grades .span-4,.grades .span-6{grid-column:1 / -1}
-  .grades .card{min-height:0}
-  .teacher__photo{grid-column:1 / -1;aspect-ratio:1/1;max-height:420px}
-  .teacher__copy{grid-column:1 / -1}
-  .semesters .card{grid-column:1 / -1}
-}
+.empty{background:#fff;border:1px dashed var(--line-strong);border-radius:var(--r-lg);padding:var(--s-8) var(--s-5);text-align:center;color:var(--muted)}
+.empty h3{color:var(--navy);font-size:var(--t-h3);font-weight:700;margin-bottom:var(--s-2)}
+@media (max-width:767px){.semesters .card{grid-column:1 / -1}}
 @media (max-width:639px){
-  .hero{padding-top:calc(var(--nav) + var(--s-6))}
-  .view-head{gap:var(--s-4)}
+  .view-head{gap:var(--s-4);padding:var(--s-4)}
   .view-head__icon{width:52px;height:52px;font-size:26px}
-  .subjects{grid-template-columns:1fr 1fr}
-  .subjects .card{min-height:150px;padding:var(--s-4)}
-  .row{gap:var(--s-3)}
+  .subjects{grid-template-columns:1fr 1fr !important}
+  .subjects .card{min-height:140px;padding:var(--s-4)}
+  .row{gap:var(--s-3);padding:var(--s-3) var(--s-4)}
   .row .card__go span{display:none}
   .segmented button{font-size:16px}
 }
-@media (max-width:379px){.subjects{grid-template-columns:1fr}}
+@media (max-width:379px){.subjects{grid-template-columns:1fr !important}}
 </style>
 </head>
 <body>
-<!-- design: taste-skill system rules · kind: software (learning platform) · ground: dark · accent: cyan · type: Tajawal · radius: soft · buttons: solid -->
+<!-- design: classic official, light · navy #14254A + gold #C9A227 · Tajawal -->
+<a class="skip-link" href="#top">انتقل إلى المحتوى</a>
 <header class="nav">
-  <div class="wrap">
-    <a class="skip-link" href="#top">انتقل إلى المحتوى</a>
-    <a class="brand" href="./" onclick="goHome(event)"><span class="mark" aria-hidden="true">م</span>مدرستي</a>
-    <nav class="nav__links" aria-label="القائمة الرئيسية">
-      <a href="#gs" onclick="goGrades(event)">الصفوف</a>
-      <a href="assistant.html">المساعد الذكي</a>
-      <a href="about.html">عن المعلم</a>
-      <a href="school.html">دخول المعلمين</a>
-      <a href="mailto:Aij86@icloud.com">تواصل</a>
-      <a class="btn btn--primary nav__sheet-cta" href="#gs" onclick="goGrades(event)">اختر صفّك</a>
-    </nav>
-    <a class="btn btn--primary nav__cta" href="#gs" onclick="goGrades(event)">اختر صفّك</a>
+  <div class="topbar"><div class="wrap">
+    <span>ثانوية فهد الدويري للبنين · منطقة حولي التعليمية</span>
+    <div class="topbar__links"><a href="assistant.html">المساعد الذكي</a><a href="school.html">دخول المعلمين</a><a href="mailto:Aij86@icloud.com">تواصل معنا</a></div>
+  </div></div>
+  <div class="masthead"><div class="wrap">
+    <a class="brand" href="./" onclick="goHome(event)"><span class="mark" aria-hidden="true">م</span><span><b>مدرستي</b><small>منصة المراجعة التفاعلية للمرحلة الثانوية</small></span></a>
+    <div class="search" role="search">
+      <form onsubmit="event.preventDefault();runSearch(true)">
+        <label for="q" class="sr-only">ابحث عن مادة</label>
+        <input id="q" type="search" placeholder="ابحث عن مادة: حاسوب، كيمياء…" autocomplete="off" aria-controls="q-results" oninput="runSearch(false)" onfocus="runSearch(false)">
+        <button type="submit">بحث</button>
+      </form>
+      <div class="search__results" id="q-results" role="listbox" aria-label="نتائج البحث"></div>
+    </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="فتح القائمة"><span></span></button>
-  </div>
+  </div></div>
+  <nav class="mainnav nav__links" aria-label="القائمة الرئيسية"><div class="wrap">
+    <a href="./" onclick="goHome(event)" aria-current="page">الرئيسية</a>
+    <a href="#gs" onclick="goGrades(event)">الصفوف الدراسية</a>
+    <a href="assistant.html">المساعد الذكي</a>
+    <a href="about.html">عن المعلم</a>
+    <a href="school.html">دخول المعلمين</a>
+    <a href="mailto:Aij86@icloud.com">تواصل</a>
+  </div></nav>
 </header>
 
 <main id="top">
@@ -167,109 +146,79 @@
 <!-- HOME -->
 <div id="page-home" class="view is-active">
 
-<section class="hero" id="hero">
-  <div class="hero__fx" aria-hidden="true"><canvas id="bg"></canvas></div>
-  <div class="wrap">
-    <div class="grid">
-      <div class="hero__copy" data-enter>
-        <h1>ألعاب مراجعة وحصص تفاعلية لطلاب الثانوية في الكويت</h1>
-        <p class="lead">أكثر من ٣٠٠٠ سؤال لمناهج الصفوف من العاشر إلى الثاني عشر، بمساريها العلمي والأدبي. كل جولة ١٠ أسئلة عشوائية، وبعد كل إجابة شرح يوضّح السبب.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="#gs" onclick="goGrades(event)">اختر صفّك
-            <svg class="m-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a class="btn btn--secondary" href="assistant.html">اسأل المساعد الذكي</a>
-        </div>
+<section class="hero"><div class="wrap">
+  <div class="hero__panel">
+    <div class="hero__copy" data-enter>
+      <span class="eyebrow">العام الدراسي ٢٠٢٦ / ٢٠٢٧</span>
+      <h1>راجع دروسك بألعاب تفاعلية وحصص مبنية على مناهج وزارة التربية</h1>
+      <p class="lead">أكثر من ٣٠٠٠ سؤال مع شرح كل إجابة، للصفوف من العاشر إلى الثاني عشر بمساريها العلمي والأدبي.</p>
+      <div class="btn-row">
+        <a class="btn btn--gold" href="#gs" onclick="goGrades(event)">اختر صفّك</a>
+        <a class="btn btn--ghost-dark" href="assistant.html">اسأل المساعد الذكي</a>
       </div>
-      <div class="hero__visual" data-enter>
-        <div class="app-frame" role="img" aria-label="مثال من لعبة مراجعة: سؤال في مادة الحاسوب مع الإجابة الصحيحة وشرحها">
-          <div class="app-frame__bar"><b>💻 حاسوب · الحادي عشر علمي</b><span class="muted">السؤال ٣ من ١٠</span></div>
-          <div class="app-frame__body">
-            <div class="progress"><i></i></div>
-            <p class="q">ما المقصود بقواعد البيانات؟</p>
-            <div class="opts">
-              <div class="opt"><span>أ</span>برامج لتصفح الإنترنت</div>
-              <div class="opt"><span>ب</span>أدوات لتصميم الصور</div>
-              <div class="opt is-right"><span>✓</span>نظام لتخزين وتنظيم البيانات</div>
-              <div class="opt"><span>د</span>لغة برمجة</div>
-            </div>
-            <p class="explain"><b>إجابة صحيحة.</b> قاعدة البيانات نظام يخزّن البيانات وينظّمها ليسهل الوصول إليها.</p>
-          </div>
-        </div>
+    </div>
+    <div class="hero__visual">
+      <div class="qcard" role="img" aria-label="مثال من لعبة مراجعة: سؤال في مادة الحاسوب مع الإجابة الصحيحة وشرحها">
+        <div class="qcard__top"><span>حاسوب · الحادي عشر علمي</span><span>السؤال ٣ من ١٠</span></div>
+        <div class="qcard__q">ما المقصود بقواعد البيانات؟</div>
+        <div class="opt">برامج لتصفح الإنترنت</div>
+        <div class="opt is-right">نظام لتخزين وتنظيم البيانات<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="opt">لغة برمجة</div>
+        <p class="explain">قاعدة البيانات نظام يخزّن البيانات وينظّمها ليسهل الوصول إليها.</p>
       </div>
     </div>
   </div>
-  <button class="fx-pause" type="button" id="fx-pause" aria-pressed="false" aria-label="إيقاف حركة الخلفية">
-    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
-  </button>
-</section>
+</div></section>
 
-<section class="grades section--alt" id="gs">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>اختر صفّك الدراسي. <span class="muted">لكل صف ألعاب مراجعة وحصص تفاعلية للفصلين.</span></h2>
-    </div>
-    <div class="grid" id="grades-grid"></div>
+<section class="stats"><div class="wrap">
+  <div class="stat-row">
+    <div class="stat"><b><bdi dir="ltr">٣٠٠٠+</bdi></b><span>سؤال مع الشرح</span></div>
+    <div class="stat"><b>٨٨</b><span>لعبة مراجعة</span></div>
+    <div class="stat"><b>٢٦</b><span>مادة دراسية</span></div>
+    <div class="stat"><b>٥</b><span>صفوف ومسارات</span></div>
   </div>
-</section>
+</div></section>
 
-<section class="steps" id="how">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>المراجعة في ثلاث خطوات</h2>
-      <p>لا تحتاج إلى حساب أو تسجيل. افتح الموقع من الجوال أو الحاسوب وابدأ.</p>
-    </div>
-    <div class="grid">
-      <div class="card">
-        <span class="step-n">١</span>
-        <h3 class="card__title">اختر الصف والمادة</h3>
-        <p class="card__text">ثم اختر الفصل الدراسي الأول أو الثاني، وحدّد ما تريد: لعبة مراجعة أو حصة تفاعلية.</p>
-      </div>
-      <div class="card">
-        <span class="step-n">٢</span>
-        <h3 class="card__title">العب ١٠ أسئلة عشوائية</h3>
-        <p class="card__text">تُسحب الأسئلة من بنك المادة في كل مرة، فلا تتكرر الجولة نفسها مرتين.</p>
-      </div>
-      <div class="card">
-        <span class="step-n">٣</span>
-        <h3 class="card__title">اقرأ شرح كل إجابة</h3>
-        <p class="card__text">بعد كل سؤال يظهر سبب الإجابة الصحيحة، لتفهم الفكرة بدل حفظها.</p>
-      </div>
-      <div class="stats">
-        <div class="stat"><b><bdi dir="ltr">٣٠٠٠+</bdi></b><span>سؤال مع الشرح</span></div>
-        <div class="stat"><b>٨٨</b><span>لعبة مراجعة</span></div>
-        <div class="stat"><b>٢٦</b><span>مادة دراسية</span></div>
-        <div class="stat"><b>٥</b><span>صفوف ومسارات</span></div>
-      </div>
+<section class="services" id="services"><div class="wrap">
+  <div class="sec-head sec-head--row">
+    <div class="sec-head" style="margin:0"><h2>دليل الخدمات</h2><p>كل ما تحتاجه للمراجعة في مكان واحد</p></div>
+    <div class="tags" role="group" aria-label="تصفية الخدمات">
+      <button type="button" class="chip" aria-pressed="true" data-f="all" onclick="filterServices('all')">الكل</button>
+      <button type="button" class="chip" aria-pressed="false" data-f="student" onclick="filterServices('student')">للطلاب</button>
+      <button type="button" class="chip" aria-pressed="false" data-f="teacher" onclick="filterServices('teacher')">للمعلمين</button>
     </div>
   </div>
-</section>
+  <div class="grid">
+    <a class="card" href="#gs" data-aud="student" onclick="setMode('games');goGrades(event)">
+      <svg class="card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4M15.5 11h.01M18 13h.01"/></svg>
+      <span class="card__title">ألعاب المراجعة</span><span class="card__text">عشرة أسئلة عشوائية في كل جولة مع شرح الإجابة الصحيحة.</span>
+      <span class="card__foot"><span></span><span class="card__go">ابدأ<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+    <a class="card" href="#gs" data-aud="student teacher" onclick="setMode('lessons');goGrades(event)">
+      <svg class="card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>
+      <span class="card__title">الحصص التفاعلية</span><span class="card__text">شرح حصة اليوم حسب الخطة الأسبوعية لوزارة التربية.</span>
+      <span class="card__foot"><span></span><span class="card__go">افتح<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+    <a class="card" href="assistant.html" data-aud="student teacher">
+      <svg class="card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>
+      <span class="card__title">المساعد الذكي</span><span class="card__text">إجابات عن لوائح الطلاب في وزارة التربية، وشرح لأي مادة دراسية.</span>
+      <span class="card__foot"><span></span><span class="card__go">اسأل<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+    <a class="card" href="school.html" data-aud="teacher">
+      <svg class="card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      <span class="card__title">بوابة المعلمين</span><span class="card__text">متابعة أسبوعية لأداء الطلاب وتحليل لكل شعبة.</span>
+      <span class="card__foot"><span></span><span class="card__go">دخول<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+  </div>
+</div></section>
 
-<section class="teacher section--alt" id="teacher">
-  <div class="wrap">
-    <div class="grid">
-      <a class="teacher__photo" href="about.html" aria-label="عن المعلم">
-        <img src="profile.jpg" alt="أ. عبدالله إبراهيم العبدالسلام" loading="lazy" width="800" height="1000">
-      </a>
-      <div class="teacher__copy">
-        <h2 class="h2">أعدّ المنصة معلم حاسوب في ثانوية فهد الدويري</h2>
-        <p class="role">أ. عبدالله إبراهيم العبدالسلام</p>
-        <p>بنيت هذه المنصة ليراجع الطلاب بأسلوب ممتع يعتمد على الفهم لا الحفظ. الأسئلة مبنية على كتب وزارة التربية لكل مادة وفصل دراسي.</p>
-        <div class="btn-row">
-          <a class="btn btn--secondary" href="about.html">تعرّف على المعلم</a>
-          <a class="link link--action" href="mailto:Aij86@icloud.com" style="align-self:center;display:inline-flex;align-items:center;min-height:44px">راسلني على البريد</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="grades" id="gs"><div class="wrap">
+  <div class="sec-head"><h2>الصفوف الدراسية</h2><p>لكل صف ألعاب مراجعة وحصص تفاعلية للفصلين الدراسيين</p></div>
+  <div class="grid" id="grades-grid"></div>
+</div></section>
 
 </div>
 
 <!-- GRADE VIEW -->
 <div id="page-grade" class="view">
   <div class="view-page"><div class="wrap">
-    <button class="back" type="button" onclick="goGrades(event)">
-      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>كل الصفوف</button>
+    <nav class="crumbs" aria-label="مسار التصفح"><button type="button" onclick="goHome(event)">الرئيسية</button><span aria-hidden="true">›</span><button type="button" onclick="goGrades(event)">الصفوف</button><span aria-hidden="true">›</span><span id="gb-crumb"></span></nav>
     <div class="view-head">
       <span class="view-head__icon" id="gb-em" aria-hidden="true">🔟</span>
       <div><h1 id="gb-title">الصف العاشر</h1><p id="gb-sub">اختر المادة</p></div>
@@ -281,26 +230,25 @@
 <!-- SUBJECT VIEW -->
 <div id="page-subject" class="view">
   <div class="view-page"><div class="wrap">
-    <button class="back" type="button" id="subj-back">
-      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>المواد</button>
+    <nav class="crumbs" aria-label="مسار التصفح"><button type="button" onclick="goHome(event)">الرئيسية</button><span aria-hidden="true">›</span><button type="button" onclick="goGrades(event)">الصفوف</button><span aria-hidden="true">›</span><button type="button" id="subj-back"></button><span aria-hidden="true">›</span><span id="sh-crumb"></span></nav>
     <div class="view-head">
       <span class="view-head__icon" id="sh-icon" aria-hidden="true">💻</span>
       <div><h1 id="sh-title">حاسوب</h1><p id="sh-sub">اختر الفصل الدراسي</p></div>
     </div>
     <div class="segmented" role="group" aria-label="نوع المحتوى">
-      <button type="button" id="ms-games" aria-pressed="true" onclick="setMode('games')">🎮 ألعاب المراجعة<small>١٠ أسئلة عشوائية مع الشرح</small></button>
-      <button type="button" id="ms-lessons" aria-pressed="false" onclick="setMode('lessons')">🎓 حصص تفاعلية<small>حصة اليوم وشرح الدروس</small></button>
+      <button type="button" id="ms-games" aria-pressed="true" onclick="setMode('games')">ألعاب المراجعة<small>١٠ أسئلة عشوائية مع الشرح</small></button>
+      <button type="button" id="ms-lessons" aria-pressed="false" onclick="setMode('lessons')">الحصص التفاعلية<small>حصة اليوم وشرح الدروس</small></button>
     </div>
     <div class="grid semesters" id="sem-grid">
-      <button type="button" class="card" onclick="showSemester(curG,1)">
+      <button type="button" class="card card--top" onclick="showSemester(curG,1)">
         <span class="sem-n">١</span>
         <span class="card__title">الفصل الدراسي الأول</span>
-        <span class="card__foot"><span class="muted" id="s1n"></span><span class="card__go"><span id="s1p">ابدأ اللعبة</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        <span class="card__foot"><span id="s1n"></span><span class="card__go"><span id="s1p">ابدأ اللعبة</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
       </button>
-      <button type="button" class="card" onclick="showSemester(curG,2)">
+      <button type="button" class="card card--top-gold" onclick="showSemester(curG,2)">
         <span class="sem-n">٢</span>
         <span class="card__title">الفصل الدراسي الثاني</span>
-        <span class="card__foot"><span class="muted" id="s2n"></span><span class="card__go"><span id="s2p">ابدأ اللعبة</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        <span class="card__foot"><span id="s2n"></span><span class="card__go"><span id="s2p">ابدأ اللعبة</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
       </button>
     </div>
   </div></div>
@@ -309,8 +257,7 @@
 <!-- CHAPTERS VIEW -->
 <div id="page-chapters" class="view">
   <div class="view-page"><div class="wrap">
-    <button class="back" type="button" id="ch-back">
-      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>المادة</button>
+    <nav class="crumbs" aria-label="مسار التصفح"><button type="button" onclick="goHome(event)">الرئيسية</button><span aria-hidden="true">›</span><button type="button" id="ch-back">المادة</button></nav>
     <div class="view-head" style="display:block"><h1 id="ch-title"></h1><p id="ch-sub"></p></div>
     <div class="rows" id="ch-list"></div>
   </div></div>
@@ -322,17 +269,17 @@
   <div class="wrap">
     <div class="footer__top">
       <div>
-        <a class="brand" href="./" onclick="goHome(event)"><span class="mark" aria-hidden="true">م</span>مدرستي</a>
+        <a class="brand" href="./" onclick="goHome(event)"><span class="mark" aria-hidden="true">م</span><span><b>مدرستي</b></span></a>
         <p class="footer__about">منصة مراجعة لطلاب ثانوية فهد الدويري للبنين وكل طلاب المرحلة الثانوية في الكويت.</p>
       </div>
       <div class="footer__cols">
-        <div><h3>المنصة</h3><ul><li><a href="#gs" onclick="goGrades(event)">الصفوف</a></li><li><a href="assistant.html">المساعد الذكي</a></li></ul></div>
-        <div><h3>المعلم</h3><ul><li><a href="about.html">عن المعلم</a></li><li><a href="mailto:Aij86@icloud.com">البريد الإلكتروني</a></li><li><a href="school.html">دخول المعلمين</a></li></ul></div>
+        <div><h3>روابط سريعة</h3><ul><li><a href="#gs" onclick="goGrades(event)">الصفوف الدراسية</a></li><li><a href="assistant.html">المساعد الذكي</a></li><li><a href="school.html">دخول المعلمين</a></li></ul></div>
+        <div><h3>المعلم</h3><ul><li><a href="about.html">أ. عبدالله العبدالسلام</a></li><li><a href="mailto:Aij86@icloud.com">البريد الإلكتروني</a></li></ul></div>
       </div>
     </div>
     <div class="footer__legal">
-      <span>© ٢٠٢٦ مدرستي · أ. عبدالله العبدالسلام</span>
-      <span>معلم حاسوب، ثانوية فهد الدويري للبنين</span>
+      <span>© ٢٠٢٦ مدرستي · جميع الحقوق محفوظة</span>
+      <span>معلم الحاسوب، ثانوية فهد الدويري للبنين</span>
     </div>
   </div>
 </footer>
@@ -726,53 +673,78 @@ const DIRECT_GAMES={
   g12d:{"فرنسي":"fr12d","حاسوب":"cs12d","فلسفة":"phil12d","عربي":"ara12d","تاريخ":"his12d","انجليزي":"eng12d","احصاء":"stat12d","اسلامية":"is12d","دستور":"const12d"}
 };
 
+
 const ARROW='<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const AR_DIGITS=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const reduceMotion=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* grade cards: three in the first row, two in the second, on the same edges */
+/* grade cards */
 const GRADE_ORDER=["g10","g11s","g11d","g12s","g12d"];
-function buildGradeCards(){
+(function buildGradeCards(){
   const box=document.getElementById("grades-grid");
-  GRADE_ORDER.forEach((gid,i)=>{
+  GRADE_ORDER.forEach(gid=>{
     const gr=GR[gid];if(!gr)return;
     const subjects=GS[gid]||[];
     const card=document.createElement("button");
     card.type="button";
-    card.className="card "+(i<3?"span-4":"span-6");
+    card.className="card "+(gid.startsWith("g12")?"card--top-gold":"card--top");
     card.onclick=()=>showGrade(gid);
-    card.innerHTML=`<span class="grade__head"><span class="card__icon" aria-hidden="true">${gr.emoji}</span><span class="card__title">${esc(gr.ar)}</span></span>
-      <span class="tags">${subjects.map(s=>`<span class="tag">${esc(s.n)}</span>`).join("")}</span>
+    card.innerHTML=`<span class="card__title">${esc(gr.ar)}</span>
+      <span class="tags">${subjects.slice(0,4).map(s=>`<span class="tag">${esc(s.n)}</span>`).join("")}${subjects.length>4?`<span class="tag"><bdi dir="ltr">+${AR_DIGITS(subjects.length-4)}</bdi></span>`:""}</span>
       <span class="card__foot"><span>عدد المواد: ${AR_DIGITS(subjects.length)}</span><span class="card__go">اختر المادة${ARROW}</span></span>`;
     box.appendChild(card);
   });
+})();
+
+/* service filter */
+function filterServices(f){
+  document.querySelectorAll(".services .chip").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.f===f)));
+  document.querySelectorAll(".services .card").forEach(c=>{c.hidden=f!=="all"&&!c.dataset.aud.split(" ").includes(f)});
 }
-buildGradeCards();
+
+/* subject search */
+const ALL_SUBJ=[];GRADE_ORDER.forEach(g=>(GS[g]||[]).forEach(s=>ALL_SUBJ.push({g,s})));
+const norm=t=>String(t).replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/\s+/g," ").trim().toLowerCase();
+function runSearch(go){
+  const q=norm(document.getElementById("q").value),box=document.getElementById("q-results");
+  if(!q){box.classList.remove("is-open");box.innerHTML="";return}
+  const hits=ALL_SUBJ.filter(x=>norm(x.s.n).includes(q)||norm(GR[x.g].ar).includes(q)).slice(0,12);
+  box.innerHTML=hits.length?hits.map((x,i)=>`<button type="button" role="option" data-i="${i}"><span aria-hidden="true">${x.s.e}</span>${esc(x.s.n)}<small>${esc(GR[x.g].ar)}</small></button>`).join(""):`<p>لا توجد مادة بهذا الاسم.</p>`;
+  box.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{closeSearch();const h=hits[i];curG=h.g;if(h.s.av)showSubject(h.g,h.s);else showGrade(h.g)});
+  box.classList.add("is-open");
+  if(go&&hits.length===1)box.querySelector("button").click();
+}
+function closeSearch(){const b=document.getElementById("q-results");b.classList.remove("is-open");document.getElementById("q").value=""}
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))document.getElementById("q-results").classList.remove("is-open")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("q-results").classList.remove("is-open")});
 
 let curG="g10",curS=1,curSubjName="";
 function showPage(id){
   document.querySelectorAll(".view").forEach(p=>p.classList.remove("is-active"));
   document.getElementById("page-"+id).classList.add("is-active");
+  document.querySelector('.mainnav a[aria-current]')?.removeAttribute("aria-current");
+  if(id==="home")document.querySelector('.mainnav a').setAttribute("aria-current","page");
   window.scrollTo({top:0,behavior:"instant"});
-  if(id==="home")fx.start();else fx.stop();
 }
 function goHome(e){if(e)e.preventDefault();showPage("home")}
 function goGrades(e){
   if(e)e.preventDefault();
   if(!document.getElementById("page-home").classList.contains("is-active"))showPage("home");
-  requestAnimationFrame(()=>document.getElementById("gs").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+  requestAnimationFrame(()=>document.getElementById("gs").scrollIntoView({behavior:reduceMotion()?"auto":"smooth"}));
 }
 function showGrade(g){
   curG=g;const d=GR[g];
   document.getElementById("gb-em").textContent=d.emoji;
   document.getElementById("gb-title").textContent=d.ar;
+  document.getElementById("gb-crumb").textContent=d.ar;
   document.getElementById("gb-sub").textContent="اختر المادة لتصل إلى ألعاب المراجعة والحصص التفاعلية";
   const grid=document.getElementById("subj-grid");grid.innerHTML="";
   GS[g].forEach(s=>{
     const c=document.createElement(s.av?"button":"div");
     if(s.av){c.type="button";c.onclick=()=>showSubject(g,s)}
     c.className="card";
-    c.innerHTML=`<span class="card__icon" aria-hidden="true">${s.e}</span><span class="card__title">${esc(s.n)}</span>
+    c.innerHTML=`<span class="card__emoji" aria-hidden="true">${s.e}</span><span class="card__title">${esc(s.n)}</span>
       <span class="card__foot">${s.av?`<span class="card__go">ابدأ${ARROW}</span>`:`<span>قريباً</span>`}</span>`;
     grid.appendChild(c);
   });
@@ -780,11 +752,12 @@ function showGrade(g){
 }
 function hasDirectGame(g,subjName){return DIRECT_GAMES[g]&&DIRECT_GAMES[g][subjName]}
 function showSubject(g,s){
-  curSubjName=s.n;
+  curG=g;curSubjName=s.n;
   document.getElementById("sh-icon").textContent=s.e;
   document.getElementById("sh-title").textContent=s.n+" · "+GR[g].ar;
+  document.getElementById("sh-crumb").textContent=s.n;
   document.getElementById("sh-sub").textContent="اختر نوع المحتوى، ثم الفصل الدراسي";
-  document.getElementById("subj-back").onclick=()=>showGrade(g);
+  const back=document.getElementById("subj-back");back.textContent=GR[g].ar;back.onclick=()=>showGrade(g);
   const sc=SUBJECT_CHAPTERS[g]&&SUBJECT_CHAPTERS[g][s.n];
   const n1=sc&&sc[1]?sc[1].length:0,n2=sc&&sc[2]?sc[2].length:0;
   document.getElementById("s1n").textContent=n1?"عدد الوحدات: "+AR_DIGITS(n1):"";
@@ -831,31 +804,6 @@ function showSemester(g,sem){
   }
   showPage("chapters");
 }
-
-/* the one effect: a quiet node network behind the hero, paused off-screen, under reduced motion, or by the button */
-const fx=(function(){
-  const cv=document.getElementById("bg"),cx=cv.getContext("2d"),hero=document.getElementById("hero"),btn=document.getElementById("fx-pause");
-  const reduce=matchMedia("(prefers-reduced-motion: reduce)");
-  let ns=[],raf=0,visible=true,paused=reduce.matches,dpr=Math.min(devicePixelRatio||1,2);
-  function size(){const r=hero.getBoundingClientRect();cv.width=r.width*dpr;cv.height=r.height*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
-    const n=Math.round(Math.min(46,r.width/28));ns=Array.from({length:n},()=>({x:Math.random()*r.width,y:Math.random()*r.height,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.6+1}))}
-  function frame(move){
-    const w=cv.width/dpr,h=cv.height/dpr;cx.clearRect(0,0,w,h);
-    if(move)ns.forEach(n=>{n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>w)n.vx*=-1;if(n.y<0||n.y>h)n.vy*=-1});
-    for(let i=0;i<ns.length;i++)for(let j=i+1;j<ns.length;j++){const dx=ns[i].x-ns[j].x,dy=ns[i].y-ns[j].y,d=Math.hypot(dx,dy);
-      if(d<150){cx.beginPath();cx.moveTo(ns[i].x,ns[i].y);cx.lineTo(ns[j].x,ns[j].y);cx.strokeStyle=`rgba(34,211,238,${(1-d/150)*.16})`;cx.lineWidth=.7;cx.stroke()}}
-    ns.forEach(n=>{cx.beginPath();cx.arc(n.x,n.y,n.r,0,Math.PI*2);cx.fillStyle="rgba(34,211,238,.35)";cx.fill()});
-  }
-  function loop(){frame(true);raf=requestAnimationFrame(loop)}
-  function run(){cancelAnimationFrame(raf);raf=0;if(!paused&&visible&&document.getElementById("page-home").classList.contains("is-active"))loop();else frame(false)}
-  function setPaused(p){paused=p;btn.setAttribute("aria-pressed",String(p));btn.setAttribute("aria-label",p?"تشغيل حركة الخلفية":"إيقاف حركة الخلفية");
-    btn.innerHTML=p?'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11a.5.5 0 0 0 .77.42l8.5-5.5a.5.5 0 0 0 0-.84l-8.5-5.5A.5.5 0 0 0 4 2.5z"/></svg>':'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>';run()}
-  btn.addEventListener("click",()=>setPaused(!paused));
-  new IntersectionObserver(e=>{visible=e[0].isIntersecting;run()}).observe(hero);
-  addEventListener("resize",()=>{size();run()});
-  size();setPaused(paused);
-  return{start:()=>{size();run()},stop:()=>{cancelAnimationFrame(raf);raf=0}};
-})();
 </script>
 </body>
 </html>
