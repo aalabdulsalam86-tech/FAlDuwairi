@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#0b0f17">
+<meta name="theme-color" content="#14254A">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="عن المعلم | مدرستي">
 <meta property="og:description" content="معلم الحاسوب في ثانوية فهد الدويري للبنين ومطوّر منصة مدرستي.">
@@ -19,10 +19,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
-.hero{min-height:100svh;padding:calc(var(--nav) + var(--s-7)) 0 var(--s-8);display:flex;align-items:center}
+.hero{padding:var(--s-7) 0 0}
 .hero .grid{align-items:center;row-gap:var(--s-7)}
 .hero__copy{grid-column:1 / span 7;display:grid;gap:var(--s-5)}
-.hero__copy h1{font-size:var(--t-h1);font-weight:500;line-height:1.15;letter-spacing:-.015em}
+.hero__copy h1{font-size:var(--t-h1);font-weight:700;line-height:1.3;color:var(--navy)}
 .hero__copy .lead{font-size:var(--t-lead);color:var(--muted);max-width:50ch;line-height:1.8}
 .hero__photo{grid-column:9 / span 4;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;background:var(--g-raise)}
 .hero__photo img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
@@ -35,8 +35,9 @@
 .facts dt{font-size:var(--t-label);font-weight:500;color:var(--muted)}
 .facts dd{margin:0;font-size:18px;font-weight:500}
 .facts dd small{display:block;font-size:var(--t-small);font-weight:400;color:var(--muted)}
-.mission{display:flex;align-items:center;min-height:70svh}
-.mission blockquote{margin:0;font-size:clamp(26px,1.6vw + 18px,40px);font-weight:500;line-height:1.6;letter-spacing:-.01em;max-width:30ch}
+.mission{display:flex;align-items:center}
+.mission .wrap{max-width:var(--wrap);background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:var(--r-lg);padding:var(--s-7) var(--s-6)}
+.mission blockquote{margin:0;font-size:clamp(24px,1.4vw + 16px,36px);font-weight:700;color:var(--navy);line-height:1.6;letter-spacing:-.01em;max-width:30ch}
 .mission blockquote .muted{display:block;margin-top:var(--s-5);font-size:var(--t-small);font-weight:400;font-style:italic;letter-spacing:0}
 .thanks .grid > .card{grid-column:span 6}
 .thanks .card__text{font-size:16px}
@@ -58,21 +59,25 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#top">انتقل إلى المحتوى</a>
 <header class="nav">
-  <div class="wrap">
-    <a class="skip-link" href="#top">انتقل إلى المحتوى</a>
-    <a class="brand" href="./"><span class="mark" aria-hidden="true">م</span>مدرستي</a>
-    <nav class="nav__links" aria-label="القائمة الرئيسية">
-      <a href="./#gs">الصفوف</a>
-      <a href="assistant.html">المساعد الذكي</a>
-      <a href="about.html" aria-current="page">عن المعلم</a>
-      <a href="school.html">دخول المعلمين</a>
-      <a href="mailto:Aij86@icloud.com">تواصل</a>
-      <a class="btn btn--primary nav__sheet-cta" href="./#gs">اختر صفّك</a>
-    </nav>
+  <div class="topbar"><div class="wrap">
+    <span>ثانوية فهد الدويري للبنين · منطقة حولي التعليمية</span>
+    <div class="topbar__links"><a href="assistant.html">المساعد الذكي</a><a href="school.html">دخول المعلمين</a><a href="mailto:Aij86@icloud.com">تواصل معنا</a></div>
+  </div></div>
+  <div class="masthead"><div class="wrap">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">م</span><span><b>مدرستي</b><small>منصة المراجعة التفاعلية للمرحلة الثانوية</small></span></a>
     <a class="btn btn--primary nav__cta" href="./#gs">اختر صفّك</a>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="فتح القائمة"><span></span></button>
-  </div>
+  </div></div>
+  <nav class="mainnav nav__links" aria-label="القائمة الرئيسية"><div class="wrap">
+    <a href="./">الرئيسية</a>
+    <a href="./#gs">الصفوف الدراسية</a>
+    <a href="assistant.html">المساعد الذكي</a>
+    <a href="about.html" aria-current="page">عن المعلم</a>
+    <a href="school.html">دخول المعلمين</a>
+    <a href="mailto:Aij86@icloud.com">تواصل</a>
+  </div></nav>
 </header>
 
 <main id="top">
