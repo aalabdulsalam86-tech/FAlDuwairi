@@ -12,6 +12,7 @@ Static site, no build step. Served by GitHub Pages on the custom domain in `CNAM
 - Same look everywhere, from three stylesheets: `assets/site.css` (main pages), `games/game.css` (every game page, used by `games/game.js`), `lessons/lesson.css` (every lesson page, used by `lessons/lesson.js`). `school.html` keeps its own `<style>` with the same tokens (don't link `site.css` there, class names clash). `lessons/sdlc-light.css` overrides the SDLC lesson's own styles.
 - Game and lesson pages no longer carry their own `<style>`; edit the shared stylesheet. Subjects no longer get their own accent colour.
 - Light/dark switch: `assets/theme.js`, loaded in `<head>` without `defer` on every page. Light is the default; the choice is saved in localStorage (`madrisati-theme`) and sets `data-theme="dark"` on `<html>`. Each stylesheet has a `[data-theme="dark"]` block. Use `--navy`/`--c` for navy text (it turns light in dark mode) and `--navy-bg`/`--cbg` for navy backgrounds.
+- Shared CSS/JS links carry a version tag (`?v=20261207`). When you change a shared file, bump the tag on every page that links it (one search-and-replace), or visitors may get the old file with the new page.
 - Logo: `assets/logo.svg` (open book with a gold bookmark on navy). `favicon.svg`, `favicon.ico` and `apple-touch-icon.png` are made from it.
 
 ## taste-skill
