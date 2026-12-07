@@ -351,7 +351,7 @@ function resetTimer() { stopTimer(); T.left = T.total; drawTimer(); }
 
 // ---------- BOOT ----------
 (async function boot() {
-  if (CFG.color) document.documentElement.style.setProperty("--c", CFG.color);
+  // the site design uses one navy accent for every subject (CFG.color is kept in the configs but not applied)
   if (CFG.title) { document.title = CFG.title; $("brand").textContent = CFG.title; }
   try {
     const r = await fetch(CFG.jsonFile);

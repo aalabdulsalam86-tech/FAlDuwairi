@@ -9,8 +9,10 @@ Static site, no build step. Served by GitHub Pages on the custom domain in `CNAM
 - Light "classic official" look modelled on moe.edu.kw: light grey/white grounds, navy `#14254A` (`--navy`, also `--action`), gold `#C9A227` (`--gold`) for lines, badges and buttons on navy only (never body text on white). Navy footer and hero panel. No violet or purple.
 - Header on every main page: dark top strip (`.topbar`), white masthead (`.masthead`, brand + one button), navy sticky menu bar (`.mainnav`, gold underline on the current page). No ministry logo or ministry name as branding.
 - Spacing scale `--s-1` to `--s-10`, one card recipe (`.card`), one button pair (`.btn--primary`, `.btn--secondary`), 44px minimum tap targets.
-- `school.html` (teachers portal) keeps its own CSS (still the older dark tokens); don't link `site.css` there, its class names clash.
-- `games/` and `lessons/` have their own per-subject styles and are not part of the shared system yet.
+- Same look everywhere, from three stylesheets: `assets/site.css` (main pages), `games/game.css` (every game page, used by `games/game.js`), `lessons/lesson.css` (every lesson page, used by `lessons/lesson.js`). `school.html` keeps its own `<style>` with the same tokens (don't link `site.css` there, class names clash). `lessons/sdlc-light.css` overrides the SDLC lesson's own styles.
+- Game and lesson pages no longer carry their own `<style>`; edit the shared stylesheet. Subjects no longer get their own accent colour.
+- Light/dark switch: `assets/theme.js`, loaded in `<head>` without `defer` on every page. Light is the default; the choice is saved in localStorage (`madrisati-theme`) and sets `data-theme="dark"` on `<html>`. Each stylesheet has a `[data-theme="dark"]` block. Use `--navy`/`--c` for navy text (it turns light in dark mode) and `--navy-bg`/`--cbg` for navy backgrounds.
+- Logo: `assets/logo.svg` (open book with a gold bookmark on navy). `favicon.svg`, `favicon.ico` and `apple-touch-icon.png` are made from it.
 
 ## taste-skill
 The design follows the rules of taste-skill (github.com/Leonxlnx/taste-skill, MIT). To install it for this project in Claude Code:
