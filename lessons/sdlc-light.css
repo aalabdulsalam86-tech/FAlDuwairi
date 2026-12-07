@@ -1,0 +1,101 @@
+/* مدرستي — light "classic official" override for the SDLC lesson (sdlc-cyberpunk.html).
+   Loaded after the page's own <style>; keeps its layout and script, replaces the neon look. */
+:root{--neon-pink:#14254A;--neon-cyan:#14254A;--neon-purple:#14254A;--neon-yellow:#8A6D12;--neon-green:#1F8A5B;--neon-orange:#B5541C;
+  --bg-deep:#F4F6F9;--bg-dark:#FFFFFF;--bg-card:#FFFFFF;--border-glow:#E2E7EF}
+body{font-family:"Tajawal","Arial",sans-serif;background:#F4F6F9;color:#1B2433}
+.bg-grid,.bg-gradient,.scanline,.particle,.code-snippet{display:none!important}
+header{background:#14254A;color:#fff;padding:2rem 1.5rem 1.5rem;border-bottom:3px solid #C9A227}
+.logo-badge{font-family:"Tajawal",sans-serif;font-size:14px;letter-spacing:0;color:#14254A;background:#C9A227;border:0;border-radius:4px;box-shadow:none;font-weight:700}
+h1{font-family:"Tajawal",sans-serif;font-weight:700;background:none;-webkit-text-fill-color:#fff;color:#fff;animation:none;text-shadow:none}
+.subtitle{font-family:"Tajawal",sans-serif;color:#D5DCEA;letter-spacing:0;opacity:1}
+.tabs{background:#fff;border-bottom:1px solid #E2E7EF;padding:1rem}
+.tab{background:#fff;border:1px solid #CBD3DF;color:#14254A;clip-path:none;border-radius:8px;letter-spacing:0;font-family:"Tajawal",sans-serif;font-weight:700;min-height:44px;font-size:15px}
+.tab:hover{color:#14254A;border-color:#14254A;box-shadow:none}
+.tab.active{background:#14254A;color:#fff;border-color:#14254A;box-shadow:none}
+.journey-intro p,.timeline-card p,.research-card p{color:#5B6678}
+.journey-intro .code-hint{font-family:ui-monospace,Menlo,monospace;color:#1F8A5B}
+.progress-line{background:#E2E7EF}
+.progress-fill{background:#C9A227;box-shadow:none}
+.stage-dot{background:#fff;border:2px solid #CBD3DF;color:#5B6678;font-family:"Tajawal",sans-serif}
+.stage-dot:hover{border-color:#14254A}
+.stage-dot.active{background:#14254A;border-color:#14254A;color:#fff;box-shadow:0 0 0 4px rgba(201,162,39,.35)}
+.stage-dot.completed{background:#EAF6F0;border-color:#1F8A5B;color:#1F8A5B}
+.stage-viewer{background:#fff;border:1px solid #E2E7EF;border-top:4px solid #14254A;border-radius:12px;clip-path:none;backdrop-filter:none;box-shadow:0 4px 16px rgba(20,37,74,.05)}
+.stage-viewer::before,.research-card::before{display:none}
+.stage-big-num{font-family:"Tajawal",sans-serif;background:none;-webkit-text-fill-color:#C9A227;color:#C9A227}
+.stage-label{font-family:"Tajawal",sans-serif;letter-spacing:0;color:#5B6678;font-size:13px}
+.stage-title{color:#14254A}
+.stage-brief{color:#5B6678}
+.info-block{background:#F4F6F9;border:1px solid #E2E7EF;border-radius:10px}
+.info-block::before{background:#C9A227;width:40px}
+.info-block h3{font-family:"Tajawal",sans-serif;letter-spacing:0;color:#14254A;font-size:15px}
+.info-block p{color:#1B2433}
+.info-block strong{color:#14254A;font-weight:700}
+.info-block .accent-pink{color:#14254A}
+.info-block .accent-green{color:#1F8A5B}
+.real-world{background:#FFF8E6;border-color:#EBD38A}
+.real-world::before{background:#C9A227}
+.real-world h3{color:#5C4A0E}
+.tool-chip{font-family:ui-monospace,Menlo,monospace;background:#EEF2F8;border:1px solid #CBD3DF;color:#14254A;border-radius:6px}
+.tool-chip:hover{background:#E2E9F5;box-shadow:none}
+.nav-controls{border-top:1px solid #E2E7EF}
+.nav-btn{background:#fff;border:1px solid #CBD3DF;color:#14254A;clip-path:none;border-radius:8px;min-height:44px;font-family:"Tajawal",sans-serif;font-weight:700}
+.nav-btn:hover:not(:disabled){background:#fff;color:#14254A;border-color:#14254A;box-shadow:none}
+.nav-btn.primary{background:#14254A;border-color:#14254A;color:#fff}
+.nav-btn.primary:hover:not(:disabled){background:#1C3263;color:#fff;box-shadow:none}
+.timeline-node{border-bottom:1px solid #E2E7EF}
+.timeline-year{font-family:"Tajawal",sans-serif;color:#14254A}
+.timeline-year.era-new{color:#8A6D12}
+.timeline-year.era-future{color:#1F8A5B}
+.timeline-card{background:#fff;border:1px solid #E2E7EF;border-radius:10px}
+.timeline-card:hover{border-color:#14254A;box-shadow:none}
+.timeline-card h4{color:#14254A}
+.era-divider{font-family:"Tajawal",sans-serif;letter-spacing:0;color:#1F8A5B;border-top:1px dashed #CBD3DF;font-size:14px}
+.research-card{background:#fff;border:1px solid #E2E7EF;border-radius:12px;clip-path:none}
+.research-card:hover{border-color:#14254A;box-shadow:0 6px 18px rgba(20,37,74,.08)}
+.research-card h4{color:#14254A}
+.research-tag{font-family:"Tajawal",sans-serif;letter-spacing:0;color:#1F8A5B;border-top:1px solid #E2E7EF;font-size:13px}
+.progress-orb-container,.quiz-card{background:#fff;border:1px solid #E2E7EF;border-radius:12px}
+.progress-orb-label,.quiz-q-num{font-family:"Tajawal",sans-serif;letter-spacing:0;color:#5B6678;font-size:13px}
+.progress-orb-bar{background:#E2E7EF}
+.progress-orb-fill{background:#C9A227;box-shadow:none}
+.progress-orb-score{font-family:"Tajawal",sans-serif;color:#14254A}
+.quiz-card:hover{border-color:#14254A}
+.quiz-question{color:#14254A}
+.quiz-option{background:#fff;border:2px solid #E2E7EF;color:#1B2433;border-radius:10px;font-family:"Tajawal",sans-serif;min-height:48px}
+.quiz-option:hover:not(:disabled){background:#fff;border-color:#14254A}
+.quiz-option.correct{background:#EAF6F0;border-color:#1F8A5B;color:#1B2433;box-shadow:none}
+.quiz-option.wrong{background:#FBECEA;border-color:#C0392B;color:#1B2433}
+.quiz-feedback.ok{background:#EAF6F0;border-right:3px solid #1F8A5B;color:#174D35}
+.quiz-feedback.no{background:#FBECEA;border-right:3px solid #C0392B;color:#7A2219}
+.glitch:hover::after{display:none}
+footer{background:#14254A;color:#D5DCEA;font-family:"Tajawal",sans-serif;letter-spacing:0;font-size:14px;border-top:0}
+footer .blink{color:#E6C65C;animation:none}
+.transition-overlay{background:#F4F6F9}
+.transition-text{font-family:"Tajawal",sans-serif;color:#14254A;text-shadow:none}
+::-webkit-scrollbar-track{background:#F4F6F9}::-webkit-scrollbar-thumb{background:#CBD3DF}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;transition-duration:1ms!important}}
+/* dark theme (set by the light/dark switch) */
+[data-theme="dark"]{color-scheme:dark}
+[data-theme="dark"] body{background:#0B1222;color:#E8EDF5}
+[data-theme="dark"] .tabs{background:#0F1729;border-bottom-color:rgba(232,237,245,.12)}
+[data-theme="dark"] .tab,[data-theme="dark"] .nav-btn{background:#131C30;border-color:rgba(232,237,245,.24);color:#E8EDF5}
+[data-theme="dark"] .tab.active,[data-theme="dark"] .nav-btn.primary{background:#C9A227;border-color:#C9A227;color:#14254A}
+[data-theme="dark"] .stage-viewer,[data-theme="dark"] .timeline-card,[data-theme="dark"] .research-card,[data-theme="dark"] .progress-orb-container,[data-theme="dark"] .quiz-card{background:#131C30;border-color:rgba(232,237,245,.12)}
+[data-theme="dark"] .stage-viewer{border-top-color:#5E7BC0;box-shadow:none}
+[data-theme="dark"] .stage-dot{background:#131C30;border-color:rgba(232,237,245,.24);color:#9AA6B8}
+[data-theme="dark"] .stage-dot.active{background:#C9A227;border-color:#C9A227;color:#14254A}
+[data-theme="dark"] .stage-title,[data-theme="dark"] .timeline-card h4,[data-theme="dark"] .research-card h4,[data-theme="dark"] .quiz-question,[data-theme="dark"] .info-block h3,[data-theme="dark"] .info-block strong,[data-theme="dark"] .timeline-year,[data-theme="dark"] .progress-orb-score,[data-theme="dark"] .transition-text{color:#C9D6F2}
+[data-theme="dark"] .journey-intro p,[data-theme="dark"] .timeline-card p,[data-theme="dark"] .research-card p,[data-theme="dark"] .stage-brief,[data-theme="dark"] .stage-label{color:#9AA6B8}
+[data-theme="dark"] .info-block{background:#0F1729;border-color:rgba(232,237,245,.12)}
+[data-theme="dark"] .info-block p{color:#E8EDF5}
+[data-theme="dark"] .real-world{background:rgba(201,162,39,.10);border-color:rgba(201,162,39,.35)}
+[data-theme="dark"] .real-world h3{color:#F0DFA6}
+[data-theme="dark"] .tool-chip{background:#1A2540;border-color:rgba(232,237,245,.24);color:#C9D6F2}
+[data-theme="dark"] .quiz-option{background:#0F1729;border-color:rgba(232,237,245,.12);color:#E8EDF5}
+[data-theme="dark"] .quiz-option.correct{background:rgba(63,191,134,.14);border-color:#3FBF86}
+[data-theme="dark"] .quiz-option.wrong{background:rgba(224,92,77,.16);border-color:#E05C4D}
+[data-theme="dark"] .quiz-feedback.ok{background:rgba(63,191,134,.14);color:#8FE0BA}
+[data-theme="dark"] .quiz-feedback.no{background:rgba(224,92,77,.16);color:#F2A49A}
+[data-theme="dark"] .progress-line,[data-theme="dark"] .progress-orb-bar{background:rgba(232,237,245,.12)}
+[data-theme="dark"] .transition-overlay{background:#0B1222}

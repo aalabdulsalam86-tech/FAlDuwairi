@@ -6,16 +6,7 @@
 
 // ----- THEMES (10 color schemes) -----
 const THEMES = [
-  { name: "red",     c: "#f87171", c2: "#b91c1c", bg: "#0a0203", accent: "#fbbf24" },
-  { name: "cyan",    c: "#00f5ff", c2: "#0891b2", bg: "#020617", accent: "#c026d3" },
-  { name: "emerald", c: "#10b981", c2: "#047857", bg: "#022c22", accent: "#fbbf24" },
-  { name: "purple",  c: "#c084fc", c2: "#7e22ce", bg: "#1a0a2e", accent: "#00f5ff" },
-  { name: "gold",    c: "#fbbf24", c2: "#b45309", bg: "#1c1917", accent: "#f87171" },
-  { name: "rose",    c: "#fb7185", c2: "#be123c", bg: "#1f0812", accent: "#fbbf24" },
-  { name: "indigo",  c: "#818cf8", c2: "#4338ca", bg: "#0f0b1f", accent: "#22d3ee" },
-  { name: "teal",    c: "#2dd4bf", c2: "#0f766e", bg: "#042f2e", accent: "#fb923c" },
-  { name: "orange",  c: "#fb923c", c2: "#c2410c", bg: "#1c0f04", accent: "#22d3ee" },
-  { name: "sky",     c: "#38bdf8", c2: "#0369a1", bg: "#020617", accent: "#fbbf24" }
+  { name: "navy", c: "#14254A", c2: "#1C3263", bg: "#F4F6F9", accent: "#C9A227" }   // site design: light, navy and gold
 ];
 
 // ----- ANIMATION STYLES (4 background effects) -----
@@ -43,13 +34,7 @@ function randomOf(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
 // ----- apply theme to CSS variables -----
 function applyTheme(t) {
-  const r = document.documentElement;
-  r.style.setProperty("--c", t.c);
-  r.style.setProperty("--c2", t.c2);
-  r.style.setProperty("--bg", t.bg);
-  r.style.setProperty("--accent", t.accent);
-  r.style.setProperty("--brd", `color-mix(in srgb, ${t.c} 18%, transparent)`);
-  document.body.style.background = t.bg;
+  // colours come from game.css (light and dark); the theme object only colours the confetti
 }
 
 // ----- final messages -----
@@ -312,6 +297,8 @@ let currentAnimLoop = null;
 function resizeBg() { bc.width = innerWidth; bc.height = innerHeight; }
 
 function startAnimation(style) {
+  // the light design has no moving background; the canvas stays hidden (see game.css)
+  return;
   resizeBg();
   currentAnimLoop = style;
   if (style === "network") initNetwork();

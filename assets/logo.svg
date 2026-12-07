@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="مدرستي">
+  <!-- مدرستي logo: an open book on navy, with a gold bookmark -->
+  <rect width="256" height="256" rx="56" fill="#14254A"/>
+  <path d="M40 78c30-12 60-12 88 6v118c-28-18-58-18-88-6z" fill="#FFFFFF"/>
+  <path d="M216 78c-30-12-60-12-88 6v118c28-18 58-18 88-6z" fill="#E9EEF7"/>
+  <path d="M128 84v118" stroke="#14254A" stroke-width="6"/>
+  <path d="M60 104c18-5 36-4 52 4M60 128c18-5 36-4 52 4M60 152c18-5 36-4 52 4" stroke="#C3CDE0" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <path d="M150 62h30v80l-15-12-15 12z" fill="#C9A227"/>
+</svg>
