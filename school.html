@@ -154,7 +154,7 @@ td.why{font-size:13px;color:var(--mut);min-width:340px;white-space:normal;line-h
       <button class="btn gold" style="width:100%">إنشاء الحساب</button>
       <p class="small mt">سيصلك رمز تفعيل على بريد الوزارة للتأكد من أنك معلم. بعد التفعيل:</p>
       <p class="small">• معلمو ثانوية فهد الدويري يختارون الشعب التي يدرّسونها من قائمة المدرسة.</p>
-      <p class="small">• المعلمون من مدارس أخرى يرفعون كشف كل شعبة بصيغة PDF، فتُنشأ الشعبة مع صفحة التحليل نفسها.</p>
+      <p class="small">• المعلمون من مدارس أخرى يضيفون شعبهم بأنفسهم: رفع ملف (PDF أو Excel أو CSV أو نص) أو كتابة الأسماء يدوياً، ويمكن استخدام أسماء مستعارة.</p>
     </form>
     <form id="f-verify" class="hidden" onsubmit="verifyCode(event)">
       <h3 style="margin-bottom:6px">📧 تفعيل الحساب</h3>
@@ -270,12 +270,12 @@ async function enter() {
   } else navHtml += outside.map(btn).join("");
   $("nav-classes").innerHTML = navHtml || `<p class="small" style="padding:8px">لا شعب بعد</p>`;
   $("nav-account").innerHTML = USER.role === "admin" ? "" : isOutside()
-    ? `<button class="ni" onclick="uploadClass()">➕ رفع كشف شعبة (PDF)</button>`
+    ? `<button class="ni" onclick="uploadClass()">➕ إضافة شعبة (ملف أو إدخال يدوي)</button>`
     : `<button class="ni" onclick="editMyClasses()">⚙️ تعديل شعبي</button>`;
   if (CLASSES.length) $("nav-account").innerHTML += `<button class="ni" onclick="printAllReport()">🖨 تقرير تحليل كل الشعب</button>`;
   if (CLASSES.length) openClass(CLASSES[0].code);
   else if (USER.role === "admin") go("teachers");
-  else if (isOutside()) { $("main").innerHTML = `<div class="card"><h3 style="margin-bottom:8px">مرحباً ${esc(USER.name)}</h3><p>بريدك ليس في قائمة معلمي ثانوية فهد الدويري، لذلك تُنشئ شعبك بنفسك: ارفع كشف أسماء كل شعبة بصيغة PDF، وستظهر لك الأسماء لتراجعها قبل الحفظ.</p><div class="bar"><button class="btn" onclick="uploadClass()">➕ رفع كشف شعبة (PDF)</button></div></div>`; }
+  else if (isOutside()) { $("main").innerHTML = `<div class="card"><h3 style="margin-bottom:8px">مرحباً ${esc(USER.name)}</h3><p>بريدك ليس في قائمة معلمي ثانوية فهد الدويري، لذلك تُنشئ شعبك بنفسك: ارفع ملف الأسماء (PDF أو Excel أو CSV أو نص) أو اكتبها يدوياً، ويمكنك استخدام أسماء مستعارة بدل الأسماء الحقيقية. تظهر لك الأسماء لتراجعها قبل الحفظ.</p><div class="bar"><button class="btn" onclick="uploadClass()">➕ إضافة شعبة (ملف أو إدخال يدوي)</button></div></div>`; }
   else { $("main").innerHTML = `<div class="card">اختر الشعب التي تدرّسها من قائمة المدرسة.</div>`; editMyClasses(); }
 }
 function setNav(id) { document.querySelectorAll(".ni").forEach(b => b.classList.remove("on")); const b = $(id); if (b) b.classList.add("on"); }
@@ -796,11 +796,13 @@ async function renderSummary() {   // notebook: ADMIN SUMMARY across all classes
 }
 function renderManage() {
   const c = clsByCode(cur.cls);
-  $("view").innerHTML = (c.owner_id ? `<div class="bar"><input class="inp" style="width:280px;text-align:right" id="cls-label" value="${esc(c.grade_label)}" aria-label="اسم الشعبة"><button class="btn ghost sm" onclick="renameClass()">حفظ اسم الشعبة</button><span class="sp"></span><button class="btn danger sm" onclick="deleteClass()">🗑 حذف الشعبة وسجلاتها</button></div>` : "") + `<div class="bar"><input class="inp" style="width:280px;text-align:right" id="new-name" placeholder="اسم طالب جديد"><button class="btn sm" onclick="addStudent()">➕ إضافة</button></div>
+  $("view").innerHTML = (c.owner_id ? `<div class="bar"><input class="inp" style="width:280px;text-align:right" id="cls-label" value="${esc(c.grade_label)}" aria-label="اسم الشعبة"><button class="btn ghost sm" onclick="renameClass()">حفظ اسم الشعبة</button><span class="sp"></span><button class="btn danger sm" onclick="deleteClass()">🗑 حذف الشعبة وسجلاتها</button></div>` : "") + `<div class="bar"><input class="inp" style="width:280px;text-align:right" id="new-name" placeholder="اسم طالب جديد"><button class="btn sm" onclick="addStudent()">➕ إضافة</button>${c.owner_id ? `<label class="small" style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="new-alias"> اسم مستعار (يُحفظ كما كُتب)</label>` : ""}</div>
   <div class="tbl-wrap"><table><thead><tr><th>م</th><th>الاسم</th><th></th></tr></thead><tbody>${cur.students.map(s => `<tr><td class="n">${s.seq}</td><td><input class="note" style="width:320px" value="${esc(s.name)}" onchange="renameStudent(${s.id},this.value)"></td><td><button class="btn danger sm" onclick="removeStudent(${s.id})">🗑 حذف</button></td></tr>`).join("")}</tbody></table></div>`;
 }
-async function addStudent() { const name = $("new-name").value.trim(); if (!name) return; await api("/students", { method: "POST", body: { class_code: cur.cls, name } }); openClass(cur.cls, "manage"); }
-async function renameStudent(id, name) { await api("/students/" + id, { method: "PATCH", body: { name } }); }
+async function addStudent() { const name = $("new-name").value.trim(); if (!name) return; await api("/students", { method: "POST", body: { class_code: cur.cls, name, alias: !!$("new-alias")?.checked } }); openClass(cur.cls, "manage"); }
+// a name with digits or Latin letters, or a single word, is treated as an alias so it isn't cut down
+const looksAlias = n => /[0-9a-z]/i.test(n) || n.trim().split(/\s+/).length < 2;
+async function renameStudent(id, name) { await api("/students/" + id, { method: "PATCH", body: { name, alias: looksAlias(name) } }); }
 async function removeStudent(id) { if (!confirm("إزالة الطالب من الشعبة؟ (تبقى سجلاته محفوظة)")) return; await api("/students/" + id, { method: "DELETE" }); openClass(cur.cls, "manage"); }
 async function renameClass() { const label = $("cls-label").value.trim(); if (!label) return; await api("/me/own-classes/" + cur.cls, { method: "PATCH", body: { label } }); const c = clsByCode(cur.cls); c.grade_label = label; await enter(); openClass(cur.cls, "manage"); }
 async function deleteClass() { if (!confirm("حذف هذه الشعبة وكل طلابها وسجلاتها نهائياً؟ لا يمكن التراجع.")) return; await api("/me/own-classes/" + cur.cls, { method: "DELETE" }); cur.cls = null; await enter(); }
@@ -898,16 +900,81 @@ function parseStaff(lines) {
 
 // ===================== OUTSIDE TEACHER: UPLOAD A CLASS =====================
 function uploadClass() {
-  modal(`<h3>➕ رفع كشف شعبة</h3>
-    <p class="small" style="margin-bottom:12px">اختر ملف PDF لكشف أسماء الشعبة. يُقرأ الملف على جهازك فقط ولا يُرفع؛ ويُحفظ الاسم الأول والثاني لكل طالب فقط، حسب تعليمات الوزارة.</p>
-    <div class="f"><label for="up-file">ملف الكشف (PDF)</label><input id="up-file" type="file" accept="application/pdf,.pdf" onchange="readClassPdf(this.files[0])"></div>
+  modal(`<h3>➕ إضافة شعبة</h3>
+    <div class="tabs" style="margin-bottom:12px"><button class="tab on" id="up-t-file" onclick="upMode('file')">📄 رفع ملف</button><button class="tab" id="up-t-man" onclick="upMode('man')">⌨️ إدخال يدوي</button></div>
+    <div id="up-file-box">
+      <p class="small" style="margin-bottom:10px">ملف فيه أسماء الطلاب أو أسماؤهم المستعارة: PDF أو Excel (xlsx) أو CSV أو نص (txt). يُقرأ الملف على جهازك فقط ولا يُرفع إلى الخادم.</p>
+      <div class="f"><label for="up-file">الملف</label><input id="up-file" type="file" accept=".pdf,.xlsx,.xls,.csv,.txt,application/pdf,text/plain,text/csv" onchange="readClassFile(this.files[0])"></div>
+    </div>
+    <p class="small hidden" id="up-man-box" style="margin-bottom:10px">اكتب اسم كل طالب في سطر، أو الصقها من أي مكان.</p>
     <div id="up-msg"></div>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin:4px 0 12px;font-size:14px;cursor:pointer"><input type="checkbox" id="up-alias" onchange="countNames()" style="margin-top:4px">
+      <span><b>أسماء مستعارة</b> (مثل «طالب 1» أو «Student 1»): تُحفظ كما كُتبت. بدونها يُحفظ الاسم الأول والثاني فقط من كل اسم، حسب تعليمات الوزارة.</span></label>
     <div class="f"><label for="up-label">اسم الشعبة</label><input id="up-label" placeholder="مثال: الحادي عشر علمي — شعبة 3" maxlength="60"></div>
     <div class="f"><label for="up-names">أسماء الطلاب: اسم في كل سطر <span id="up-count"></span></label>
-      <textarea id="up-names" rows="12" oninput="countNames()" placeholder="تظهر الأسماء هنا بعد قراءة الملف، ويمكنك تعديلها أو لصقها يدوياً"></textarea></div>
+      <textarea id="up-names" rows="11" oninput="countNames()" placeholder="محمد عبدالله&#10;أحمد خالد&#10;…"></textarea></div>
     <div class="bar"><button class="btn" id="up-save" onclick="saveUploadedClass()">إنشاء الشعبة</button><button class="btn ghost" onclick="closeModal()">إلغاء</button></div>`);
 }
-function countNames() { const n = $("up-names").value.split("\n").map(s => s.trim()).filter(Boolean).length; $("up-count").textContent = n ? `(${n} طالباً)` : ""; }
+function upMode(m) {
+  $("up-t-file").classList.toggle("on", m === "file"); $("up-t-man").classList.toggle("on", m === "man");
+  $("up-file-box").classList.toggle("hidden", m !== "file"); $("up-man-box").classList.toggle("hidden", m !== "man");
+  $("up-msg").innerHTML = ""; if (m === "man") $("up-names").focus();
+}
+// an alias is kept as written (letters of any language, digits, spaces, . _ -); a real name keeps first + second name only
+const aliasName = s => String(s || "").normalize("NFKC").replace(/[^\p{L}\p{N}\s._-]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 40);
+const cleanName = (s, alias) => alias ? aliasName(s) : shortName(s);
+function upNames() { const alias = $("up-alias").checked; return $("up-names").value.split("\n").map(s => cleanName(s.trim(), alias)).filter(s => s.length >= (alias ? 1 : 2)); }
+function countNames() {
+  const raw = $("up-names").value.split("\n").filter(x => x.trim()).length, n = upNames().length;
+  $("up-count").textContent = n ? `(${n} طالباً)` : raw ? "(0 — فعّل «أسماء مستعارة» إذا كانت أسماء غير حقيقية)" : "";
+}
+// names with digits or Latin letters look like aliases ("طالب 7", "Student A"): tick the box so they aren't cut down
+function autoAlias(names) {
+  const a = names.filter(n => /[0-9a-z]/i.test(n)).length;
+  if (names.length && a * 2 >= names.length) { $("up-alias").checked = true; return true; }
+  return false;
+}
+// ---- reading names from TXT / CSV / Excel ----
+const SHEETJS = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+let sheetReady = null;
+function loadSheetJs() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  if (!sheetReady) sheetReady = new Promise((ok, fail) => { const s = document.createElement("script"); s.src = SHEETJS; s.onload = () => ok(window.XLSX); s.onerror = () => { sheetReady = null; fail(new Error("تعذّر تحميل قارئ Excel — تحقق من الاتصال بالإنترنت")); }; document.head.appendChild(s); });
+  return sheetReady;
+}
+function csvRows(text) {   // simple CSV / TSV / semicolon reader with quoted fields
+  const sep = (text.split("\n")[0].match(/[\t;,]/) || [","])[0], rows = [];
+  text.replace(/\r/g, "").split("\n").forEach(line => { if (!line.trim()) return; const out = []; let cur = "", q = false;
+    for (const ch of line) { if (ch === '"') q = !q; else if (ch === sep && !q) { out.push(cur); cur = ""; } else cur += ch; }
+    out.push(cur); rows.push(out.map(c => c.trim())); });
+  return rows;
+}
+// pick the names column: a header that says name/اسم/alias, else the column with the most text
+function namesFromRows(rows) {
+  rows = rows.filter(r => r.some(c => String(c).trim()));
+  if (!rows.length) return [];
+  const width = Math.max(...rows.map(r => r.length));
+  const head = rows[0].map(c => String(c).trim().toLowerCase());
+  let col = head.findIndex(h => /(الاسم|اسم|المستعار|name|alias|student)/.test(h)), skip = col >= 0 ? 1 : 0;
+  if (col < 0) { let best = -1; for (let c = 0; c < width; c++) { const score = rows.filter(r => /[\p{L}]{2}/u.test(String(r[c] ?? ""))).length; if (score > best) { best = score; col = c; } } }
+  return rows.slice(skip).map(r => String(r[col] ?? "").trim()).filter(Boolean);
+}
+async function readClassFile(file) {
+  if (!file) return;
+  const ext = (file.name.split(".").pop() || "").toLowerCase();
+  if (ext === "pdf") return readClassPdf(file);
+  $("up-msg").innerHTML = `<p class="small">جاري قراءة الملف…</p>`;
+  try {
+    let names = [];
+    if (ext === "txt") names = (await file.text()).replace(/\r/g, "").split("\n").map(s => s.trim()).filter(Boolean);
+    else if (ext === "csv") names = namesFromRows(csvRows(await file.text()));
+    else if (ext === "xlsx" || ext === "xls") { const X = await loadSheetJs(); const wb = X.read(await file.arrayBuffer(), { type: "array" }); names = namesFromRows(X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: "" })); }
+    else throw new Error("نوع الملف غير مدعوم. استخدم PDF أو Excel أو CSV أو TXT.");
+    const auto = autoAlias(names);
+    $("up-names").value = names.join("\n"); countNames();
+    $("up-msg").innerHTML = names.length ? `<div class="ok">قُرئ ${names.length} اسماً. ${auto ? "تبدو أسماءً مستعارة، ففُعّل خيار «أسماء مستعارة» لتُحفظ كما هي." : "راجعها، وفعّل «أسماء مستعارة» إذا كانت ليست أسماء حقيقية."}</div>` : `<div class="err">لم نجد أسماء في الملف. اكتبها يدوياً في المربع أدناه.</div>`;
+  } catch (e) { $("up-msg").innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+}
 async function readClassPdf(file) {
   if (!file) return;
   $("up-msg").innerHTML = `<p class="small">جاري قراءة الملف…</p>`;
@@ -923,11 +990,11 @@ async function readClassPdf(file) {
 }
 async function saveUploadedClass() {
   const label = $("up-label").value.trim();
-  const students = $("up-names").value.split("\n").map(s => shortName(s.trim())).filter(s => s.split(" ").length >= 1 && s.length >= 2);
+  const alias = $("up-alias").checked, students = upNames();
   if (!label) { $("up-msg").innerHTML = `<div class="err">اكتب اسم الشعبة.</div>`; $("up-label").focus(); return; }
   if (!students.length) { $("up-msg").innerHTML = `<div class="err">لا توجد أسماء طلاب.</div>`; return; }
   $("up-save").disabled = true;
-  try { const d = await api("/me/own-classes", { method: "POST", body: { label, students } }); closeModal(); await enter(); openClass(d.class.code, "entry"); }
+  try { const d = await api("/me/own-classes", { method: "POST", body: { label, students, alias } }); closeModal(); await enter(); openClass(d.class.code, "entry"); }
   catch (e) { $("up-msg").innerHTML = `<div class="err">${esc(e.message)}</div>`; $("up-save").disabled = false; }
 }
 
