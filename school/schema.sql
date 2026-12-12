@@ -44,14 +44,15 @@ CREATE TABLE IF NOT EXISTS progress (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   student_id INTEGER NOT NULL REFERENCES students(id),
   teacher_id INTEGER NOT NULL,          -- 0 = admin
-  week INTEGER NOT NULL,                -- 1..12
+  week INTEGER NOT NULL,                -- 1..12 (computer scheme: 1..13, week 13 = final)
   status TEXT NOT NULL DEFAULT 'present',  -- present | absent | excused | sick | field_trip
   behavior REAL NOT NULL DEFAULT 0,     -- 0..1
   activities REAL NOT NULL DEFAULT 0,   -- 0..2
   practical REAL NOT NULL DEFAULT 0,    -- 0..3
   project REAL,                         -- 0..4  (week 12)
   exam REAL,                            -- 0..10 (week 12)
-  final_result REAL,                    -- /20   (week 12)
+  final_result REAL,                    -- /20 (week 12) · computer scheme: /100 (week 13)
+  worksheet REAL,                       -- computer scheme: worksheets 0..2 per week (behavior is 0..2 too)
   note TEXT,
   updated_at TEXT NOT NULL DEFAULT (datetime('now')),
   UNIQUE(student_id, teacher_id, week)
