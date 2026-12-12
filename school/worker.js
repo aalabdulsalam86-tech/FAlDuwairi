@@ -19,6 +19,10 @@ const CODE_MAX_TRIES = 5;       // wrong attempts before a new code is needed
 const RESEND_COOLDOWN = 60;     // seconds between code emails
 const MAX_OWN_CLASSES = 20;     // classes an outside teacher may upload
 const MAX_CLASS_SIZE = 80;      // students per uploaded class
+// Computer (حاسوب) grading scheme, out of 100: worksheets /20 + behaviour /20 (graded every week, weeks 1-12,
+// each week 0-2, totalled at the end) + final project /20 + final exam /40, entered in week 13.
+const CS_DEPT = /(حاسوب|حاسب|الحاسب|تقنية المعلومات|computer|\bit\b)/i;
+const schemeOf = (dept) => CS_DEPT.test(String(dept || "")) ? "cs" : "std";
 
 // ---------- helpers ----------
 const enc = new TextEncoder();
@@ -54,7 +58,7 @@ async function readToken(env, req) {
     if (!row || !row.active || !row.verified) return null;
     const in_school = await inSchool(env, row.email);
     const own = (await env.DB.prepare("SELECT code FROM classes WHERE owner_id=?").bind(row.id).all()).results.map(r => r.code);
-    return { ...p, name: row.name, department: row.department, in_school, own,
+    return { ...p, name: row.name, department: row.department, scheme: schemeOf(row.department), in_school, own,
       classes: in_school ? JSON.parse(row.classes || "[]") : [] };
   }
   return p;
@@ -109,7 +113,7 @@ async function sendVerifyCode(env, row) {
 const canResend = (row) => !row.verify_sent || nowSec() - row.verify_sent >= RESEND_COOLDOWN;
 async function userOut(env, row) {
   const in_school = await inSchool(env, row.email);
-  return { role: "teacher", id: row.id, email: row.email, name: row.name, department: row.department, in_school,
+  return { role: "teacher", id: row.id, email: row.email, name: row.name, department: row.department, scheme: schemeOf(row.department), in_school,
     classes: in_school ? JSON.parse(row.classes || "[]") : [] };
 }
 
@@ -324,26 +328,42 @@ export default {
         const rows = Array.isArray(body.rows) ? body.rows : [];
         if (!rows.length) return json({ error: "لا توجد بيانات" }, 400, cors);
         const tid = isAdmin && body.teacher_id != null ? Number(body.teacher_id) : me.id;
+        let scheme = me.scheme || "std";
+        if (isAdmin) {
+          if (body.scheme === "cs" || body.scheme === "std") scheme = body.scheme;
+          else if (tid) { const t = await env.DB.prepare("SELECT department FROM teachers WHERE id=?").bind(tid).first(); scheme = schemeOf(t?.department); }
+        }
+        const lastWeek = scheme === "cs" ? 13 : 12;
         const ids = [...new Set(rows.map(r => Number(r.student_id)))];
         const owned = (await env.DB.prepare(`SELECT id,class_code FROM students WHERE id IN (${ids.map(() => "?").join(",")})`).bind(...ids).all()).results;
         for (const s of owned) if (!canSee(s.class_code)) return json({ error: "غير مصرّح" }, 403, cors);
-        const stmt = env.DB.prepare(`INSERT INTO progress(student_id,teacher_id,week,status,behavior,activities,practical,project,exam,final_result,note,updated_at)
-          VALUES(?,?,?,?,?,?,?,?,?,?,?,datetime('now'))
+        const stmt = env.DB.prepare(`INSERT INTO progress(student_id,teacher_id,week,status,behavior,activities,practical,project,exam,final_result,worksheet,note,updated_at)
+          VALUES(?,?,?,?,?,?,?,?,?,?,?,?,datetime('now'))
           ON CONFLICT(student_id,teacher_id,week) DO UPDATE SET status=excluded.status,behavior=excluded.behavior,activities=excluded.activities,
-          practical=excluded.practical,project=excluded.project,exam=excluded.exam,final_result=excluded.final_result,note=excluded.note,updated_at=excluded.updated_at`);
+          practical=excluded.practical,project=excluded.project,exam=excluded.exam,final_result=excluded.final_result,worksheet=excluded.worksheet,note=excluded.note,updated_at=excluded.updated_at`);
         const batch = [];
         for (const r of rows) {
-          const week = Number(r.week); if (!(week >= 1 && week <= 12)) continue;
+          const week = Number(r.week); if (!(week >= 1 && week <= lastWeek)) continue;
           const status = STATUSES.includes(r.status) ? r.status : "present";
           const present = status === "present";
+          const note = r.note ? String(r.note).slice(0, 300) : null;
+          if (scheme === "cs") {
+            const fin = week === 13;
+            batch.push(stmt.bind(Number(r.student_id), tid, week, fin ? "present" : status,
+              !fin && present ? (clamp(r.behavior, 0, 2) ?? 0) : 0, 0, 0,
+              fin ? clamp(r.project, 0, 20) : null,
+              fin ? clamp(r.exam, 0, 40) : null,
+              fin ? clamp(r.final_result, 0, 100) : null,
+              !fin && present ? (clamp(r.worksheet, 0, 2) ?? 0) : (fin ? null : 0), note));
+            continue;
+          }
           batch.push(stmt.bind(Number(r.student_id), tid, week, status,
             present ? (clamp(r.behavior, 0, 1) ?? 0) : 0,
             present ? (clamp(r.activities, 0, 2) ?? 0) : 0,
             present ? (clamp(r.practical, 0, 3) ?? 0) : 0,
             week === 12 ? clamp(r.project, 0, 4) : null,
             week === 12 ? clamp(r.exam, 0, 10) : null,
-            week === 12 ? clamp(r.final_result, 0, 20) : null,
-            r.note ? String(r.note).slice(0, 300) : null));
+            week === 12 ? clamp(r.final_result, 0, 20) : null, null, note));
         }
         if (batch.length) await env.DB.batch(batch);
         return json({ ok: true, saved: batch.length }, 200, cors);
