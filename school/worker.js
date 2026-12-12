@@ -85,6 +85,12 @@ function shortName(full) {
   }
   return out.join(" ");
 }
+// An outside teacher may list students by an alias (e.g. "طالب 7", "Student 7") instead of a real name.
+// Aliases are kept as written: letters (any language), digits, spaces and . _ - only, 40 characters at most.
+function aliasName(s) {
+  return String(s || "").normalize("NFKC").replace(/[^\p{L}\p{N}\s._-]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 40);
+}
+const studentName = (s, alias) => alias ? aliasName(s) : shortName(s);
 async function schoolCodes(env) {
   return (await env.DB.prepare("SELECT code FROM classes WHERE owner_id IS NULL").all()).results.map(r => r.code);
 }
@@ -256,7 +262,8 @@ export default {
       if (path === "/me/own-classes" && method === "POST") {
         if (isAdmin || me.in_school) return json({ error: "رفع الكشوف متاح للمعلمين من خارج ثانوية فهد الدويري فقط" }, 403, cors);
         const label = String(body.label || "").trim().slice(0, 60);
-        const names = (Array.isArray(body.students) ? body.students : []).map(shortName).filter(n => n.length >= 2);
+        const alias = !!body.alias;
+        const names = (Array.isArray(body.students) ? body.students : []).map(n => studentName(n, alias)).filter(n => n.length >= (alias ? 1 : 2));
         if (!label) return json({ error: "اكتب اسم الشعبة (مثال: الحادي عشر علمي — شعبة 3)" }, 400, cors);
         if (!names.length) return json({ error: "لا توجد أسماء طلاب في الكشف" }, 400, cors);
         if (names.length > MAX_CLASS_SIZE) return json({ error: `الحد الأقصى ${MAX_CLASS_SIZE} طالباً في الشعبة` }, 400, cors);
@@ -294,7 +301,8 @@ export default {
         const { class_code, name } = body;
         if (!class_code || !name) return json({ error: "الشعبة والاسم مطلوبان" }, 400, cors);
         if (!owns(class_code)) return json({ error: "غير مصرّح بهذه الشعبة" }, 403, cors);
-        const nm = isAdmin ? String(name).trim() : shortName(name);
+        const nm = isAdmin ? String(name).trim() : studentName(name, !!body.alias);
+        if (!nm) return json({ error: "الاسم مطلوب" }, 400, cors);
         const mx = await env.DB.prepare("SELECT COALESCE(MAX(seq),0) AS m FROM students WHERE class_code=?").bind(class_code).first();
         const r = await env.DB.prepare("INSERT INTO students(class_code,seq,name) VALUES(?,?,?)").bind(class_code, mx.m + 1, nm).run();
         return json({ ok: true, id: r.meta.last_row_id, seq: mx.m + 1 }, 200, cors);
@@ -305,7 +313,7 @@ export default {
         if (!st || !owns(st.class_code)) return json({ error: "غير مصرّح" }, 403, cors);
         if (method === "DELETE") await env.DB.prepare("UPDATE students SET active=0 WHERE id=?").bind(Number(mSt[1])).run();
         else {
-          const name = isAdmin ? String(body.name || "").trim() : shortName(body.name);
+          const name = isAdmin ? String(body.name || "").trim() : studentName(body.name, !!body.alias);
           if (!name) return json({ error: "الاسم مطلوب" }, 400, cors);
           await env.DB.prepare("UPDATE students SET name=? WHERE id=?").bind(name, Number(mSt[1])).run();
         }
