@@ -119,6 +119,12 @@ canvas{max-height:260px}
 [data-theme="dark"] .card,[data-theme="dark"] .modal{border-top-color:#5E7BC0;box-shadow:none}
 [data-theme="dark"] .f input,[data-theme="dark"] .f select,[data-theme="dark"] .f textarea,[data-theme="dark"] .inp,[data-theme="dark"] .note{background:#0F1729}
 [data-theme="dark"] .modal-bg{background:rgba(0,0,0,.6)}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border:1px solid var(--brd2);color:var(--navy);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.letter{direction:ltr;unicode-bidi:isolate;display:inline-block;min-width:34px;text-align:center;border-radius:6px;padding:2px 8px;font-weight:700;font-size:14px}
+.L-A{background:var(--f-grn-bg);color:var(--f-grn)}.L-B{background:#E8F0FB;color:#1C3263}.L-C{background:var(--f-yel-bg);color:var(--f-yel)}.L-D{background:#FDEBD8;color:#8A4A10}.L-F{background:var(--f-red-bg);color:var(--f-red)}
+[data-theme="dark"] .L-B{background:rgba(94,123,192,.2);color:#C9D6F2}[data-theme="dark"] .L-D{background:rgba(224,140,74,.16);color:#F0B88A}
+td.why{font-size:13px;color:var(--mut);min-width:340px;white-space:normal;line-height:1.6}
+.inp.ro{background:var(--soft);font-weight:700;color:var(--navy)}
 @media(max-width:860px){.brand small{display:none}.brand b{white-space:nowrap}.app{grid-template-columns:1fr}.side{border:none;border-bottom:1px solid var(--brd)}.nav{flex-direction:row;flex-wrap:wrap}.two{grid-template-columns:1fr}.main{padding:14px}.hide-m{display:none}.top{padding:0 14px}}
 </style></head>
 <body>
@@ -185,12 +191,17 @@ canvas{max-height:260px}
 // ===================== CONFIG =====================
 const API_URL = "https://falduwairi-school.a-alabdulsalam86.workers.dev";
 // false = login only (before launch): the "register" tab is hidden. Set to true at launch.
-const REGISTRATION_OPEN = false;
+const REGISTRATION_OPEN = true;
 // ==================================================
 const STATUS = { present: "حاضر", absent: "غائب", excused: "غياب بعذر", sick: "مريض", field_trip: "رحلة/نشاط" };
 const WEEKS = [1,2,3,4,5,6,7,8,9,10,11,12];
+const WEEKS13 = [...WEEKS, 13];                 // computer scheme: week 13 = final grades
+const BLOCKS = [[1, 3], [4, 6], [7, 9], [10, 12]];  // 3-week periods
+// Computer (حاسوب) scheme, out of 100 → letter grade. Cut-offs can be changed here.
+const CS_LETTERS = [[93, "A"], [90, "A-"], [87, "B+"], [83, "B"], [80, "B-"], [77, "C+"], [73, "C"], [70, "C-"], [50, "D"], [0, "F"]];
+const EXCUSED = ["excused", "sick", "field_trip"];
 let TOKEN = localStorage.getItem("school_token") || "", USER = null, ALLCLASSES = [], CLASSES = [];
-let cur = { cls: null, week: 1, students: [], progress: {}, teacherFilter: null, view: "entry" };
+let cur = { cls: null, week: 1, students: [], progress: {}, teacherFilter: null, view: "entry", scheme: "std" };
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const r2 = v => Math.round(v * 100) / 100;
@@ -261,6 +272,7 @@ async function enter() {
   $("nav-account").innerHTML = USER.role === "admin" ? "" : isOutside()
     ? `<button class="ni" onclick="uploadClass()">➕ رفع كشف شعبة (PDF)</button>`
     : `<button class="ni" onclick="editMyClasses()">⚙️ تعديل شعبي</button>`;
+  if (CLASSES.length) $("nav-account").innerHTML += `<button class="ni" onclick="printAllReport()">🖨 تقرير تحليل كل الشعب</button>`;
   if (CLASSES.length) openClass(CLASSES[0].code);
   else if (USER.role === "admin") go("teachers");
   else if (isOutside()) { $("main").innerHTML = `<div class="card"><h3 style="margin-bottom:8px">مرحباً ${esc(USER.name)}</h3><p>بريدك ليس في قائمة معلمي ثانوية فهد الدويري، لذلك تُنشئ شعبك بنفسك: ارفع كشف أسماء كل شعبة بصيغة PDF، وستظهر لك الأسماء لتراجعها قبل الحفظ.</p><div class="bar"><button class="btn" onclick="uploadClass()">➕ رفع كشف شعبة (PDF)</button></div></div>`; }
@@ -269,13 +281,21 @@ async function enter() {
 function setNav(id) { document.querySelectorAll(".ni").forEach(b => b.classList.remove("on")); const b = $(id); if (b) b.classList.add("on"); }
 
 // ===================== CLASS VIEW =====================
+async function loadClass(code) {
+  const [s, p] = await Promise.all([api("/students?class=" + code), api("/progress?class=" + code + (USER.role === "admin" ? "&teacher=" + (cur.teacherFilter ?? "all") : ""))]);
+  const progress = {}; p.progress.forEach(r => { progress[r.student_id + "_" + r.week] = r; });
+  const rows = Object.values(progress);
+  // teachers: from their department. admin: from the data (worksheets or a week-13 row mean the computer scheme)
+  const scheme = USER.role === "teacher" ? (USER.scheme || "std") : (rows.some(r => r.worksheet != null || r.week === 13) ? "cs" : "std");
+  return { code, students: s.students, progress, scheme };
+}
 async function openClass(code, view) {
   cur.cls = code; cur.view = view || cur.view || "entry"; setNav("nav-" + code);
   $("main").innerHTML = `<p class="small">جاري التحميل…</p>`;
   try {
-    const [s, p] = await Promise.all([api("/students?class=" + code), api("/progress?class=" + code + (USER.role === "admin" ? "&teacher=" + (cur.teacherFilter ?? "all") : ""))]);
-    cur.students = s.students; cur.progress = {};
-    p.progress.forEach(r => { cur.progress[r.student_id + "_" + r.week] = r; });
+    const d = await loadClass(code);
+    cur.students = d.students; cur.progress = d.progress; cur.scheme = d.scheme;
+    if (cur.scheme !== "cs" && cur.week > 12) cur.week = 12;
     renderClass();
   } catch (e) { $("main").innerHTML = `<div class="err">${esc(e.message)}</div>`; }
 }
@@ -283,17 +303,20 @@ function renderClass() {
   const c = clsByCode(cur.cls);
   const weeksWithData = new Set(Object.values(cur.progress).map(r => r.week));
   $("main").innerHTML = `
-  <div class="hdr"><h2>${esc(clsLabel(c))}</h2><span class="sub">${cur.students.length} طالباً</span><div class="sp"></div>
+  <div class="hdr"><h2>${esc(clsLabel(c))}</h2><span class="sub">${cur.students.length} طالباً</span>${cur.scheme === "cs" ? `<span class="badge">💻 نظام درجات الحاسوب — من 100</span>` : ""}<div class="sp"></div>
     <div class="chips">
       <button class="chip ${cur.view === "entry" ? "on" : ""}" onclick="cur.view='entry';renderClass()">📝 إدخال الأسبوع</button>
       <button class="chip ${cur.view === "grid" ? "on" : ""}" onclick="cur.view='grid';renderClass()">📋 سجل الفصل</button>
       <button class="chip gold ${cur.view === "analysis" ? "on" : ""}" onclick="cur.view='analysis';renderClass()">📊 التحليل</button>
       ${canManage(c) ? `<button class="chip ${cur.view === "manage" ? "on" : ""}" onclick="cur.view='manage';renderClass()">🎓 إدارة الطلاب</button>` : ""}
+      <button class="chip" onclick="printClassReport()" title="تقرير قابل للطباعة لهذه الشعبة">🖨 طباعة تحليل الشعبة</button>
+      <button class="chip" onclick="printAllReport()" title="تقرير قابل للطباعة لكل شعبك">🖨 تحليل كل الشعب</button>
     </div></div>
   <div id="view"></div>`;
-  if (cur.view === "entry") renderEntry(weeksWithData);
-  else if (cur.view === "grid") renderGrid();
-  else if (cur.view === "analysis") renderAnalysis();
+  const cs = cur.scheme === "cs";
+  if (cur.view === "entry") (cs ? renderEntryCS : renderEntry)(weeksWithData);
+  else if (cur.view === "grid") (cs ? renderGridCS : renderGrid)();
+  else if (cur.view === "analysis") (cs ? renderAnalysisCS : renderAnalysis)();
   else if (cur.view === "manage") { if (canManage(c)) renderManage(); else { cur.view = "entry"; renderClass(); } }
 }
 const canManage = c => USER.role === "admin" || (c.owner_id && c.owner_id === USER.id);
@@ -336,10 +359,10 @@ function fillAll(st) { document.querySelectorAll("#entry tbody tr").forEach(tr =
 function fillFull() { document.querySelectorAll("#entry tbody tr").forEach(tr => { if (tr.querySelector(".st").value !== "present") return; tr.querySelector(".b").value = 1; tr.querySelector(".a").value = 2; tr.querySelector(".p").value = 3; rowChanged(tr.querySelector(".b")); }); }
 async function saveWeek() {
   const rows = [...document.querySelectorAll("#entry tbody tr")].map(tr => ({ student_id: +tr.dataset.id, week: cur.week, status: tr.querySelector(".st").value,
-    behavior: tr.querySelector(".b").value, activities: tr.querySelector(".a").value, practical: tr.querySelector(".p").value,
+    behavior: tr.querySelector(".b")?.value, activities: tr.querySelector(".a")?.value, practical: tr.querySelector(".p")?.value, worksheet: tr.querySelector(".w")?.value,
     project: tr.querySelector(".pj")?.value, exam: tr.querySelector(".ex")?.value, final_result: tr.querySelector(".fn")?.value, note: tr.querySelector(".note").value }));
   $("save-msg").textContent = "جاري الحفظ…";
-  try { const d = await api("/progress", { method: "PUT", body: { rows, teacher_id: cur.teacherFilter } }); $("save-msg").textContent = `✓ تم حفظ ${d.saved} سجلاً`; await openClass(cur.cls, "entry"); $("save-msg") && ($("save-msg").textContent = `✓ تم حفظ ${d.saved} سجلاً`); }
+  try { const d = await api("/progress", { method: "PUT", body: { rows, teacher_id: cur.teacherFilter, scheme: cur.scheme } }); $("save-msg").textContent = `✓ تم حفظ ${d.saved} سجلاً`; await openClass(cur.cls, "entry"); $("save-msg") && ($("save-msg").textContent = `✓ تم حفظ ${d.saved} سجلاً`); }
   catch (e) { $("save-msg").textContent = "✗ " + e.message; }
 }
 
@@ -353,8 +376,8 @@ function renderGrid() {
   <div class="bar"><button class="btn ghost" onclick="exportCSV()">⬇ تصدير CSV (بصيغة نظام التحليل)</button></div>`;
 }
 function exportCSV() {
-  const lines = ["student_id,name,class,week,status,behavior,activities,practical,project,exam,weekly_score,final_result"];
-  cur.students.forEach(s => WEEKS.forEach(w => { const r = cur.progress[s.id + "_" + w]; if (!r) return; lines.push([s.id, `"${s.name.replace(/"/g, '""')}"`, cur.cls, w, r.status, r.behavior, r.activities, r.practical, r.project ?? 0, r.exam ?? 0, scoreOf(r) ?? 0, r.final_result ?? ""].join(",")); }));
+  const lines = ["student_id,name,class,week,status,behavior,activities,practical,worksheet,project,exam,weekly_score,final_result"];
+  cur.students.forEach(s => WEEKS13.forEach(w => { const r = cur.progress[s.id + "_" + w]; if (!r) return; lines.push([s.id, `"${s.name.replace(/"/g, '""')}"`, cur.cls, w, r.status, r.behavior, r.activities, r.practical, r.worksheet ?? "", r.project ?? 0, r.exam ?? 0, (cur.scheme === "cs" ? csWeek(r) : scoreOf(r)) ?? 0, r.final_result ?? ""].join(",")); }));
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" })); a.download = `student_progress_${cur.cls}.csv`; a.click();
 }
 
@@ -456,6 +479,267 @@ function renderStudent() {
     <div class="tbl-wrap mt"><table><thead><tr><th>أ</th><th>الحالة</th><th>سلوك</th><th>أنشطة</th><th>عملي</th><th>/6</th><th>ملاحظة</th></tr></thead><tbody>${ser.filter(x => x.r).map(x => `<tr><td>${x.week}</td><td>${STATUS[x.r.status]}</td><td>${x.r.behavior}</td><td>${x.r.activities}</td><td>${x.r.practical}</td><td class="score ${scoreCls(x.v)}">${x.v ?? "—"}</td><td class="small">${esc(x.r.note || "")}</td></tr>`).join("")}</tbody></table></div>`;
 }
 
+// ===================== COMPUTER (حاسوب) SCHEME — OUT OF 100 =====================
+// weeks 1-12: worksheets 0-2 + behaviour 0-2 (week score /4). Excused, sick and trip weeks are left out;
+// an unexcused absence counts as 0. At the end each is scaled to /20.
+// week 13: final project /20 + final exam /40.  Total /100 → A … F.
+const letterOf = t => t == null ? "—" : CS_LETTERS.find(([m]) => t >= m)[1];
+const letterCls = l => "letter L-" + (l || "—")[0];
+const csWeek = r => !r ? null : EXCUSED.includes(r.status) ? null : r.status === "present" ? r2((+r.worksheet || 0) + (+r.behavior || 0)) : 0;
+const csWeekCls = v => v == null ? "s-na" : v >= 3.5 ? "s-hi" : v >= 2 ? "s-mid" : "s-lo";
+const wordsOfWeeks = a => (a.length === 1 ? "الأسبوع " : "الأسابيع ") + a.join(" و");
+function csCalc(id, P) {
+  P = P || cur.progress;
+  let ws = 0, bh = 0, n = 0; const miss = [], part = [], lowBh = [], absent = [], excused = [], weeks = {};
+  for (let w = 1; w <= 12; w++) {
+    const r = P[id + "_" + w]; weeks[w] = csWeek(r); if (!r) continue;
+    if (EXCUSED.includes(r.status)) { excused.push(w); continue; }
+    n++;
+    if (r.status !== "present") { absent.push(w); continue; }
+    const a = +r.worksheet || 0, b = +r.behavior || 0; ws += a; bh += b;
+    if (a === 0) miss.push(w); else if (a < 2) part.push(w);
+    if (b < 2) lowBh.push(w);
+  }
+  const blocks = BLOCKS.map(([a, b]) => { const v = []; for (let w = a; w <= b; w++) if (weeks[w] != null) v.push(weeks[w]); return v.length ? r2(v.reduce((x, y) => x + y, 0) / v.length) : null; });
+  const f = P[id + "_13"];
+  const wsT = n ? r2(ws / (2 * n) * 20) : null, bhT = n ? r2(bh / (2 * n) * 20) : null;
+  const project = f?.project ?? null, exam = f?.exam ?? null;
+  const total = f?.final_result != null ? +f.final_result : (wsT != null && project != null && exam != null ? r2(wsT + bhT + project + exam) : null);
+  const c = { weeks, blocks, n, wsT, bhT, project, exam, total, letter: letterOf(total), miss, part, lowBh, absent, excused };
+  c.reason = csReason(c); return c;
+}
+// plain-language reason for the grade: where the marks were lost
+function csReason(c) {
+  if (c.total == null) return c.n ? `لم تُرصد درجات الأسبوع 13 بعد — أوراق العمل حتى الآن ${c.wsT}/20 والسلوك ${c.bhT}/20` : "لا توجد بيانات بعد";
+  const L = c.letter, level = L[0] === "A" ? "ممتاز" : L[0] === "B" ? "جيد جداً" : L[0] === "C" ? "جيد" : L === "D" ? "مقبول" : "ضعيف — دون حد النجاح";
+  const lost = [], full = [];
+  const part = (amt, name, why) => { if (amt > 0.004) lost.push(`${r2(amt)} من ${name}${why ? ` (${why})` : ""}`); else full.push(name); };
+  const wsWhy = [c.miss.length && `لم يسلّم أوراق العمل في ${wordsOfWeeks(c.miss)}`, c.part.length && `أوراق عمل ناقصة في ${wordsOfWeeks(c.part)}`, c.absent.length && `غاب بدون عذر في ${wordsOfWeeks(c.absent)}`].filter(Boolean).join("، ");
+  const bhWhy = [c.lowBh.length && `ملاحظات سلوك في ${wordsOfWeeks(c.lowBh)}`, c.absent.length && !wsWhy.includes("غاب") && `غاب بدون عذر في ${wordsOfWeeks(c.absent)}`].filter(Boolean).join("، ");
+  part(20 - (c.wsT ?? 0), "أوراق العمل", wsWhy);
+  part(20 - (c.bhT ?? 0), "السلوك", bhWhy);
+  part(20 - (c.project ?? 0), "المشروع", c.project != null ? `${c.project}/20` : "");
+  part(40 - (c.exam ?? 0), "الاختبار النهائي", c.exam != null ? `${c.exam}/40` : "");
+  let s = `${level}: `;
+  s += lost.length ? `خسر ${lost.join("، و")}` : "الدرجة الكاملة في كل العناصر";
+  if (lost.length && full.length) s += `. ${full.join(" و")} كاملة`;
+  if (c.excused.length) s += `. ${wordsOfWeeks(c.excused)} بعذر ولم تُحتسب عليه`;
+  return s + ".";
+}
+
+// ---------- weekly entry (computer scheme) ----------
+function renderEntryCS(weeksWithData) {
+  const w = cur.week, fin = w === 13;
+  $("view").innerHTML = `
+  <div class="bar"><span class="small">الأسبوع:</span><div class="week-sel">${WEEKS13.map(x => `<button class="chip ${x === w ? "on" : ""} ${weeksWithData.has(x) ? "has" : ""}" onclick="cur.week=${x};renderClass()">${x === 13 ? "13 · النهائي" : x}</button>`).join("")}</div></div>
+  <div class="small" style="margin-bottom:8px">${fin
+    ? "الأسبوع 13 — رصد الدرجة النهائية: المشروع من 20 والاختبار النهائي من 40. أوراق العمل والسلوك تُجمع تلقائياً من الأسابيع 1–12 وتُحوَّل إلى 20 لكل منهما → المجموع من 100 والتقدير."
+    : "أوراق العمل من 2 · السلوك من 2 → درجة الأسبوع من 4. تُجمع في نهاية الفصل: أوراق العمل /20 والسلوك /20 (الغياب بعذر لا يُحتسب)."}</div>
+  <div class="tbl-wrap"><table id="entry"><thead><tr><th>م</th><th>الطالب</th>${fin
+    ? "<th>أوراق العمل /20</th><th>السلوك /20</th><th>المشروع /20</th><th>الاختبار /40</th><th>المجموع /100</th><th>التقدير</th>"
+    : "<th>الحالة</th><th>أوراق العمل /2</th><th>السلوك /2</th><th>الأسبوع /4</th>"}<th>ملاحظة</th></tr></thead><tbody>
+  ${cur.students.map(s => { const r = cur.progress[s.id + "_" + w] || {};
+    if (fin) { const c = csCalc(s.id);
+      return `<tr data-id="${s.id}" data-ws="${c.wsT ?? 0}" data-bh="${c.bhT ?? 0}"><td class="n">${s.seq}</td><td class="name">${esc(s.name)}</td>
+      <td><input class="inp ro" value="${c.wsT ?? "—"}" disabled></td><td><input class="inp ro" value="${c.bhT ?? "—"}" disabled></td>
+      <td><input class="inp pj" type="number" min="0" max="20" step="0.5" value="${r.project ?? ""}" oninput="rowChangedCS(this)"></td>
+      <td><input class="inp ex" type="number" min="0" max="40" step="0.5" value="${r.exam ?? ""}" oninput="rowChangedCS(this)"></td>
+      <td><input class="inp fn ro" value="${r.final_result ?? ""}" readonly></td><td class="lt"><span class="${letterCls(c.letter)}">${c.letter}</span></td>
+      <td><input class="note" value="${esc(r.note || "")}" placeholder="…"></td></tr>`; }
+    const st = r.status || "present"; const dis = st !== "present" ? "disabled" : ""; const v = csWeek(r.status ? r : null);
+    return `<tr data-id="${s.id}"><td class="n">${s.seq}</td><td class="name">${esc(s.name)}</td>
+    <td><select class="inp st" onchange="rowChangedCS(this)">${Object.entries(STATUS).map(([k, t]) => `<option value="${k}" ${st === k ? "selected" : ""}>${t}</option>`).join("")}</select></td>
+    <td><input class="inp w" type="number" min="0" max="2" step="0.5" value="${r.worksheet ?? ""}" ${dis} oninput="rowChangedCS(this)"></td>
+    <td><input class="inp b" type="number" min="0" max="2" step="0.5" value="${r.behavior ?? ""}" ${dis} oninput="rowChangedCS(this)"></td>
+    <td class="score ws ${csWeekCls(v)}">${v ?? "—"}</td>
+    <td><input class="note" value="${esc(r.note || "")}" placeholder="…"></td></tr>`; }).join("")}
+  </tbody></table></div>
+  <div class="bar"><button class="btn" onclick="saveWeek()">💾 حفظ ${fin ? "الدرجات النهائية" : "الأسبوع " + w}</button>${fin ? "" : `<button class="btn ghost" onclick="fillAll('present')">✅ الكل حاضر</button><button class="btn ghost" onclick="fillFullCS()">⭐ درجة كاملة للحاضرين</button>`}<span class="saved" id="save-msg"></span></div>`;
+  if (fin) document.querySelectorAll("#entry tbody tr").forEach(tr => rowChangedCS(tr.querySelector(".pj")));
+}
+function rowChangedCS(el) {
+  const tr = el.closest("tr");
+  if (tr.querySelector(".pj")) {     // week 13
+    const pj = tr.querySelector(".pj").value, ex = tr.querySelector(".ex").value;
+    const t = pj === "" || ex === "" ? null : r2(+tr.dataset.ws + +tr.dataset.bh + Math.min(20, +pj) + Math.min(40, +ex));
+    tr.querySelector(".fn").value = t ?? ""; const L = letterOf(t); tr.querySelector(".lt").innerHTML = `<span class="${letterCls(L)}">${L}</span>`; return;
+  }
+  const present = tr.querySelector(".st").value === "present";
+  ["w", "b"].forEach(k => { const i = tr.querySelector("." + k); i.disabled = !present; if (!present) i.value = ""; });
+  const st = tr.querySelector(".st").value;
+  const v = EXCUSED.includes(st) ? null : present ? r2((+tr.querySelector(".w").value || 0) + (+tr.querySelector(".b").value || 0)) : 0;
+  const ws = tr.querySelector(".ws"); ws.textContent = v ?? "—"; ws.className = "score ws " + csWeekCls(v);
+}
+function fillFullCS() { document.querySelectorAll("#entry tbody tr").forEach(tr => { if (tr.querySelector(".st").value !== "present") return; tr.querySelector(".w").value = 2; tr.querySelector(".b").value = 2; rowChangedCS(tr.querySelector(".w")); }); }
+
+// ---------- semester record (computer scheme) ----------
+function renderGridCS() {
+  const cellOf = r => { if (!r) return `<span class="cell c0">·</span>`; if (r.status !== "present") return `<span class="cell cx" title="${STATUS[r.status]}">${{ absent: "غ", excused: "ع", sick: "م", field_trip: "ر" }[r.status]}</span>`; const v = csWeek(r); return `<span class="cell ${v >= 3.5 ? "c3" : v >= 2 ? "c2" : "c1"}" title="أوراق ${r.worksheet ?? 0}/2 · سلوك ${r.behavior}/2">${v}</span>`; };
+  $("view").innerHTML = `<div class="small" style="margin-bottom:8px">درجة الأسبوع من 4 (أوراق العمل 2 + السلوك 2) · 🟩 3.5 فأكثر · 🟨 2–3.5 · 🟥 أقل من 2 · 🟪 غ غائب / ع بعذر / م مريض / ر رحلة</div>
+  <div class="tbl-wrap"><table class="heat"><thead><tr><th>م</th><th style="text-align:right">الطالب</th>${WEEKS.map(w => `<th>${w}</th>`).join("")}<th>أوراق /20</th><th>سلوك /20</th><th>مشروع /20</th><th>اختبار /40</th><th>المجموع</th><th>التقدير</th></tr></thead><tbody>
+  ${cur.students.map(s => { const c = csCalc(s.id); return `<tr><td class="n">${s.seq}</td><td class="name" style="text-align:right">${esc(s.name)}</td>${WEEKS.map(w => `<td>${cellOf(cur.progress[s.id + "_" + w])}</td>`).join("")}<td>${c.wsT ?? "—"}</td><td>${c.bhT ?? "—"}</td><td>${c.project ?? "—"}</td><td>${c.exam ?? "—"}</td><td class="score">${c.total ?? "—"}</td><td><span class="${letterCls(c.letter)}">${c.letter}</span></td></tr>`; }).join("")}
+  </tbody></table></div>
+  <div class="bar"><button class="btn ghost" onclick="exportCSV()">⬇ تصدير CSV</button></div>`;
+}
+
+// ---------- analysis (computer scheme) ----------
+function classStatsCS(students, P) {
+  const calcs = students.map(s => ({ s, c: csCalc(s.id, P) }));
+  const finals = calcs.filter(x => x.c.total != null);
+  const wkRows = Object.values(P).filter(r => r.week <= 12);
+  const att = wkRows.length ? r2(wkRows.filter(r => r.status === "present").length / wkRows.length * 100) : 0;
+  const avg = finals.length ? r2(finals.reduce((a, x) => a + x.c.total, 0) / finals.length) : null;
+  const weekAvg = WEEKS.map(w => { const v = students.map(s => csWeek(P[s.id + "_" + w])).filter(x => x != null); return v.length ? r2(v.reduce((a, b) => a + b, 0) / v.length) : null; });
+  const blockAvg = BLOCKS.map((_, i) => { const v = calcs.map(x => x.c.blocks[i]).filter(x => x != null); return v.length ? r2(v.reduce((a, b) => a + b, 0) / v.length) : null; });
+  const dist = CS_LETTERS.map(([, L]) => [L, finals.filter(x => x.c.letter === L).length]);
+  const comp = finals.length ? { ws: r2(finals.reduce((a, x) => a + x.c.wsT, 0) / finals.length), bh: r2(finals.reduce((a, x) => a + x.c.bhT, 0) / finals.length), pj: r2(finals.reduce((a, x) => a + x.c.project, 0) / finals.length), ex: r2(finals.reduce((a, x) => a + x.c.exam, 0) / finals.length) } : null;
+  const top = finals.slice().sort((a, b) => b.c.total - a.c.total)[0];
+  return { calcs, finals, att, avg, weekAvg, blockAvg, dist, comp, top, risk: finals.filter(x => x.c.total < 50).length, lastW: Math.max(0, ...Object.values(P).map(r => r.week)) };
+}
+function renderAnalysisCS() {
+  charts.forEach(c => c.destroy()); charts = [];
+  if (!Object.keys(cur.progress).length) { $("view").innerHTML = `<div class="card">لا توجد بيانات بعد لهذه الشعبة — ابدأ من تبويب «إدخال الأسبوع».</div>`; return; }
+  const S = classStatsCS(cur.students, cur.progress);
+  $("view").innerHTML = `
+  <div class="kpis">
+    <div class="kpi"><b>${S.avg ?? "—"}</b><span>متوسط الشعبة من 100</span></div>
+    <div class="kpi grn"><b>${S.dist.filter(([L]) => L[0] === "A").reduce((a, [, n]) => a + n, 0)}</b><span>تقدير <bdi dir="ltr">A</bdi> و <bdi dir="ltr">A-</bdi></span></div>
+    <div class="kpi"><b>${S.att}%</b><span>نسبة الحضور (الأسابيع 1–12)</span></div>
+    <div class="kpi gold"><b>${S.top ? esc(S.top.s.name) : "—"}</b><span>الأعلى ${S.top ? "(" + S.top.c.total + "/100)" : ""}</span></div>
+    <div class="kpi red"><b>${S.risk}</b><span>أقل من 50 (خطر رسوب)</span></div>
+  </div>
+  <div class="two">
+    <div class="panel"><h3>📈 متوسط درجة الأسبوع /4</h3><canvas id="ch-trend"></canvas></div>
+    <div class="panel"><h3>🎓 توزيع التقديرات</h3><canvas id="ch-dist"></canvas></div>
+  </div>
+  ${S.comp ? `<div class="panel" style="margin-bottom:12px"><h3>🧩 متوسط مكونات الدرجة</h3><div class="kpis" style="margin:0">
+    <div class="kpi"><b>${S.comp.ws}<small style="font-size:14px">/20</small></b><span>أوراق العمل</span></div><div class="kpi"><b>${S.comp.bh}<small style="font-size:14px">/20</small></b><span>السلوك</span></div>
+    <div class="kpi"><b>${S.comp.pj}<small style="font-size:14px">/20</small></b><span>المشروع</span></div><div class="kpi"><b>${S.comp.ex}<small style="font-size:14px">/40</small></b><span>الاختبار النهائي</span></div></div></div>` : ""}
+  <div class="panel" style="margin-bottom:12px"><h3>🏁 الدرجة النهائية (الأسبوع 13) وسببها</h3>
+    <div class="tbl-wrap"><table><thead><tr><th>م</th><th>الطالب</th><th>ف1 (1–3)</th><th>ف2 (4–6)</th><th>ف3 (7–9)</th><th>ف4 (10–12)</th><th>أوراق /20</th><th>سلوك /20</th><th>مشروع /20</th><th>اختبار /40</th><th>المجموع</th><th>التقدير</th><th>سبب الدرجة</th></tr></thead><tbody>
+    ${S.calcs.map(({ s, c }) => `<tr><td class="n">${s.seq}</td><td class="name">${esc(s.name)}</td>${c.blocks.map(b => `<td class="score ${csWeekCls(b)}">${b ?? "—"}</td>`).join("")}<td>${c.wsT ?? "—"}</td><td>${c.bhT ?? "—"}</td><td>${c.project ?? "—"}</td><td>${c.exam ?? "—"}</td><td class="score">${c.total ?? "—"}</td><td><span class="${letterCls(c.letter)}">${c.letter}</span></td><td class="why">${esc(c.reason)}</td></tr>`).join("")}
+    </tbody></table></div><p class="small mt">ف = فترة من 3 أسابيع (متوسط درجة الأسبوع من 4).</p></div>
+  <div class="panel"><h3>👤 تفاصيل طالب</h3>
+    <div class="bar"><select class="inp" style="width:260px" id="stu-sel" onchange="renderStudentCS()">${cur.students.map(s => `<option value="${s.id}">${s.seq} — ${esc(s.name)}</option>`).join("")}</select></div>
+    <div class="two"><div><canvas id="ch-stu"></canvas></div><div id="stu-info"></div></div>
+  </div>`;
+  const opts = { responsive: true, plugins: { legend: { labels: { color: CC().ink } } }, scales: { x: { ticks: { color: CC().mut }, grid: { color: CC().grid } }, y: { ticks: { color: CC().mut }, grid: { color: CC().grid } } } };
+  mkChart($("ch-trend"), { type: "line", data: { labels: WEEKS.map(w => "أ" + w), datasets: [{ label: "متوسط الشعبة /4", data: S.weekAvg, borderColor: CC().line, backgroundColor: CC().fill, tension: .3, spanGaps: true, fill: true }] }, options: { ...opts, scales: { ...opts.scales, y: { ...opts.scales.y, min: 0, max: 4 } } } });
+  mkChart($("ch-dist"), { type: "bar", data: { labels: S.dist.map(([L]) => "\u2066" + L + "\u2069"), datasets: [{ label: "عدد الطلاب", data: S.dist.map(([, n]) => n), backgroundColor: S.dist.map(([L]) => ({ A: "#1F8A5B", B: "#2E5AAC", C: "#C9A227", D: "#D9822B", F: "#C0392B" })[L[0]]) }] }, options: { ...opts, plugins: { legend: { display: false } }, scales: { ...opts.scales, y: { ...opts.scales.y, beginAtZero: true, ticks: { ...opts.scales.y.ticks, precision: 0 } } } } });
+  renderStudentCS();
+}
+function renderStudentCS() {
+  const id = +$("stu-sel").value; const s = cur.students.find(x => x.id === id); const c = csCalc(id);
+  const old = charts.find(x => x.canvas && x.canvas.id === "ch-stu"); if (old) { old.destroy(); charts = charts.filter(x => x !== old); }
+  mkChart($("ch-stu"), { type: "line", data: { labels: WEEKS.map(w => "أ" + w), datasets: [{ label: s.name, data: WEEKS.map(w => c.weeks[w]), borderColor: CC().line, backgroundColor: CC().fill, tension: .3, spanGaps: true }] }, options: { responsive: true, plugins: { legend: { labels: { color: CC().ink } } }, scales: { x: { ticks: { color: CC().mut }, grid: { color: CC().grid } }, y: { min: 0, max: 4, ticks: { color: CC().mut }, grid: { color: CC().grid } } } } });
+  $("stu-info").innerHTML = `<table><tr><th>المجموع</th><td class="score">${c.total ?? "—"} / 100 <span class="${letterCls(c.letter)}">${c.letter}</span></td></tr>
+    <tr><th>أوراق العمل</th><td>${c.wsT ?? "—"} / 20</td></tr><tr><th>السلوك</th><td>${c.bhT ?? "—"} / 20</td></tr>
+    <tr><th>المشروع</th><td>${c.project ?? "—"} / 20</td></tr><tr><th>الاختبار النهائي</th><td>${c.exam ?? "—"} / 40</td></tr>
+    <tr><th>الفترات (من 4)</th><td>${c.blocks.map((b, i) => `ف${i + 1}: ${b ?? "—"}`).join(" · ")}</td></tr>
+    <tr><th>سبب الدرجة</th><td class="why">${esc(c.reason)}</td></tr></table>`;
+}
+
+// ===================== PRINTABLE REPORTS =====================
+// standard-scheme equivalents so the reports work for every teacher
+function stdCalc(id, P) {
+  const weeks = {}; WEEKS.forEach(w => weeks[w] = scoreOf(P[id + "_" + w]));
+  const blocks = BLOCKS.map(([a, b]) => { const v = []; for (let w = a; w <= b; w++) if (weeks[w] != null) v.push(weeks[w]); return v.length ? r2(v.reduce((x, y) => x + y, 0) / v.length) : null; });
+  const vals = WEEKS.map(w => weeks[w]).filter(v => v != null), avg = vals.length ? r2(vals.reduce((a, b) => a + b, 0) / vals.length) : null;
+  const f = P[id + "_12"], absent = WEEKS.filter(w => P[id + "_" + w]?.status === "absent"), weak = WEEKS.filter(w => weeks[w] != null && weeks[w] < 3);
+  const total = f?.final_result ?? null;
+  const why = [total == null ? "لم تُرصد النتيجة النهائية بعد" : finalStatus(avg ?? 0, total).map(t => t.l.replace(/^[^؀-ۿ]+/, "")).join("، "),
+    weak.length && `أداء أسبوعي ضعيف في ${wordsOfWeeks(weak)}`, absent.length && `غاب في ${wordsOfWeeks(absent)}`].filter(Boolean).join("؛ ");
+  return { weeks, blocks, avg, project: f?.project ?? null, exam: f?.exam ?? null, total, reason: why + "." };
+}
+const RPT_CSS = `@page{size:A4 landscape;margin:12mm}*{box-sizing:border-box}body{font-family:Tajawal,Arial,sans-serif;color:#1B2433;margin:0;font-size:11.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.head{display:flex;align-items:center;gap:14px;border-bottom:3px solid #C9A227;padding-bottom:10px;margin-bottom:12px}.logo{width:44px;height:44px;border-radius:8px;background:#14254A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700}
+.head h1{font-size:20px;margin:0;color:#14254A}.head p{margin:2px 0 0;color:#5B6678}.head .sp{flex:1}.head .meta{text-align:left;color:#5B6678;font-size:11px;line-height:1.6}
+h2{font-size:16px;color:#14254A;margin:14px 0 8px;padding-bottom:4px;border-bottom:2px solid #E2E7EF}h3{font-size:13px;color:#14254A;margin:12px 0 6px}
+.kpis{display:flex;gap:8px;margin:8px 0}.kpi{flex:1;border:1px solid #E2E7EF;border-top:3px solid #14254A;border-radius:8px;padding:8px 10px}.kpi b{display:block;font-size:18px;color:#14254A}.kpi span{color:#5B6678;font-size:10.5px}
+.charts{display:flex;gap:10px}.charts>div{flex:1;border:1px solid #E2E7EF;border-radius:8px;padding:8px}
+table{width:100%;border-collapse:collapse;margin-bottom:6px}th{background:#14254A;color:#fff;padding:5px 4px;font-weight:700;font-size:10.5px}td{border-bottom:1px solid #E2E7EF;padding:4px;text-align:center}
+td.nm{text-align:right;font-weight:700;white-space:nowrap}td.why{text-align:right;color:#38414F;font-size:10.5px;line-height:1.5}tr:nth-child(even) td{background:#F7F9FC}
+.hi{color:#1A7550;font-weight:700}.mid{color:#8A5A10;font-weight:700}.lo{color:#A93226;font-weight:700}.na{color:#9AA6B8}
+.L{direction:ltr;unicode-bidi:isolate;display:inline-block;min-width:26px;border-radius:4px;padding:1px 5px;font-weight:700}.LA{background:#EAF6F0;color:#1A7550}.LB{background:#E8F0FB;color:#1C3263}.LC{background:#FFF6E0;color:#8A5A10}.LD{background:#FDEBD8;color:#8A4A10}.LF{background:#FBECEA;color:#A93226}
+.blk{background:#EEF2F8!important;font-weight:700}.note{color:#5B6678;font-size:10.5px;margin-top:6px}.page{page-break-after:always}.page:last-child{page-break-after:auto}
+.sign{display:flex;gap:30px;margin-top:16px}.sign div{flex:1;border-top:1px dashed #9AA6B8;padding-top:6px;color:#5B6678}
+@media screen{body{max-width:1180px;margin:0 auto;padding:24px 24px 80px}}.noprint{position:fixed;bottom:18px;left:18px;box-shadow:0 6px 18px rgba(20,37,74,.3);background:#14254A;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-family:inherit;font-size:14px;cursor:pointer}@media print{.noprint{display:none}}`;
+// small SVG charts (no library, so they print reliably)
+function svgLine(vals, max, label) {
+  const W = 420, H = 150, px = 30, py = 16, n = vals.length, X = i => px + i * (W - 2 * px) / (n - 1), Y = v => H - py - v / max * (H - 2 * py);
+  const pts = vals.map((v, i) => v == null ? null : `${X(i)},${Y(v)}`).filter(Boolean).join(" ");
+  const grid = [0, max / 2, max].map(g => `<line x1="${px}" x2="${W - px}" y1="${Y(g)}" y2="${Y(g)}" stroke="#E2E7EF"/><text x="${px - 6}" y="${Y(g) + 4}" font-size="9" fill="#5B6678" text-anchor="end">${g}</text>`).join("");
+  return `<div style="font-weight:700;color:#14254A;margin-bottom:4px">${label}</div><svg viewBox="0 0 ${W} ${H}" width="100%">${grid}<polyline points="${pts}" fill="none" stroke="#14254A" stroke-width="2.2"/>${vals.map((v, i) => v == null ? "" : `<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="#C9A227"/>`).join("")}${vals.map((_, i) => `<text x="${X(i)}" y="${H - 2}" font-size="9" fill="#5B6678" text-anchor="middle">${i + 1}</text>`).join("")}</svg>`;
+}
+function svgBars(pairs, label) {
+  const W = 420, H = 150, py = 18, max = Math.max(1, ...pairs.map(p => p[1])), bw = (W - 20) / pairs.length;
+  const col = L => ({ A: "#1F8A5B", B: "#2E5AAC", C: "#C9A227", D: "#D9822B", F: "#C0392B" })[L[0]] || "#14254A";
+  return `<div style="font-weight:700;color:#14254A;margin-bottom:4px">${label}</div><svg viewBox="0 0 ${W} ${H}" width="100%">${pairs.map(([L, n], i) => { const h = n / max * (H - 2 * py); return `<rect x="${10 + i * bw + 4}" y="${H - py - h}" width="${bw - 8}" height="${h}" rx="3" fill="${col(L)}"/><text x="${10 + i * bw + bw / 2}" y="${H - py - h - 3}" font-size="10" text-anchor="middle" fill="#1B2433">${n || ""}</text><text x="${10 + i * bw + bw / 2}" y="${H - 4}" font-size="10" text-anchor="middle" fill="#5B6678" direction="ltr" unicode-bidi="bidi-override">${L}</text>`; }).join("")}</svg>`;
+}
+const vCls = (v, max) => v == null ? "na" : v >= max * 0.85 ? "hi" : v >= max * 0.5 ? "mid" : "lo";
+const Lspan = L => L && L !== "—" ? `<span class="L L${L[0]}">${L}</span>` : "—";
+function classSection(d) {
+  const c = clsByCode(d.code), cs = d.scheme === "cs", P = d.progress, mx = cs ? 4 : 6;
+  const rows = d.students.map(s => ({ s, c: cs ? csCalc(s.id, P) : stdCalc(s.id, P) }));
+  let kpi = "", charts = "";
+  if (cs) {
+    const S = classStatsCS(d.students, P);
+    kpi = `<div class="kpi"><b>${d.students.length}</b><span>طالباً</span></div><div class="kpi"><b>${S.avg ?? "—"}</b><span>متوسط الشعبة /100</span></div><div class="kpi"><b>${S.att}%</b><span>الحضور</span></div>
+      <div class="kpi"><b>${S.comp ? S.comp.ws + " · " + S.comp.bh : "—"}</b><span>أوراق العمل · السلوك (/20)</span></div><div class="kpi"><b>${S.comp ? S.comp.pj + " · " + S.comp.ex : "—"}</b><span>المشروع /20 · الاختبار /40</span></div><div class="kpi"><b>${S.risk}</b><span>أقل من 50</span></div>`;
+    charts = `<div class="charts"><div>${svgLine(S.weekAvg, 4, "متوسط درجة الأسبوع (من 4) — الأسابيع 1–12")}</div><div>${svgBars(S.dist, "توزيع التقديرات (الأسبوع 13)")}</div></div>`;
+  } else {
+    const wk = WEEKS.map(w => { const v = d.students.map(s => scoreOf(P[s.id + "_" + w])).filter(x => x != null); return v.length ? r2(v.reduce((a, b) => a + b, 0) / v.length) : null; });
+    kpi = `<div class="kpi"><b>${d.students.length}</b><span>طالباً</span></div>`;
+    charts = `<div class="charts"><div>${svgLine(wk, 6, "متوسط درجة الأسبوع (من 6)")}</div></div>`;
+  }
+  const weekly = `<h3>التقدم الأسبوعي وكل 3 أسابيع (درجة الأسبوع من ${mx}${cs ? ": أوراق العمل 2 + السلوك 2" : ""})</h3><table><thead><tr><th>م</th><th>الطالب</th>${WEEKS.map(w => `<th>أ${w}</th>`).join("")}${BLOCKS.map((b, i) => `<th>ف${i + 1}<br>${b[0]}–${b[1]}</th>`).join("")}</tr></thead><tbody>
+    ${rows.map(({ s, c }) => `<tr><td>${s.seq}</td><td class="nm">${esc(s.name)}</td>${WEEKS.map(w => { const r = P[s.id + "_" + w]; return `<td class="${vCls(c.weeks[w], mx)}">${r && r.status !== "present" ? { absent: "غ", excused: "ع", sick: "م", field_trip: "ر" }[r.status] : (c.weeks[w] ?? "·")}</td>`; }).join("")}${c.blocks.map(b => `<td class="blk ${vCls(b, mx)}">${b ?? "—"}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const finalT = cs ? `<h3>الدرجة النهائية — الأسبوع 13 (من 100) وسببها</h3><table><thead><tr><th>م</th><th>الطالب</th><th>أوراق العمل /20</th><th>السلوك /20</th><th>المشروع /20</th><th>الاختبار /40</th><th>المجموع /100</th><th>التقدير</th><th style="width:42%">سبب الدرجة</th></tr></thead><tbody>
+    ${rows.map(({ s, c }) => `<tr><td>${s.seq}</td><td class="nm">${esc(s.name)}</td><td>${c.wsT ?? "—"}</td><td>${c.bhT ?? "—"}</td><td>${c.project ?? "—"}</td><td>${c.exam ?? "—"}</td><td class="${vCls(c.total, 100)}">${c.total ?? "—"}</td><td>${Lspan(c.letter)}</td><td class="why">${esc(c.reason)}</td></tr>`).join("")}</tbody></table>`
+    : `<h3>النتيجة النهائية (الأسبوع 12)</h3><table><thead><tr><th>م</th><th>الطالب</th><th>المتوسط /6</th><th>المشروع /4</th><th>الاختبار /10</th><th>النهائي /20</th><th style="width:45%">السبب</th></tr></thead><tbody>
+    ${rows.map(({ s, c }) => `<tr><td>${s.seq}</td><td class="nm">${esc(s.name)}</td><td>${c.avg ?? "—"}</td><td>${c.project ?? "—"}</td><td>${c.exam ?? "—"}</td><td class="${vCls(c.total, 20)}">${c.total ?? "—"}</td><td class="why">${esc(c.reason)}</td></tr>`).join("")}</tbody></table>`;
+  return `<section class="page"><h2>${esc(clsLabel(c))}${cs ? " — مادة الحاسوب" : ""}</h2><div class="kpis">${kpi}</div>${charts}${weekly}<div style="page-break-before:always"></div>${finalT}
+    <p class="note">أ = أسبوع · ف = فترة من 3 أسابيع (متوسط) · غ غائب · ع بعذر · م مريض · ر رحلة/نشاط${cs ? " · التقدير: " + CS_LETTERS.map(([m, L]) => `<bdi dir="ltr">${L} ≥ ${m}</bdi>`).join("، ") : ""}</p>
+    <div class="sign"><div>اسم المعلم وتوقيعه: ${USER.role === "teacher" ? esc(USER.name) : ""}</div><div>رئيس القسم وتوقيعه:</div><div>التاريخ:</div></div></section>`;
+}
+function reportShell(title, sub, body) {
+  const today = new Date().toLocaleDateString("ar-KW-u-nu-latn", { year: "numeric", month: "long", day: "numeric" });
+  return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${esc(title)}</title><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet"><style>${RPT_CSS}</style></head><body>
+  <button class="noprint" onclick="print()">🖨 طباعة / حفظ PDF</button>
+  <div class="head"><div class="logo">م</div><div><h1>${esc(title)}</h1><p>${esc(sub)}</p></div><div class="sp"></div><div class="meta">ثانوية فهد الدويري للبنين · بوابة المعلمين — مدرستي<br>${USER.role === "teacher" ? "المعلم: " + esc(USER.name) + " · " : ""}${today}<br>نسخة تجريبية — قد لا تكون كل البيانات دقيقة 100%</div></div>
+  ${body}</body></html>`;
+}
+function openReport(html) {
+  const w = window.open("", "_blank");
+  if (!w) { alert("اسمح بالنوافذ المنبثقة لهذا الموقع لعرض التقرير."); return null; }
+  w.document.open(); w.document.write(html); w.document.close(); return w;
+}
+function printClassReport() {
+  const w = openReport(reportShell("تقرير تحليل الشعبة", "جاري التحضير…", ""));
+  if (!w) return;
+  const d = { code: cur.cls, students: cur.students, progress: cur.progress, scheme: cur.scheme };
+  w.document.open(); w.document.write(reportShell("تقرير تحليل الشعبة", clsLabel(clsByCode(cur.cls)) + " — التقدم الأسبوعي، كل 3 أسابيع، والدرجة النهائية", classSection(d))); w.document.close();
+}
+async function printAllReport() {
+  const list = CLASSES.slice();
+  if (!list.length) { alert("لا توجد شعب."); return; }
+  const w = openReport(reportShell("تقرير تحليل كل الشعب", "جاري تحميل بيانات " + list.length + " شعب…", ""));
+  if (!w) return;
+  try {
+    const data = []; for (const c of list) data.push(await loadClass(c.code));
+    const withData = data.filter(d => Object.keys(d.progress).length);
+    // cover: one line per class
+    const cover = `<section class="page"><h2>ملخص الشعب</h2><table><thead><tr><th>الشعبة</th><th>الطلاب</th><th>الحضور</th><th>المتوسط</th><th><bdi dir="ltr">A / A-</bdi></th><th>B</th><th>C</th><th>D</th><th>F</th><th>الأعلى</th></tr></thead><tbody>
+      ${withData.map(d => { const lab = esc(clsLabel(clsByCode(d.code))); if (d.scheme !== "cs") return `<tr><td class="nm">${lab}</td><td>${d.students.length}</td><td colspan="8">النظام العام (من 20)</td></tr>`;
+        const S = classStatsCS(d.students, d.progress), cnt = k => S.dist.filter(([L]) => L[0] === k).reduce((a, [, n]) => a + n, 0);
+        return `<tr><td class="nm">${lab}</td><td>${d.students.length}</td><td>${S.att}%</td><td class="${vCls(S.avg, 100)}">${S.avg ?? "—"}</td><td>${cnt("A")}</td><td>${cnt("B")}</td><td>${cnt("C")}</td><td>${cnt("D")}</td><td>${cnt("F")}</td><td>${S.top ? esc(S.top.s.name) + " (" + S.top.c.total + ")" : "—"}</td></tr>`; }).join("")}
+      </tbody></table>
+      <div class="charts">${withData.filter(d => d.scheme === "cs").map(d => `<div>${svgLine(classStatsCS(d.students, d.progress).weekAvg, 4, esc(clsLabel(clsByCode(d.code))))}</div>`).join("")}</div>
+      <p class="note">${list.length - withData.length ? `${list.length - withData.length} شعب بلا بيانات لم تُدرج. ` : ""}كل شعبة في الصفحات التالية: التقدم في كل أسبوع، ومتوسط كل 3 أسابيع، ودرجة الأسبوع 13 مع سببها.</p></section>`;
+    w.document.open(); w.document.write(reportShell("تقرير تحليل كل الشعب", withData.length + " شعب — التقدم الأسبوعي، كل 3 أسابيع، والدرجة النهائية", cover + withData.map(classSection).join(""))); w.document.close();
+  } catch (e) { w.document.body.innerHTML = `<p style="padding:20px;color:#A93226">${esc(e.message)}</p>`; }
+}
+
 // ===================== MY CLASSES =====================
 function modal(html) { $("modal-root").innerHTML = `<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal">${html}</div></div>`; }
 function closeModal() { $("modal-root").innerHTML = ""; }
@@ -498,13 +782,17 @@ async function renderSummary() {   // notebook: ADMIN SUMMARY across all classes
   const progress = (await api("/admin/progress/all")).progress.filter(r => r.owner_id == null);   // school classes only
   if (!progress.length) { $("main").innerHTML = `<div class="hdr"><h2>🏫 ملخص المدرسة</h2></div><div class="card">لا توجد بيانات بعد.</div>`; return; }
   const byClass = {}; progress.forEach(r => (byClass[r.class_code] = byClass[r.class_code] || []).push(r));
-  const rows = Object.entries(byClass).map(([code, rs]) => { const pr = rs.filter(r => r.status === "present"); const avg = pr.length ? r2(pr.reduce((a, r) => a + scoreOf(r), 0) / pr.length) : null; const fin = rs.filter(r => r.week === 12 && r.final_result != null); const favg = fin.length ? r2(fin.reduce((a, r) => a + r.final_result, 0) / fin.length) : null; return { code, n: new Set(rs.map(r => r.student_id)).size, att: r2(pr.length / rs.length * 100), avg, favg, risk: fin.filter(r => r.final_result < 10).length }; }).sort((a, b) => (b.avg || 0) - (a.avg || 0));
-  const att = r2(progress.filter(r => r.status === "present").length / progress.length * 100);
-  const fin = progress.filter(r => r.week === 12 && r.final_result != null).sort((a, b) => b.final_result - a.final_result);
+  // finals as a percentage: standard scheme = week 12 /20, computer scheme = week 13 /100
+  const isFin = r => r.final_result != null && (r.week === 13 || (r.week === 12 && r.worksheet == null));
+  const pct = r => r.week === 13 ? r.final_result : r2(r.final_result * 5);
+  const rows = Object.entries(byClass).map(([code, rs]) => { const wk = rs.filter(r => r.week <= 12); const pr = wk.filter(r => r.status === "present"); const fin = rs.filter(isFin); const favg = fin.length ? r2(fin.reduce((a, r) => a + pct(r), 0) / fin.length) : null; return { code, n: new Set(rs.map(r => r.student_id)).size, att: wk.length ? r2(pr.length / wk.length * 100) : 0, avg: favg, favg, risk: fin.filter(r => pct(r) < 50).length }; }).sort((a, b) => (b.avg || 0) - (a.avg || 0));
+  const wkAll = progress.filter(r => r.week <= 12);
+  const att = wkAll.length ? r2(wkAll.filter(r => r.status === "present").length / wkAll.length * 100) : 0;
+  const fin = progress.filter(isFin).map(r => ({ ...r, final_result: pct(r) })).sort((a, b) => b.final_result - a.final_result);
   $("main").innerHTML = `<div class="hdr"><h2>🏫 ملخص المدرسة</h2></div>
-  <div class="kpis"><div class="kpi"><b>${rows.length}</b><span>شعب بها بيانات</span></div><div class="kpi"><b>${att}%</b><span>الحضور الفعلي</span></div><div class="kpi grn"><b>${rows[0]?.code || "—"}</b><span>أفضل شعبة التزاماً (${rows[0]?.avg ?? "—"}/6)</span></div><div class="kpi red"><b>${rows[rows.length - 1]?.code || "—"}</b><span>أقل شعبة (${rows[rows.length - 1]?.avg ?? "—"}/6)</span></div>${fin.length ? `<div class="kpi gold"><b>${esc(fin[0].name)}</b><span>الطالب الأول (${fin[0].final_result}/20)</span></div><div class="kpi red"><b>${fin.filter(r => r.final_result < 10).length}</b><span>طلاب في خطر (<10/20)</span></div>` : ""}</div>
-  <div class="tbl-wrap"><table><thead><tr><th>الشعبة</th><th>طلاب</th><th>حضور</th><th>متوسط الأسبوع /6</th><th>متوسط النهائي /20</th><th>خطر</th></tr></thead><tbody>${rows.map(r => `<tr><td class="name">${esc(clsLabel(clsByCode(r.code)))}</td><td>${r.n}</td><td>${r.att}%</td><td class="score ${scoreCls(r.avg)}">${r.avg ?? "—"}</td><td class="score">${r.favg ?? "—"}</td><td>${r.risk}</td></tr>`).join("")}</tbody></table></div>
-  ${fin.filter(r => r.final_result < 10).length ? `<div class="panel mt"><h3>⚠ الطلاب في خطر الرسوب</h3><div class="tbl-wrap"><table><thead><tr><th>الطالب</th><th>الشعبة</th><th>النهائي</th><th>المعلم</th></tr></thead><tbody>${fin.filter(r => r.final_result < 10).map(r => `<tr><td class="name">${esc(r.name)}</td><td>${r.class_code}</td><td class="score s-lo">${r.final_result}</td><td class="small">${esc(r.teacher_name || "admin")}</td></tr>`).join("")}</tbody></table></div></div>` : ""}`;
+  <div class="kpis"><div class="kpi"><b>${rows.length}</b><span>شعب بها بيانات</span></div><div class="kpi"><b>${att}%</b><span>الحضور الفعلي</span></div><div class="kpi grn"><b>${rows[0]?.favg != null ? esc(clsLabel(clsByCode(rows[0].code))) : "—"}</b><span>أعلى شعبة (${rows[0]?.favg ?? "—"}%)</span></div><div class="kpi red"><b>${rows[rows.length - 1]?.favg != null ? esc(clsLabel(clsByCode(rows[rows.length - 1].code))) : "—"}</b><span>أقل شعبة (${rows[rows.length - 1]?.favg ?? "—"}%)</span></div>${fin.length ? `<div class="kpi gold"><b>${esc(fin[0].name)}</b><span>الطالب الأول (${fin[0].final_result}%)</span></div><div class="kpi red"><b>${fin.filter(r => r.final_result < 50).length}</b><span>طلاب في خطر (أقل من 50%)</span></div>` : ""}</div>
+  <div class="tbl-wrap"><table><thead><tr><th>الشعبة</th><th>طلاب</th><th>حضور</th><th>متوسط النهائي %</th><th>خطر</th></tr></thead><tbody>${rows.map(r => `<tr><td class="name">${esc(clsLabel(clsByCode(r.code)))}</td><td>${r.n}</td><td>${r.att}%</td><td class="score">${r.favg ?? "—"}</td><td>${r.risk}</td></tr>`).join("")}</tbody></table></div>
+  ${fin.filter(r => r.final_result < 50).length ? `<div class="panel mt"><h3>⚠ الطلاب في خطر الرسوب</h3><div class="tbl-wrap"><table><thead><tr><th>الطالب</th><th>الشعبة</th><th>النهائي %</th><th>المعلم</th></tr></thead><tbody>${fin.filter(r => r.final_result < 50).map(r => `<tr><td class="name">${esc(r.name)}</td><td>${r.class_code}</td><td class="score s-lo">${r.final_result}</td><td class="small">${esc(r.teacher_name || "admin")}</td></tr>`).join("")}</tbody></table></div></div>` : ""}`;
 }
 function renderManage() {
   const c = clsByCode(cur.cls);
