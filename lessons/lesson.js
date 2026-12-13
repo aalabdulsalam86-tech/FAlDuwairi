@@ -91,7 +91,7 @@ function renderList() {
         <div class="row-body">
           ${l.unit ? `<div class="row-unit">${esc(l.unit)}</div>` : ""}
           <div class="row-title">${esc(l.title)}</div>
-          <div class="row-meta">${l.date ? esc(fmtDate(l.date)) : "بدون تاريخ"}${l.pages ? " · ص " + esc(l.pages) : ""}</div>
+          <div class="row-meta">${l.date ? esc(fmtDate(l.date)) + (l.pages ? " · " : "") : ""}${l.pages ? "ص " + esc(l.pages) : ""}</div>
         </div>
         <div class="row-side">
           <span class="pill ${st}">${st === "today" ? "اليوم" : st === "past" ? "سابقة" : "قادمة"}</span>

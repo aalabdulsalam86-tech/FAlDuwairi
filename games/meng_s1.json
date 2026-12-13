@@ -1,0 +1,306 @@
+{
+  "chapter": "🔤 اللغة الإنجليزية — العاشر مسارات — الفصل الأول",
+  "description": "25 سؤالاً — الصف العاشر مسارات · EN101",
+  "questions": [
+    {
+      "type": "mcq",
+      "q": "Choose the correct sentence (present simple):",
+      "opts": [
+        "She eats breakfast every morning.",
+        "She eat breakfast every morning.",
+        "She eating breakfast every morning.",
+        "She is eat breakfast every morning."
+      ],
+      "ans": 0,
+      "exp": "With he/she/it in the present simple we add -s: eats."
+    },
+    {
+      "type": "mcq",
+      "q": "Where does the adverb of frequency go? “I ___ fast food.”",
+      "opts": [
+        "I rarely eat fast food.",
+        "I eat rarely fast food.",
+        "Rarely I eat fast food do.",
+        "I eat fast rarely food."
+      ],
+      "ans": 0,
+      "exp": "Adverbs of frequency come before the main verb: I rarely eat."
+    },
+    {
+      "type": "mcq",
+      "q": "Which adverb means “100% of the time”?",
+      "opts": [
+        "always",
+        "sometimes",
+        "rarely",
+        "never"
+      ],
+      "ans": 0,
+      "exp": "Always = every time; never = 0% of the time."
+    },
+    {
+      "type": "mcq",
+      "q": "Choose the correct sentence with the verb “be”:",
+      "opts": [
+        "He is usually hungry after school.",
+        "He usually is hungry after school.",
+        "He is hungry usually after school be.",
+        "Usually he hungry is."
+      ],
+      "ans": 0,
+      "exp": "With the verb be, the adverb of frequency comes after it: is usually."
+    },
+    {
+      "type": "mcq",
+      "q": "A “diet” is:",
+      "opts": [
+        "the food that a person usually eats",
+        "a kind of sport",
+        "a place to cook",
+        "a school subject"
+      ],
+      "ans": 0,
+      "exp": "Your diet is the food you eat regularly."
+    },
+    {
+      "type": "mcq",
+      "q": "“Nutrition” means:",
+      "opts": [
+        "the process of getting the food needed for health and growth",
+        "the cost of food",
+        "the taste of sweets",
+        "a type of restaurant"
+      ],
+      "ans": 0,
+      "exp": "Nutrition is about how food gives the body what it needs."
+    },
+    {
+      "type": "mcq",
+      "q": "Choose the correct present continuous sentence:",
+      "opts": [
+        "They are preparing a healthy lunch now.",
+        "They preparing a healthy lunch now.",
+        "They are prepare a healthy lunch now.",
+        "They prepares a healthy lunch now."
+      ],
+      "ans": 0,
+      "exp": "Present continuous = am/is/are + verb-ing."
+    },
+    {
+      "type": "mcq",
+      "q": "Choose the correct order of adjectives:",
+      "opts": [
+        "a delicious small red apple",
+        "a red small delicious apple",
+        "a small red delicious apple",
+        "an apple delicious small red"
+      ],
+      "ans": 0,
+      "exp": "Opinion comes first, then size, then colour: delicious small red."
+    },
+    {
+      "type": "mcq",
+      "q": "“Mindful eating” means:",
+      "opts": [
+        "paying attention to what and how you eat",
+        "eating as fast as possible",
+        "eating while watching TV",
+        "skipping every meal"
+      ],
+      "ans": 0,
+      "exp": "Being mindful means being aware and paying attention."
+    },
+    {
+      "type": "mcq",
+      "q": "Solar and wind power are examples of:",
+      "opts": [
+        "renewable energy",
+        "fossil fuels",
+        "plastic waste",
+        "food groups"
+      ],
+      "ans": 0,
+      "exp": "Renewable energy comes from sources that do not run out, like the sun and wind."
+    },
+    {
+      "type": "mcq",
+      "q": "Choose the correct present perfect sentence:",
+      "opts": [
+        "Kuwait has built a renewable energy park.",
+        "Kuwait have built a renewable energy park.",
+        "Kuwait has build a renewable energy park.",
+        "Kuwait is built a renewable energy park yesterday."
+      ],
+      "ans": 0,
+      "exp": "Present perfect = has/have + past participle: has built."
+    },
+    {
+      "type": "mcq",
+      "q": "Complete: “We ___ already recycled the bottles.”",
+      "opts": [
+        "have",
+        "has",
+        "are",
+        "did"
+      ],
+      "ans": 0,
+      "exp": "With I/you/we/they we use have + past participle."
+    },
+    {
+      "type": "mcq",
+      "q": "Which word is often used with the present perfect?",
+      "opts": [
+        "yet",
+        "yesterday",
+        "last year",
+        "in 2010"
+      ],
+      "ans": 0,
+      "exp": "Yet, already, just, ever and never are common with the present perfect."
+    },
+    {
+      "type": "mcq",
+      "q": "“Sustainable” living means living in a way that:",
+      "opts": [
+        "protects natural resources for the future",
+        "uses as much energy as possible",
+        "produces more waste",
+        "ignores the environment"
+      ],
+      "ans": 0,
+      "exp": "Sustainable = able to continue without harming the environment."
+    },
+    {
+      "type": "mcq",
+      "q": "Choose the correct first conditional sentence:",
+      "opts": [
+        "If we recycle more, we will reduce waste.",
+        "If we will recycle more, we reduce waste.",
+        "If we recycled more, we will reduce waste.",
+        "If we recycle more, we reduced waste."
+      ],
+      "ans": 0,
+      "exp": "First conditional: If + present simple, will + base verb."
+    },
+    {
+      "type": "mcq",
+      "q": "Which modal verb gives advice?",
+      "opts": [
+        "should",
+        "must not",
+        "can't",
+        "will"
+      ],
+      "ans": 0,
+      "exp": "Should is used to give advice: You should save energy."
+    },
+    {
+      "type": "mcq",
+      "q": "“You must sort your rubbish.” The word “must” shows:",
+      "opts": [
+        "obligation",
+        "ability",
+        "a past habit",
+        "a question"
+      ],
+      "ans": 0,
+      "exp": "Must expresses strong obligation."
+    },
+    {
+      "type": "mcq",
+      "q": "To “reuse” something means to:",
+      "opts": [
+        "use it again",
+        "throw it away",
+        "burn it",
+        "buy a new one"
+      ],
+      "ans": 0,
+      "exp": "Reduce, reuse and recycle are three ways to cut waste."
+    },
+    {
+      "type": "mcq",
+      "q": "Choose the correct non-defining relative clause:",
+      "opts": [
+        "Failaka Island, which is in Kuwait, has ancient ruins.",
+        "Failaka Island which is in Kuwait has ancient ruins, .",
+        "Failaka Island, that is in Kuwait, has ancient ruins.",
+        "Failaka Island, who is in Kuwait, has ancient ruins."
+      ],
+      "ans": 0,
+      "exp": "Non-defining clauses use commas and which (for things), not that."
+    },
+    {
+      "type": "mcq",
+      "q": "Which relative pronoun is used for people in a non-defining clause?",
+      "opts": [
+        "who",
+        "which",
+        "where",
+        "what"
+      ],
+      "ans": 0,
+      "exp": "Who is for people: My grandfather, who was a pearl diver, told us stories."
+    },
+    {
+      "type": "mcq",
+      "q": "Choose the correct sentence:",
+      "opts": [
+        "While I was visiting the museum, I saw an old dhow.",
+        "While I visited the museum, I was seeing an old dhow.",
+        "While I am visiting the museum, I saw an old dhow.",
+        "While I was visit the museum, I see an old dhow."
+      ],
+      "ans": 0,
+      "exp": "Past continuous (was visiting) for the longer action, past simple (saw) for the shorter one."
+    },
+    {
+      "type": "mcq",
+      "q": "The past simple of “weave” is:",
+      "opts": [
+        "wove",
+        "weaved out",
+        "woven",
+        "weaving"
+      ],
+      "ans": 0,
+      "exp": "Weave – wove – woven is an irregular verb."
+    },
+    {
+      "type": "mcq",
+      "q": "Sadu is a traditional Kuwaiti craft of:",
+      "opts": [
+        "weaving",
+        "pearl diving",
+        "boat building",
+        "pottery"
+      ],
+      "ans": 0,
+      "exp": "Sadu is traditional Bedouin weaving with geometric patterns."
+    },
+    {
+      "type": "mcq",
+      "q": "“Heritage” means:",
+      "opts": [
+        "traditions, buildings and culture passed down from the past",
+        "new technology",
+        "a kind of energy",
+        "today's weather"
+      ],
+      "ans": 0,
+      "exp": "Heritage is what a society inherits from earlier generations."
+    },
+    {
+      "type": "mcq",
+      "q": "To “preserve” heritage means to:",
+      "opts": [
+        "protect it and keep it for the future",
+        "destroy it",
+        "forget it",
+        "sell it"
+      ],
+      "ans": 0,
+      "exp": "Preserve = keep safe from harm or loss."
+    }
+  ]
+}
