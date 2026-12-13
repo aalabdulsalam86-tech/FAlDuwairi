@@ -1,6 +1,6 @@
 {
   "chapter": "🌍 English — Grade 12 Literary — الفصل الأول",
-  "description": "20 سؤالاً — الثاني عشر أدبي",
+  "description": "19 سؤالاً — الثاني عشر أدبي",
   "questions": [
     {
       "type": "mcq",
@@ -12,19 +12,7 @@
         "Sorry"
       ],
       "ans": 1,
-      "exp": "Meaning: \"Hi\""
-    },
-    {
-      "type": "mcq",
-      "q": "\"I am a student\" means:",
-      "opts": [
-        "I am a teacher",
-        "I am a student",
-        "I am a doctor",
-        "I am a driver"
-      ],
-      "ans": 1,
-      "exp": "Meaning: \"I am a student\""
+      "exp": "We say \"Hello\" or \"Hi\" when we meet someone. Both are greetings, but \"Hi\" is more informal. \"Goodbye\" is for leaving."
     },
     {
       "type": "mcq",
@@ -36,7 +24,7 @@
         "tired"
       ],
       "ans": 1,
-      "exp": ""
+      "exp": "The Arabic word سعيدة is \"happy\" in English. \"Sad\" is the opposite, and \"angry\" and \"tired\" have different meanings."
     },
     {
       "type": "mcq",
@@ -48,7 +36,7 @@
         "thin"
       ],
       "ans": 1,
-      "exp": ""
+      "exp": "The Arabic word طويل is \"tall\" when we talk about a person. \"Short\" is the opposite of tall."
     },
     {
       "type": "mcq",
@@ -60,7 +48,7 @@
         "students"
       ],
       "ans": 1,
-      "exp": ""
+      "exp": "The Arabic word أصدقاء is \"friends\", the people we like and spend time with. \"Enemies\" is the opposite."
     },
     {
       "type": "mcq",
@@ -72,7 +60,7 @@
         "chair"
       ],
       "ans": 1,
-      "exp": ""
+      "exp": "The Arabic word كتاب is \"book\", the thing we read. A pen is for writing, and a table and a chair are furniture."
     },
     {
       "type": "mcq",
@@ -84,7 +72,7 @@
         "watch"
       ],
       "ans": 1,
-      "exp": ""
+      "exp": "The Arabic word أحب is \"like\" in English. \"Hate\" is the opposite, and \"play\" and \"watch\" do not mean أحب."
     },
     {
       "type": "mcq",
@@ -96,7 +84,7 @@
         "book"
       ],
       "ans": 1,
-      "exp": ""
+      "exp": "The Arabic word سيارة is \"car\" in English. A bike is دراجة, a house is بيت and a book is كتاب."
     },
     {
       "type": "mcq",
@@ -108,7 +96,7 @@
         "study"
       ],
       "ans": 1,
-      "exp": ""
+      "exp": "The Arabic word يعيشون is \"live\", which means to have your home in a place. After \"they\" the verb takes no -s."
     },
     {
       "type": "mcq",

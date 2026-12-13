@@ -48,7 +48,7 @@
         "ماذا تعمل؟"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"ما اسمك\""
+      "exp": "الفعل «s'appeler» يعني يُسمّى، فعبارة «Comment tu t'appelles ?» تعني حرفيًا: كيف تُسمّى؟ ويُجاب عنها بـ «Je m'appelle...» أي اسمي."
     },
     {
       "type": "mcq",
@@ -72,7 +72,7 @@
         "من أنت؟"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"أين تسكن\""
+      "exp": "«Où» تعني أين، والفعل «habiter» يعني يسكن، و«tu» تعني أنت، فيكون المعنى: أين تسكن؟ ويُجاب بـ «J'habite à...»."
     },
     {
       "type": "mcq",

@@ -12,7 +12,7 @@
         "Habits"
       ],
       "ans": 1,
-      "exp": "The correct use is: Actions happening now"
+      "exp": "We use the Present Continuous (am/is/are + verb-ing) for something in progress at the moment of speaking. Example: I am reading now."
     },
     {
       "type": "mcq",
@@ -36,7 +36,7 @@
         "Commands"
       ],
       "ans": 0,
-      "exp": "The correct use is: An ongoing action in the past"
+      "exp": "We use the Past Continuous (was/were + verb-ing) for an action that was in progress at a time in the past. Example: I was sleeping at 10 p.m."
     },
     {
       "type": "mcq",
@@ -72,7 +72,7 @@
         "Ate"
       ],
       "ans": 1,
-      "exp": "Meaning: \"Ability\""
+      "exp": "We use \"can\" to say that someone is able to do something. Example: I can swim means I know how to swim."
     },
     {
       "type": "mcq",
@@ -84,7 +84,7 @@
         "Went"
       ],
       "ans": 1,
-      "exp": "Meaning: \"Obligation\""
+      "exp": "We use \"must\" when something is necessary and there is no choice. Example: You must wear a seat belt."
     },
     {
       "type": "mcq",
@@ -96,7 +96,7 @@
         "Went"
       ],
       "ans": 1,
-      "exp": "Meaning: \"Advice\""
+      "exp": "We use \"should\" to say what is a good idea, not a strong rule. Example: You should sleep early."
     },
     {
       "type": "mcq",
@@ -108,7 +108,7 @@
         "Deletion"
       ],
       "ans": 0,
-      "exp": "Meaning: \"Comparison\""
+      "exp": "A comparative adjective shows the difference between two people or things. We add -er or use \"more\": Ali is taller than Omar."
     },
     {
       "type": "mcq",
@@ -120,7 +120,7 @@
         "Subtraction"
       ],
       "ans": 1,
-      "exp": "Meaning: \"The highest degree\""
+      "exp": "A superlative adjective shows that one thing is at the top of a group of three or more. Example: Ali is the tallest boy in the class."
     },
     {
       "type": "mcq",
@@ -162,13 +162,13 @@
       "type": "mcq",
       "q": "\"On the table\" means:",
       "opts": [
-        "Above",
+        "On top of",
         "Under",
         "Inside",
         "Outside"
       ],
       "ans": 0,
-      "exp": "Meaning: \"Above\""
+      "exp": "\"On\" means touching the top surface of something, so \"on the table\" is on top of the table."
     },
     {
       "type": "mcq",
@@ -180,7 +180,7 @@
         "Outside"
       ],
       "ans": 0,
-      "exp": "Meaning: \"Inside\""
+      "exp": "The preposition \"in\" shows that something is within a closed space. Example: The students are in the room."
     },
     {
       "type": "mcq",
@@ -192,7 +192,7 @@
         "Subtracting"
       ],
       "ans": 0,
-      "exp": "The correct use is: Connecting words"
+      "exp": "Conjunctions such as and, but, or and because join words or sentences together. Example: I like tea and coffee."
     },
     {
       "type": "mcq",
@@ -216,7 +216,7 @@
         "Because"
       ],
       "ans": 1,
-      "exp": "Meaning: \"However\""
+      "exp": "Both \"but\" and \"however\" show contrast, which means the second idea is different from the first. Example: He is rich but unhappy."
     },
     {
       "type": "mcq",
@@ -228,7 +228,7 @@
         "Drawing"
       ],
       "ans": 1,
-      "exp": "Meaning: \"Understanding written text\""
+      "exp": "When we read, we look at written words and get their meaning. Writing, calculating and drawing are different skills."
     },
     {
       "type": "mcq",
@@ -240,7 +240,7 @@
         "Drawing"
       ],
       "ans": 1,
-      "exp": "Meaning: \"Producing text\""
+      "exp": "When we write, we put our own ideas into words and sentences on paper or on a screen. Reading is the opposite skill."
     }
   ]
 }
