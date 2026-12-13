@@ -56,6 +56,49 @@
 .qcard .opt.is-right svg{width:18px;height:18px;color:var(--ok)}
 .qcard .explain{font-size:15px;color:var(--muted);line-height:1.7}
 @media (max-width:639px){.hero__copy{padding:36px 24px}.hero__visual{padding:var(--s-5)}}
+/* hero showcase: rotating examples from each part of the site */
+.show{width:100%;max-width:420px;display:flex;flex-direction:column;gap:var(--s-4)}
+.show__stage{display:grid}
+.show__stage>.qcard{grid-area:1/1;max-width:none;opacity:0;visibility:hidden;transform:translateX(-14px);transition:opacity .5s ease,transform .5s ease,visibility 0s linear .5s}
+.show__stage>.qcard.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease,transform .5s ease,visibility 0s}
+.qcard__tag{align-self:flex-start;background:var(--navy-bg);color:var(--gold-ink);font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px}
+.show__bar{display:flex;align-items:center;justify-content:center;gap:4px}
+.show__dot{width:44px;height:44px;border:0;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.show__dot::before{content:"";width:9px;height:9px;border-radius:999px;background:rgba(255,255,255,.35);transition:width .3s ease,background .3s ease}
+.show__dot[aria-current="true"]::before{width:26px;background:var(--gold)}
+.show__dot:focus-visible{outline:2px solid var(--gold-ink);outline-offset:-6px;border-radius:999px}
+.show__pause{width:44px;height:44px;border:0;background:none;color:var(--on-dark);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:999px}
+.show__pause:hover{color:#fff}.show__pause:focus-visible{outline:2px solid var(--gold-ink);outline-offset:-6px}
+.show__pause svg{width:16px;height:16px}
+/* lesson example */
+.lsn__steps{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.lsn__steps li{display:flex;align-items:center;gap:10px;font-size:15px;border:1px solid var(--line);border-radius:var(--r-md);padding:8px 12px}
+.lsn__steps li b{font-weight:700}
+.lsn__steps li.done svg{color:var(--ok)}
+.lsn__steps li svg{width:16px;height:16px;flex:none;color:var(--line-strong)}
+.lsn__steps li.now{border:2px solid var(--gold);padding:7px 11px}
+/* assistant example */
+.chat{display:flex;flex-direction:column;gap:10px}
+.chat__me{align-self:flex-start;background:var(--action-soft);color:var(--ink);border-radius:14px 14px 14px 4px;padding:9px 13px;font-size:15px;max-width:85%}
+.chat__bot{align-self:flex-end;background:var(--g-raise);border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:10px 13px;font-size:15px;line-height:1.7;max-width:92%}
+.chat__bot bdi{font-weight:700}
+.chat__no{align-self:flex-end;font-size:13px;color:var(--muted)}
+/* teacher analysis example */
+.ana__nums{display:flex;gap:var(--s-3)}
+.ana__nums div{flex:1;border:1px solid var(--line);border-radius:var(--r-md);padding:8px 10px;display:flex;flex-direction:column}
+.ana__nums b{font-size:20px;font-weight:700;color:var(--navy)}
+.ana__nums span{font-size:13px;color:var(--muted)}
+.ana__bars{direction:ltr;display:flex;align-items:flex-end;gap:8px;height:86px;padding-top:6px;border-bottom:1px solid var(--line)}
+.ana__bars i{flex:1;background:var(--navy-bg);border-radius:4px 4px 0 0;min-height:4px}
+.ana__bars i.hi{background:var(--gold)}
+.ana__lbl{display:flex;gap:8px;font-size:12px;color:var(--muted);direction:ltr}
+.ana__lbl span{flex:1;text-align:center}
+/* subjects example */
+.subs{display:flex;flex-wrap:wrap;gap:8px}
+.subs span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.show__stage>.qcard,.show__stage>.qcard.is-on{transition:none;transform:none}.show__dot::before{transition:none}}
+[data-theme="dark"] .ana__nums b{color:var(--navy)}
+
 
 .stats{padding-top:var(--s-5) !important}
 
@@ -158,13 +201,60 @@
       </div>
     </div>
     <div class="hero__visual">
-      <div class="qcard" role="img" aria-label="مثال من لعبة مراجعة: سؤال في مادة الحاسوب مع الإجابة الصحيحة وشرحها">
-        <div class="qcard__top"><span>حاسوب · الحادي عشر علمي</span><span>السؤال ٣ من ١٠</span></div>
-        <div class="qcard__q">ما المقصود بقواعد البيانات؟</div>
-        <div class="opt">برامج لتصفح الإنترنت</div>
-        <div class="opt is-right">نظام لتخزين وتنظيم البيانات<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="opt">لغة برمجة</div>
-        <p class="explain">قاعدة البيانات نظام يخزّن البيانات وينظّمها ليسهل الوصول إليها.</p>
+      <div class="show" id="show" role="region" aria-roledescription="عرض متحرك" aria-label="أمثلة من أقسام منصة مدرستي">
+        <div class="show__stage" aria-live="off">
+          <div class="qcard is-on" role="group" aria-roledescription="شريحة" aria-label="١ من ٥: ألعاب المراجعة">
+            <span class="qcard__tag">ألعاب المراجعة</span>
+            <div class="qcard__top"><span>حاسوب · الحادي عشر علمي</span><span>السؤال ٣ من ١٠</span></div>
+            <div class="qcard__q">ما المقصود بقواعد البيانات؟</div>
+            <div class="opt">برامج لتصفح الإنترنت</div>
+            <div class="opt is-right">نظام لتخزين وتنظيم البيانات<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="opt">لغة برمجة</div>
+            <p class="explain">قاعدة البيانات نظام يخزّن البيانات وينظّمها ليسهل الوصول إليها.</p>
+          </div>
+          <div class="qcard" role="group" aria-roledescription="شريحة" aria-label="٢ من ٥: الحصص التفاعلية" aria-hidden="true">
+            <span class="qcard__tag">الحصص التفاعلية</span>
+            <div class="qcard__top"><span>حاسوب · الصف العاشر</span><span>حصة الأسبوع ٣</span></div>
+            <div class="qcard__q">الإجراءات الأمنية لمحاور CIA</div>
+            <ul class="lsn__steps">
+              <li class="done"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>الأهداف</b>: ما ستتعلمه في الحصة</span></li>
+              <li class="done"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>الشرح</b>: المصادقة وعواملها</span></li>
+              <li class="now"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>النشاط</b>: صنّف الأمثلة حسب المحور</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>التقويم</b> ثم <b>الواجب</b></span></li>
+            </ul>
+          </div>
+          <div class="qcard" role="group" aria-roledescription="شريحة" aria-label="٣ من ٥: المساعد الذكي" aria-hidden="true">
+            <span class="qcard__tag">المساعد الذكي</span>
+            <div class="chat">
+              <div class="chat__me">لخّص لي قانون نيوتن الثاني للصف العاشر</div>
+              <div class="chat__bot">القوة المحصلة على جسم تساوي كتلته في تسارعه: <bdi dir="ltr">F = m × a</bdi>. كلما زادت القوة زاد التسارع، وكلما زادت الكتلة قلّ التسارع.</div>
+              <span class="chat__no">مساعد للمذاكرة والمراجعة فقط، من المنهج الحالي</span>
+            </div>
+          </div>
+          <div class="qcard" role="group" aria-roledescription="شريحة" aria-label="٤ من ٥: بوابة المعلمين" aria-hidden="true">
+            <span class="qcard__tag">بوابة المعلمين</span>
+            <div class="qcard__top"><span>تحليل الشعبة · حاسوب</span><span>بيانات تجريبية</span></div>
+            <div class="ana__nums">
+              <div><b>٢٢</b><span>طالباً</span></div>
+              <div><b>٩٦٫٢</b><span>المتوسط من ١٠٠</span></div>
+              <div><b>A</b><span>التقدير الأكثر</span></div>
+            </div>
+            <div class="ana__bars" aria-hidden="true"><i class="hi" style="height:100%"></i><i style="height:18%"></i><i style="height:9%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i></div>
+            <div class="ana__lbl" aria-hidden="true"><span>A</span><span>A-</span><span>B+</span><span>B</span><span>C</span><span>F</span></div>
+            <p class="explain">رصد أسبوعي، وسبب كل تقدير، وتقارير جاهزة للطباعة.</p>
+          </div>
+          <div class="qcard" role="group" aria-roledescription="شريحة" aria-label="٥ من ٥: المواد الدراسية" aria-hidden="true">
+            <span class="qcard__tag">المواد الدراسية</span>
+            <div class="qcard__top"><span>الحادي عشر علمي</span><span>٩ مواد</span></div>
+            <div class="qcard__q">مواد صفّك كما تدرسها في المدرسة</div>
+            <div class="subs"><span>إسلامية</span><span>عربي</span><span>إنجليزي</span><span>رياضيات</span><span>فيزياء</span><span>كيمياء</span><span>أحياء</span><span>جيولوجيا</span><span>حاسوب</span></div>
+            <p class="explain">لكل مادة لعبتا مراجعة للفصلين، وصفحة حصص.</p>
+          </div>
+        </div>
+        <div class="show__bar">
+          <button class="show__pause" type="button" aria-label="إيقاف العرض المتحرك"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg></button>
+          <span class="show__dots"></span>
+        </div>
       </div>
     </div>
   </div>
@@ -805,6 +895,25 @@ function showSemester(g,sem){
   }
   showPage("chapters");
 }
+
+/* hero showcase: one example card at a time, changes every 5 seconds */
+(function(){
+  const box=document.getElementById("show"); if(!box) return;
+  const slides=[...box.querySelectorAll(".show__stage>.qcard")], dots=box.querySelector(".show__dots"), pause=box.querySelector(".show__pause");
+  const names=slides.map(s=>s.querySelector(".qcard__tag").textContent);
+  const PLAY='<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>', PAUSE=pause.innerHTML;
+  let i=0, timer=null, stopped=false, hover=false;
+  const btns=slides.map((s,k)=>{const b=document.createElement("button");b.type="button";b.className="show__dot";b.setAttribute("aria-label","عرض: "+names[k]);b.onclick=()=>{go(k);restart()};dots.appendChild(b);return b});
+  function go(k){i=(k+slides.length)%slides.length;slides.forEach((s,n)=>{const on=n===i;s.classList.toggle("is-on",on);s.setAttribute("aria-hidden",on?"false":"true")});btns.forEach((b,n)=>b.setAttribute("aria-current",n===i?"true":"false"))}
+  function tick(){if(!stopped&&!hover&&!document.hidden) go(i+1)}
+  function restart(){clearInterval(timer);timer=setInterval(tick,5000)}
+  pause.onclick=()=>{stopped=!stopped;pause.innerHTML=stopped?PLAY:PAUSE;pause.setAttribute("aria-label",stopped?"تشغيل العرض المتحرك":"إيقاف العرض المتحرك")};
+  box.addEventListener("mouseenter",()=>hover=true);box.addEventListener("mouseleave",()=>hover=false);
+  box.addEventListener("focusin",()=>hover=true);box.addEventListener("focusout",()=>hover=false);
+  let x0=null;box.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
+  box.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){go(i+(dx<0?-1:1));restart()}});
+  go(0);restart();
+})();
 </script>
 </body>
 </html>
