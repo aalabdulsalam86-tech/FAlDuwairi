@@ -4,15 +4,15 @@
   "questions": [
     {
       "type": "mcq",
-      "q": "قيمة am×anتساوي:",
+      "q": "قيمة aᵐ × aⁿ تساوي:",
       "opts": [
-        "am-n",
-        "amn",
-        "am+n",
-        "ma+na"
+        "aᵐ⁻ⁿ",
+        "aᵐⁿ",
+        "aᵐ⁺ⁿ",
+        "m·aⁿ"
       ],
       "ans": 2,
-      "exp": "Correct answer: am+n"
+      "exp": "عند ضرب قوتين لهما الأساس نفسه نجمع الأسس: aᵐ × aⁿ = aᵐ⁺ⁿ."
     },
     {
       "type": "mcq",
