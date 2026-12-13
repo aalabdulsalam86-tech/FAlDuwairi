@@ -153,7 +153,7 @@ td.why{font-size:13px;color:var(--mut);min-width:340px;white-space:normal;line-h
       <div class="f"><label>كلمة المرور (6 أحرف فأكثر)</label><input id="r-pass" type="password" required minlength="6" autocomplete="new-password"></div>
       <button class="btn gold" style="width:100%">إنشاء الحساب</button>
       <p class="small mt">سيصلك رمز تفعيل على بريد الوزارة للتأكد من أنك معلم. بعد التفعيل:</p>
-      <p class="small">• معلمو ثانوية فهد الدويري يختارون الشعب التي يدرّسونها من قائمة المدرسة.</p>
+      <p class="small">• معلمو المدرسة يختارون الشعب التي يدرّسونها من قائمة شعب المدرسة.</p>
       <p class="small">• المعلمون من مدارس أخرى يضيفون شعبهم بأنفسهم: رفع ملف (PDF أو Excel أو CSV أو نص) أو كتابة الأسماء يدوياً، ويمكن استخدام أسماء مستعارة.</p>
     </form>
     <form id="f-verify" class="hidden" onsubmit="verifyCode(event)">
@@ -275,7 +275,7 @@ async function enter() {
   if (CLASSES.length) $("nav-account").innerHTML += `<button class="ni" onclick="printAllReport()">🖨 تقرير تحليل كل الشعب</button>`;
   if (CLASSES.length) openClass(CLASSES[0].code);
   else if (USER.role === "admin") go("teachers");
-  else if (isOutside()) { $("main").innerHTML = `<div class="card"><h3 style="margin-bottom:8px">مرحباً ${esc(USER.name)}</h3><p>بريدك ليس في قائمة معلمي ثانوية فهد الدويري، لذلك تُنشئ شعبك بنفسك: ارفع ملف الأسماء (PDF أو Excel أو CSV أو نص) أو اكتبها يدوياً، ويمكنك استخدام أسماء مستعارة بدل الأسماء الحقيقية. تظهر لك الأسماء لتراجعها قبل الحفظ.</p><div class="bar"><button class="btn" onclick="uploadClass()">➕ إضافة شعبة (ملف أو إدخال يدوي)</button></div></div>`; }
+  else if (isOutside()) { $("main").innerHTML = `<div class="card"><h3 style="margin-bottom:8px">مرحباً ${esc(USER.name)}</h3><p>بريدك ليس في قائمة معلمي المدرسة، لذلك تُنشئ شعبك بنفسك: ارفع ملف الأسماء (PDF أو Excel أو CSV أو نص) أو اكتبها يدوياً، ويمكنك استخدام أسماء مستعارة بدل الأسماء الحقيقية. تظهر لك الأسماء لتراجعها قبل الحفظ.</p><div class="bar"><button class="btn" onclick="uploadClass()">➕ إضافة شعبة (ملف أو إدخال يدوي)</button></div></div>`; }
   else { $("main").innerHTML = `<div class="card">اختر الشعب التي تدرّسها من قائمة المدرسة.</div>`; editMyClasses(); }
 }
 function setNav(id) { document.querySelectorAll(".ni").forEach(b => b.classList.remove("on")); const b = $(id); if (b) b.classList.add("on"); }
@@ -706,7 +706,7 @@ function reportShell(title, sub, body) {
   const today = new Date().toLocaleDateString("ar-KW-u-nu-latn", { year: "numeric", month: "long", day: "numeric" });
   return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${esc(title)}</title><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet"><style>${RPT_CSS}</style></head><body>
   <button class="noprint" onclick="print()">🖨 طباعة / حفظ PDF</button>
-  <div class="head"><div class="logo">م</div><div><h1>${esc(title)}</h1><p>${esc(sub)}</p></div><div class="sp"></div><div class="meta">ثانوية فهد الدويري للبنين · بوابة المعلمين — مدرستي<br>${USER.role === "teacher" ? "المعلم: " + esc(USER.name) + " · " : ""}${today}<br>نسخة تجريبية — قد لا تكون كل البيانات دقيقة 100%</div></div>
+  <div class="head"><div class="logo">م</div><div><h1>${esc(title)}</h1><p>${esc(sub)}</p></div><div class="sp"></div><div class="meta">منطقة حولي التعليمية · بوابة المعلمين — مدرستي<br>${USER.role === "teacher" ? "المعلم: " + esc(USER.name) + " · " : ""}${today}<br>نسخة تجريبية — قد لا تكون كل البيانات دقيقة 100%</div></div>
   ${body}</body></html>`;
 }
 function openReport(html) {
