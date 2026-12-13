@@ -48,7 +48,7 @@
         "playing"
       ],
       "ans": 2,
-      "exp": "The correct answer is: \"played\""
+      "exp": "The word 'yesterday' shows a finished time in the past, so we use the past simple. Regular verbs add -ed: play becomes played."
     },
     {
       "type": "mcq",
@@ -60,7 +60,7 @@
         "playing"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"plays\""
+      "exp": "'Every day' shows a habit, so we use the present simple. With he, she or it, the verb takes -s: she plays."
     },
     {
       "type": "mcq",
@@ -72,7 +72,7 @@
         "was"
       ],
       "ans": 0,
-      "exp": "The correct answer is: \"will\""
+      "exp": "'Tomorrow' is a future time. We make the future with 'will' and the base verb: I will go."
     },
     {
       "type": "mcq",
@@ -96,7 +96,7 @@
         "be"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"are\""
+      "exp": "The verb 'be' changes with the subject. With plural subjects like 'they', 'we' and 'you', we use 'are'."
     },
     {
       "type": "mcq",
@@ -108,7 +108,7 @@
         "be"
       ],
       "ans": 2,
-      "exp": "The correct answer is: \"am\""
+      "exp": "The verb 'be' has a special form for 'I'. We always say 'I am', never 'I is' or 'I are'."
     },
     {
       "type": "mcq",
@@ -180,7 +180,7 @@
         "verb"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"adverb\""
+      "exp": "An adverb tells us how an action is done. Many adverbs are made from an adjective plus -ly: quick becomes quickly."
     },
     {
       "type": "mcq",
@@ -192,7 +192,7 @@
         "adverb"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"adjective\""
+      "exp": "An adjective describes a noun. 'Big' tells us about the size of a thing, as in 'a big house'."
     },
     {
       "type": "mcq",

@@ -1,6 +1,6 @@
 {
   "chapter": "🌍 English — Grade 12 Literary — الفصل الأول",
-  "description": "20 سؤالاً — الثاني عشر أدبي",
+  "description": "19 سؤالاً — الثاني عشر أدبي",
   "questions": [
     {
       "type": "mcq",
@@ -12,35 +12,23 @@
         "Sorry"
       ],
       "ans": 1,
-      "exp": "Meaning: \"Hi\""
+      "exp": "We say \"Hello\" or \"Hi\" when we meet someone. Both are greetings, but \"Hi\" is more informal. \"Goodbye\" is for leaving."
     },
     {
       "type": "mcq",
-      "q": "\"I am a student\" means:",
-      "opts": [
-        "I am a teacher",
-        "I am a student",
-        "I am a doctor",
-        "I am a driver"
-      ],
-      "ans": 1,
-      "exp": "Meaning: \"I am a student\""
-    },
-    {
-      "type": "mcq",
-      "q": "\"She is happy\":",
+      "q": "Choose the correct word (المعنى: سعيدة): \"She is ____\"",
       "opts": [
         "sad",
         "happy",
         "angry",
-        "tired (نكمل إلى 20…)"
+        "tired"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"happy\""
+      "exp": "The Arabic word سعيدة is \"happy\" in English. \"Sad\" is the opposite, and \"angry\" and \"tired\" have different meanings."
     },
     {
       "type": "mcq",
-      "q": "\"He is tall\":",
+      "q": "Choose the correct word (المعنى: طويل): \"He is ____\"",
       "opts": [
         "short",
         "tall",
@@ -48,11 +36,11 @@
         "thin"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"tall\""
+      "exp": "The Arabic word طويل is \"tall\" when we talk about a person. \"Short\" is the opposite of tall."
     },
     {
       "type": "mcq",
-      "q": "\"We are friends\":",
+      "q": "Choose the correct word (المعنى: أصدقاء): \"We are ____\"",
       "opts": [
         "enemies",
         "friends",
@@ -60,11 +48,11 @@
         "students"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"friends\""
+      "exp": "The Arabic word أصدقاء is \"friends\", the people we like and spend time with. \"Enemies\" is the opposite."
     },
     {
       "type": "mcq",
-      "q": "\"This is a book\":",
+      "q": "Choose the correct word (المعنى: كتاب): \"This is a ____\"",
       "opts": [
         "pen",
         "book",
@@ -72,11 +60,11 @@
         "chair"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"book\""
+      "exp": "The Arabic word كتاب is \"book\", the thing we read. A pen is for writing, and a table and a chair are furniture."
     },
     {
       "type": "mcq",
-      "q": "\"I like football\":",
+      "q": "Choose the correct word (المعنى: أحب): \"I ____ football\"",
       "opts": [
         "hate",
         "like",
@@ -84,11 +72,11 @@
         "watch"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"like\""
+      "exp": "The Arabic word أحب is \"like\" in English. \"Hate\" is the opposite, and \"play\" and \"watch\" do not mean أحب."
     },
     {
       "type": "mcq",
-      "q": "\"She has a car\":",
+      "q": "Choose the correct word (المعنى: سيارة): \"She has a ____\"",
       "opts": [
         "bike",
         "car",
@@ -96,11 +84,11 @@
         "book"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"car\""
+      "exp": "The Arabic word سيارة is \"car\" in English. A bike is دراجة, a house is بيت and a book is كتاب."
     },
     {
       "type": "mcq",
-      "q": "\"They live in Kuwait\":",
+      "q": "Choose the correct word (المعنى: يعيشون): \"They ____ in Kuwait\"",
       "opts": [
         "travel",
         "live",
@@ -108,7 +96,7 @@
         "study"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"live\""
+      "exp": "The Arabic word يعيشون is \"live\", which means to have your home in a place. After \"they\" the verb takes no -s."
     },
     {
       "type": "mcq",
@@ -120,7 +108,7 @@
         "شكراً"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"صباح الخير\""
+      "exp": "'Good morning' is the greeting we use when we meet someone in the morning, before noon."
     },
     {
       "type": "mcq",
@@ -132,7 +120,7 @@
         "وداعاً"
       ],
       "ans": 2,
-      "exp": "The correct answer is: \"تصبح على خير\""
+      "exp": "We say 'Good night' when we leave someone at night or before going to sleep. It is a goodbye, not a hello."
     },
     {
       "type": "mcq",
@@ -144,7 +132,7 @@
         "مرحباً"
       ],
       "ans": 0,
-      "exp": "The correct answer is: \"شكراً\""
+      "exp": "We say 'Thank you' to show we are grateful when someone helps us or gives us something."
     },
     {
       "type": "mcq",
@@ -156,7 +144,7 @@
         "لا"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"من فضلك\""
+      "exp": "'Please' is a polite word we add when we ask for something, as in 'Open the window, please.'"
     },
     {
       "type": "mcq",
@@ -168,7 +156,7 @@
         "وداعاً"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"آسف\""
+      "exp": "We say 'Sorry' to apologise when we make a mistake or hurt someone."
     },
     {
       "type": "mcq",
@@ -180,7 +168,7 @@
         "مرحباً"
       ],
       "ans": 0,
-      "exp": "The correct answer is: \"نعم\""
+      "exp": "'Yes' is the word for a positive answer. We use it to agree or to say something is true."
     },
     {
       "type": "mcq",
@@ -192,7 +180,7 @@
         "مرحباً"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"لا\""
+      "exp": "'No' is the word for a negative answer. We use it to refuse or to say something is not true."
     },
     {
       "type": "mcq",
@@ -204,7 +192,7 @@
         "قصير"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"كبير\""
+      "exp": "'Big' is an adjective that describes large size. Its opposite is 'small'."
     },
     {
       "type": "mcq",
@@ -216,7 +204,7 @@
         "سريع"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"صغير\""
+      "exp": "'Small' is an adjective that describes little size. Its opposite is 'big'."
     },
     {
       "type": "mcq",
@@ -228,7 +216,7 @@
         "كبير"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"سريع\""
+      "exp": "'Fast' describes something that moves with high speed, like a fast car. Its opposite is 'slow'."
     },
     {
       "type": "mcq",
@@ -240,7 +228,7 @@
         "صغير"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"بطيء\""
+      "exp": "'Slow' describes something that moves with low speed, like a slow turtle. Its opposite is 'fast'."
     }
   ]
 }
