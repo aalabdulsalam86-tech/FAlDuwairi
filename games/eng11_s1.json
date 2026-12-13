@@ -1,6 +1,6 @@
 {
   "chapter": "🌍 English — Grade 11 Scientific — الفصل الأول",
-  "description": "20 سؤالاً — الحادي عشر علمي",
+  "description": "19 سؤالاً — الحادي عشر علمي",
   "questions": [
     {
       "type": "mcq",
@@ -12,7 +12,7 @@
         "Commands"
       ],
       "ans": 1,
-      "exp": "The correct use is: Habits"
+      "exp": "We use the Present Simple for things we do regularly or that are always true. Example: I go to school every day."
     },
     {
       "type": "mcq",
@@ -24,7 +24,7 @@
         "Commands"
       ],
       "ans": 1,
-      "exp": "The correct use is: The past"
+      "exp": "We use the Past Simple for actions that started and finished in the past. Example: I visited my uncle yesterday."
     },
     {
       "type": "mcq",
@@ -36,7 +36,7 @@
         "Habits"
       ],
       "ans": 2,
-      "exp": "The correct use is: The future"
+      "exp": "We put \"will\" before the verb to talk about things that happen later, after now. Example: I will travel next week."
     },
     {
       "type": "mcq",
@@ -84,7 +84,7 @@
         "Multiplication"
       ],
       "ans": 1,
-      "exp": "The correct use is: Description"
+      "exp": "We use am, is and are to describe a person or thing or say what it is. Example: She is tall. They are happy."
     },
     {
       "type": "mcq",
@@ -120,7 +120,7 @@
         "Letter"
       ],
       "ans": 1,
-      "exp": "Meaning: \"More than one\""
+      "exp": "A plural noun shows two or more people or things. We usually add -s or -es: one book, two books."
     },
     {
       "type": "mcq",
@@ -132,7 +132,7 @@
         "An adverb"
       ],
       "ans": 1,
-      "exp": "Definition: A name (person, place, or thing)"
+      "exp": "Nouns are naming words. They tell us who or what we are talking about, for example: Ahmed, Kuwait, book."
     },
     {
       "type": "mcq",
@@ -144,7 +144,7 @@
         "An adverb"
       ],
       "ans": 1,
-      "exp": "Definition: An action word"
+      "exp": "Verbs tell us what someone or something does, for example: run, eat, write. Every sentence needs a verb."
     },
     {
       "type": "mcq",
@@ -204,7 +204,7 @@
         "A letter"
       ],
       "ans": 1,
-      "exp": "Definition: A complete group of words"
+      "exp": "One word alone is not a sentence. A sentence has a subject and a verb and gives a complete idea, like: The boy plays football."
     },
     {
       "type": "mcq",
@@ -229,18 +229,6 @@
       ],
       "ans": 1,
       "exp": "The object is the person or thing that receives the action, e.g. Ali plays “football”."
-    },
-    {
-      "type": "mcq",
-      "q": "Punctuation means:",
-      "opts": [
-        "Grammar rules",
-        "Punctuation marks",
-        "Verbs",
-        "Nouns"
-      ],
-      "ans": 1,
-      "exp": "Meaning: \"Punctuation marks\""
     }
   ]
 }

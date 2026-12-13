@@ -24,7 +24,7 @@
         "example"
       ],
       "ans": 1,
-      "exp": "The correct use is: contrast"
+      "exp": "We use \"however\" to show that the second idea is different from the first one. Example: It was cold. However, we went out."
     },
     {
       "type": "mcq",
@@ -72,7 +72,7 @@
         "result"
       ],
       "ans": 2,
-      "exp": "The correct use is: sequence"
+      "exp": "These linking words show the order of your points, one after another. Example: Firstly, heat the water. Secondly, add the tea."
     },
     {
       "type": "mcq",
@@ -84,7 +84,7 @@
         "asks question"
       ],
       "ans": 2,
-      "exp": "Definition: ends the essay"
+      "exp": "The conclusion is the last paragraph. It sums up the main points and closes the essay, and it does not add new details."
     },
     {
       "type": "mcq",
@@ -120,7 +120,7 @@
         "speaking"
       ],
       "ans": 2,
-      "exp": "Meaning: \"correcting mistakes\""
+      "exp": "When you edit, you read your writing again to find and fix errors in spelling, grammar and punctuation."
     },
     {
       "type": "mcq",

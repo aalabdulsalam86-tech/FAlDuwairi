@@ -24,7 +24,7 @@
         "Grammar rule"
       ],
       "ans": 1,
-      "exp": "Meaning: \"Same meaning\""
+      "exp": "Synonyms are two words that are very close in meaning, for example big and large, or happy and glad."
     },
     {
       "type": "mcq",
@@ -36,7 +36,7 @@
         "Sentence"
       ],
       "ans": 0,
-      "exp": "Meaning: \"Opposite meaning\""
+      "exp": "Antonyms are two words with opposite meanings, for example hot and cold, or big and small."
     },
     {
       "type": "mcq",
@@ -83,7 +83,7 @@
         "no idea"
       ],
       "ans": 2,
-      "exp": "Definition: one main idea"
+      "exp": "All the sentences in a good paragraph talk about the same topic. If you start a new idea, you start a new paragraph."
     },
     {
       "type": "mcq",
@@ -95,7 +95,7 @@
         "a thing"
       ],
       "ans": 2,
-      "exp": "Definition: an action"
+      "exp": "Verbs are the words that tell us what someone does, such as run, write and eat. A person, a place or a thing is a noun."
     },
     {
       "type": "mcq",
