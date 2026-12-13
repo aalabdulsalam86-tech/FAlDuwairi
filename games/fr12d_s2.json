@@ -12,7 +12,7 @@
         "أنا مهندس"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"أنا طالب\""
+      "exp": "«Je suis» من فعل الكون «être» مع «je»، و«étudiant» هو من يدرس، من الفعل «étudier» أي يدرس."
     },
     {
       "type": "mcq",
@@ -36,7 +36,7 @@
         "أعمل"
       ],
       "ans": 0,
-      "exp": "The correct answer is: \"أذهب إلى المدرسة\""
+      "exp": "«Je vais» من الفعل «aller» أي الذهاب، و«à» حرف جر بمعنى «إلى»، و«l'école» مكان الدراسة."
     },
     {
       "type": "mcq",
@@ -48,7 +48,7 @@
         "يذهب"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"يأكل\""
+      "exp": "«mange» تصريف الفعل «manger» (الأكل) مع الضمير «il» (هو) في المضارع، مثل: «Il mange une pomme»."
     },
     {
       "type": "mcq",
@@ -60,7 +60,7 @@
         "تذهب"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"تقرأ\""
+      "exp": "«lit» تصريف الفعل «lire» (القراءة) مع الضمير «elle» (هي) في المضارع، مثل: «Elle lit un livre»."
     },
     {
       "type": "mcq",
@@ -72,7 +72,7 @@
         "نذهب"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"نلعب\""
+      "exp": "«jouons» تصريف الفعل «jouer» (اللعب) مع الضمير «nous» (نحن)، والنهاية «ons» علامة هذا الضمير في المضارع."
     },
     {
       "type": "mcq",
@@ -84,7 +84,7 @@
         "تأكلون"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"تعملون\""
+      "exp": "«travaillez» تصريف الفعل «travailler» (العمل) مع الضمير «vous» (أنتم)، والنهاية «ez» علامة هذا الضمير في المضارع."
     },
     {
       "type": "mcq",
@@ -96,7 +96,7 @@
         "يكتبون"
       ],
       "ans": 0,
-      "exp": "The correct answer is: \"يشاهدون\""
+      "exp": "«regardent» تصريف الفعل «regarder» (المشاهدة) مع الضمير «ils» (هم)، والنهاية «ent» علامة هذا الضمير ولا تُنطق."
     },
     {
       "type": "mcq",
@@ -108,7 +108,7 @@
         "الشارع"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"البيت\""
+      "exp": "«maison» اسم مؤنث يدل على مكان السكن، و«la» أداة تعريف للمفرد المؤنث تقابل «ال» في العربية."
     },
     {
       "type": "mcq",
@@ -120,7 +120,7 @@
         "الطريق"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"السيارة\""
+      "exp": "«voiture» اسم مؤنث يدل على مركبة نركبها للتنقل، و«la» أداة تعريف للمفرد المؤنث."
     },
     {
       "type": "mcq",
@@ -132,7 +132,7 @@
         "الظهر"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"الصباح\""
+      "exp": "«Le matin» اسم مذكر يدل على أول النهار، ومنه التحية «Bonjour» التي تقال في هذا الوقت."
     },
     {
       "type": "mcq",
@@ -144,7 +144,7 @@
         "الظهر"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"المساء\""
+      "exp": "«Le soir» اسم مذكر يدل على آخر النهار، ومنه التحية «Bonsoir»، أما الليل فهو «la nuit»."
     },
     {
       "type": "mcq",
@@ -156,7 +156,7 @@
         "الآن"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"اليوم\""
+      "exp": "«Aujourd'hui» ظرف زمان يدل على هذا اليوم الحاضر، ويقابله «hier» للأمس و«demain» للغد."
     },
     {
       "type": "mcq",
@@ -168,7 +168,7 @@
         "الآن"
       ],
       "ans": 2,
-      "exp": "The correct answer is: \"غداً\""
+      "exp": "«Demain» ظرف زمان يدل على اليوم التالي، ويقابله «hier» للأمس و«aujourd'hui» لليوم، ومنه «À demain»."
     },
     {
       "type": "mcq",
@@ -180,7 +180,7 @@
         "الآن"
       ],
       "ans": 2,
-      "exp": "The correct answer is: \"أمس\""
+      "exp": "«Hier» ظرف زمان يدل على اليوم السابق، ويقابله «aujourd'hui» لليوم و«demain» للغد."
     },
     {
       "type": "mcq",
@@ -192,7 +192,7 @@
         "ثم"
       ],
       "ans": 0,
-      "exp": "The correct answer is: \"لأن\""
+      "exp": "«Parce que» أداة ربط تبيّن السبب، ويُجاب بها عن السؤال بـ«Pourquoi»، مثل: «Je reste parce que je suis malade»."
     },
     {
       "type": "mcq",
@@ -204,7 +204,7 @@
         "ثم"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"لكن\""
+      "exp": "«Mais» أداة ربط تفيد الاستدراك بين فكرتين متعاكستين، مثل: «Il est petit mais fort» أي قوي رغم صغره."
     },
     {
       "type": "mcq",
@@ -216,7 +216,7 @@
         "لأن"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"و\""
+      "exp": "«Et» حرف عطف يجمع بين كلمتين أو جملتين، مثل: «Ali et Omar»، ولا يُنطق حرف «t» في آخره."
     },
     {
       "type": "mcq",
@@ -228,7 +228,7 @@
         "لأن"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"أو\""
+      "exp": "«Ou» أداة ربط تفيد التخيير بين شيئين، مثل: «thé ou café ?»، أما «où» بالعلامة فتعني «أين»."
     },
     {
       "type": "mcq",
@@ -240,7 +240,7 @@
         "متوسط"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"جداً\""
+      "exp": "«Très» ظرف يأتي قبل الصفة ليقوّي معناها، مثل: «très bien» و«très grand»."
     },
     {
       "type": "mcq",
@@ -252,7 +252,7 @@
         "قصير"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"صغير\""
+      "exp": "«Petit» صفة تدل على قلة الحجم، ومؤنثها «petite»، وعكسها «grand»، مثل: «un petit chat» أي قط حجمه قليل."
     },
     {
       "type": "mcq",
@@ -264,7 +264,7 @@
         "سريع"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"كبير\""
+      "exp": "«Grand» صفة تدل على عِظم الحجم، ومؤنثها «grande»، وعكسها «petit»، مثل: «une grande maison»."
     },
     {
       "type": "mcq",
@@ -276,7 +276,7 @@
         "كبير"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"سريع\""
+      "exp": "«Rapide» صفة تدل على السرعة العالية، وعكسها «lent»، مثل: «une voiture rapide»، وتشبه «rapid» في الإنجليزية."
     },
     {
       "type": "mcq",
@@ -288,7 +288,7 @@
         "صغير"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"بطيء\""
+      "exp": "«Lent» صفة تدل على قلة السرعة، ومؤنثها «lente»، وعكسها «rapide»، مثل: «un train lent»."
     },
     {
       "type": "mcq",
@@ -300,7 +300,7 @@
         "متعب"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"سعيد\""
+      "exp": "«Content» صفة تدل على الشعور بالفرح والرضا، ومؤنثها «contente»، وعكسها «triste» أي حزين."
     }
   ]
 }
