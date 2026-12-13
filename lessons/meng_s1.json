@@ -1,0 +1,732 @@
+{
+ "book": "",
+ "plan": "",
+ "today": "",
+ "lessons": [
+  {
+   "id": "1-1",
+   "date": "",
+   "unit": "Unit 1: The Science of Nutrition",
+   "title": "Opener: Food Log Reflection",
+   "pages": "18",
+   "duration": 45,
+   "objectives": [
+    "I can describe my daily eating habits by analysing a food log.",
+    "I can suggest simple healthy changes by creating a personal small shift pledge."
+   ]
+  },
+  {
+   "id": "1-2",
+   "date": "",
+   "unit": "Unit 1: The Science of Nutrition",
+   "title": "Reading: The Evolution of the Kuwaiti Diet",
+   "pages": "19",
+   "duration": 45,
+   "objectives": [
+    "I can analyse the causes and effects of dietary changes in Kuwait.",
+    "I can design and present a persuasive visual campaign to influence peer behaviour."
+   ],
+   "check": [
+    {
+     "type": "mcq",
+     "q": "A “diet” is:",
+     "opts": [
+      "a school subject",
+      "a kind of sport",
+      "the food that a person usually eats",
+      "a place to cook"
+     ],
+     "ans": 2,
+     "exp": "Your diet is the food you eat regularly."
+    }
+   ]
+  },
+  {
+   "id": "1-3",
+   "date": "",
+   "unit": "Unit 1: The Science of Nutrition",
+   "title": "Grammar: Present Simple and Adverbs of Frequency",
+   "pages": "21",
+   "duration": 45,
+   "objectives": [
+    "I can describe daily routines and habits by writing short notes using the present simple and adverbs of frequency.",
+    "I can form affirmative sentences and questions using the present simple."
+   ],
+   "check": [
+    {
+     "type": "mcq",
+     "q": "Choose the correct sentence (present simple):",
+     "opts": [
+      "She eat breakfast every morning.",
+      "She eating breakfast every morning.",
+      "She is eat breakfast every morning.",
+      "She eats breakfast every morning."
+     ],
+     "ans": 3,
+     "exp": "With he/she/it in the present simple we add -s: eats."
+    },
+    {
+     "type": "mcq",
+     "q": "Where does the adverb of frequency go? “I ___ fast food.”",
+     "opts": [
+      "I eat rarely fast food.",
+      "I rarely eat fast food.",
+      "I eat fast rarely food.",
+      "Rarely I eat fast food do."
+     ],
+     "ans": 1,
+     "exp": "Adverbs of frequency come before the main verb: I rarely eat."
+    },
+    {
+     "type": "mcq",
+     "q": "Which adverb means “100% of the time”?",
+     "opts": [
+      "never",
+      "rarely",
+      "always",
+      "sometimes"
+     ],
+     "ans": 2,
+     "exp": "Always = every time; never = 0% of the time."
+    },
+    {
+     "type": "mcq",
+     "q": "Choose the correct sentence with the verb “be”:",
+     "opts": [
+      "He is hungry usually after school be.",
+      "He is usually hungry after school.",
+      "He usually is hungry after school.",
+      "Usually he hungry is."
+     ],
+     "ans": 1,
+     "exp": "With the verb be, the adverb of frequency comes after it: is usually."
+    }
+   ]
+  },
+  {
+   "id": "1-4",
+   "date": "",
+   "unit": "Unit 1: The Science of Nutrition",
+   "title": "Listening: The Heritage Lunchbox",
+   "pages": "22",
+   "duration": 45,
+   "objectives": [
+    "I can identify main ideas in a conversation about healthy lunchboxes by answering listening questions.",
+    "I can create a lunchbox plan or a meal by combining traditional Kuwaiti ingredients with modern, healthy ones."
+   ]
+  },
+  {
+   "id": "1-5",
+   "date": "",
+   "unit": "Unit 1: The Science of Nutrition",
+   "title": "Speaking: International School Meal Systems",
+   "pages": "23",
+   "duration": 45,
+   "objectives": [
+    "I can give a short talk by stating the advantages and disadvantages of school meal systems.",
+    "I can express my opinion about school meals by giving simple reasons and examples."
+   ]
+  },
+  {
+   "id": "1-6",
+   "date": "",
+   "unit": "Unit 1: The Science of Nutrition",
+   "title": "Writing: Smart Canteen Swaps",
+   "pages": "24",
+   "duration": 45,
+   "objectives": [
+    "I can write a short paragraph about a “Healthy Canteen” by organising ideas into an introduction, two supporting ideas, and a conclusion."
+   ]
+  },
+  {
+   "id": "1-7",
+   "date": "",
+   "unit": "Unit 1: The Science of Nutrition",
+   "title": "Reading: Personalised Nutrition",
+   "pages": "25",
+   "duration": 45,
+   "objectives": [
+    "I can demonstrate an understanding of the text by answering various comprehension questions.",
+    "I can give simple advice about healthy eating by using ideas from the text."
+   ],
+   "check": [
+    {
+     "type": "mcq",
+     "q": "“Nutrition” means:",
+     "opts": [
+      "the taste of sweets",
+      "a type of restaurant",
+      "the process of getting the food needed for health and growth",
+      "the cost of food"
+     ],
+     "ans": 2,
+     "exp": "Nutrition is about how food gives the body what it needs."
+    }
+   ]
+  },
+  {
+   "id": "1-8",
+   "date": "",
+   "unit": "Unit 1: The Science of Nutrition",
+   "title": "Grammar: Present Continuous & the Order of Adjectives",
+   "pages": "27",
+   "duration": 45,
+   "objectives": [
+    "I can provide clear, descriptive details by ordering adjectives correctly.",
+    "I can describe ongoing actions by constructing grammatically accurate present continuous sentences."
+   ],
+   "check": [
+    {
+     "type": "mcq",
+     "q": "Choose the correct present continuous sentence:",
+     "opts": [
+      "They preparing a healthy lunch now.",
+      "They prepares a healthy lunch now.",
+      "They are prepare a healthy lunch now.",
+      "They are preparing a healthy lunch now."
+     ],
+     "ans": 3,
+     "exp": "Present continuous = am/is/are + verb-ing."
+    },
+    {
+     "type": "mcq",
+     "q": "Choose the correct order of adjectives:",
+     "opts": [
+      "an apple delicious small red",
+      "a delicious small red apple",
+      "a small red delicious apple",
+      "a red small delicious apple"
+     ],
+     "ans": 1,
+     "exp": "Opinion comes first, then size, then colour: delicious small red."
+    }
+   ]
+  },
+  {
+   "id": "1-9",
+   "date": "",
+   "unit": "Unit 1: The Science of Nutrition",
+   "title": "Listening: The Mediterranean Secret",
+   "pages": "28",
+   "duration": 45,
+   "objectives": [
+    "I can discuss healthy habits using ideas from the podcast, comparing them with my own lifestyle experiences.",
+    "I can create a visual representation of a Mediterranean lifestyle based on the podcast content."
+   ]
+  },
+  {
+   "id": "1-10",
+   "date": "",
+   "unit": "Unit 1: The Science of Nutrition",
+   "title": "Speaking: Food Marketing",
+   "pages": "29",
+   "duration": 45,
+   "objectives": [
+    "I can describe how advertisements make food tempting by identifying simple marketing techniques.",
+    "I can create a short advertisement using persuasive words and expressions."
+   ]
+  },
+  {
+   "id": "1-11",
+   "date": "",
+   "unit": "Unit 1: The Science of Nutrition",
+   "title": "Writing: Mindful Eating",
+   "pages": "30",
+   "duration": 45,
+   "objectives": [
+    "I can discuss the benefits of mindful eating by classifying them into two categories.",
+    "I can compose a well-structured expository essay explaining the physical and academic benefits of mindful eating."
+   ],
+   "check": [
+    {
+     "type": "mcq",
+     "q": "“Mindful eating” means:",
+     "opts": [
+      "eating as fast as possible",
+      "eating while watching TV",
+      "paying attention to what and how you eat",
+      "skipping every meal"
+     ],
+     "ans": 2,
+     "exp": "Being mindful means being aware and paying attention."
+    }
+   ]
+  },
+  {
+   "id": "2-1",
+   "date": "",
+   "unit": "Unit 2: Choices & Change",
+   "title": "Opener: Sustainable Living",
+   "pages": "32",
+   "duration": 45,
+   "objectives": [
+    "I can discuss familiar eco-friendly topics using new vocabulary.",
+    "I can give useful advice on eco-friendly behaviours by using functional expressions."
+   ],
+   "check": [
+    {
+     "type": "mcq",
+     "q": "“Sustainable” living means living in a way that:",
+     "opts": [
+      "uses as much energy as possible",
+      "ignores the environment",
+      "produces more waste",
+      "protects natural resources for the future"
+     ],
+     "ans": 3,
+     "exp": "Sustainable = able to continue without harming the environment."
+    }
+   ]
+  },
+  {
+   "id": "2-2",
+   "date": "",
+   "unit": "Unit 2: Choices & Change",
+   "title": "Reading: The Shagaya Renewable Energy Park",
+   "pages": "35",
+   "duration": 45,
+   "objectives": [
+    "I can analyse an expository text about the Shagaya Renewable Energy Park by locating key information.",
+    "I can describe the cause-and-effect relationship between fossil fuels and environmental damage by using examples from the text."
+   ],
+   "check": [
+    {
+     "type": "mcq",
+     "q": "Solar and wind power are examples of:",
+     "opts": [
+      "food groups",
+      "renewable energy",
+      "fossil fuels",
+      "plastic waste"
+     ],
+     "ans": 1,
+     "exp": "Renewable energy comes from sources that do not run out, like the sun and wind."
+    }
+   ]
+  },
+  {
+   "id": "2-3",
+   "date": "",
+   "unit": "Unit 2: Choices & Change",
+   "title": "Grammar: Present Perfect Simple",
+   "pages": "37",
+   "duration": 45,
+   "objectives": [
+    "I can use time expressions (since, for, already, just, yet, lately) accurately with the present perfect simple.",
+    "I can compose original sentences about environmental achievements using the present perfect simple correctly."
+   ],
+   "check": [
+    {
+     "type": "mcq",
+     "q": "Choose the correct present perfect sentence:",
+     "opts": [
+      "Kuwait is built a renewable energy park yesterday.",
+      "Kuwait have built a renewable energy park.",
+      "Kuwait has build a renewable energy park.",
+      "Kuwait has built a renewable energy park."
+     ],
+     "ans": 3,
+     "exp": "Present perfect = has/have + past participle: has built."
+    },
+    {
+     "type": "mcq",
+     "q": "Complete: “We ___ already recycled the bottles.”",
+     "opts": [
+      "did",
+      "are",
+      "have",
+      "has"
+     ],
+     "ans": 2,
+     "exp": "With I/you/we/they we use have + past participle."
+    },
+    {
+     "type": "mcq",
+     "q": "Which word is often used with the present perfect?",
+     "opts": [
+      "yesterday",
+      "in 2010",
+      "yet",
+      "last year"
+     ],
+     "ans": 2,
+     "exp": "Yet, already, just, ever and never are common with the present perfect."
+    }
+   ]
+  },
+  {
+   "id": "2-4",
+   "date": "",
+   "unit": "Unit 2: Choices & Change",
+   "title": "Listening: Smart Homes, Smart Choices",
+   "pages": "38",
+   "duration": 45,
+   "objectives": [
+    "I can identify the main idea and specific details in a podcast about smart home technology.",
+    "I can write a personal recommendation about saving energy at home by using the new vocabulary and functional expressions."
+   ]
+  },
+  {
+   "id": "2-5",
+   "date": "",
+   "unit": "Unit 2: Choices & Change",
+   "title": "Speaking: Powering a Greener GCC",
+   "pages": "39",
+   "duration": 45,
+   "objectives": [
+    "I can extract key information from a fact file about GCC renewable energy projects.",
+    "I can take part in an interview about renewable energy projects in the GCC, using a checklist and useful language."
+   ]
+  },
+  {
+   "id": "2-6",
+   "date": "",
+   "unit": "Unit 2: Choices & Change",
+   "title": "Writing: Power With Purpose",
+   "pages": "40",
+   "duration": 45,
+   "objectives": [
+    "I can identify the topic sentence, supporting ideas, and concluding sentence in a model paragraph.",
+    "I can write a well-structured paragraph explaining why responsible decisions are important, using useful language."
+   ]
+  },
+  {
+   "id": "2-7",
+   "date": "",
+   "unit": "Unit 2: Choices & Change",
+   "title": "Reading: Think Before You Throw!",
+   "pages": "41",
+   "duration": 45,
+   "objectives": [
+    "I can locate evidence to answer reading comprehension questions rather than relying on general knowledge.",
+    "I can discuss whether thrifting and upcycling are realistic choices for people in Kuwait today by giving reasons for and against."
+   ],
+   "check": [
+    {
+     "type": "mcq",
+     "q": "To “reuse” something means to:",
+     "opts": [
+      "throw it away",
+      "buy a new one",
+      "burn it",
+      "use it again"
+     ],
+     "ans": 3,
+     "exp": "Reduce, reuse and recycle are three ways to cut waste."
+    }
+   ]
+  },
+  {
+   "id": "2-8",
+   "date": "",
+   "unit": "Unit 2: Choices & Change",
+   "title": "Grammar: 1st If Conditional and Modal Verbs",
+   "pages": "43",
+   "duration": 45,
+   "objectives": [
+    "I can use modal verbs in their accurate context to discuss environmental issues.",
+    "I can explain possible environmental results to show cause and effect using conditional structures."
+   ],
+   "check": [
+    {
+     "type": "mcq",
+     "q": "Choose the correct first conditional sentence:",
+     "opts": [
+      "If we recycle more, we will reduce waste.",
+      "If we will recycle more, we reduce waste.",
+      "If we recycled more, we will reduce waste.",
+      "If we recycle more, we reduced waste."
+     ],
+     "ans": 0,
+     "exp": "First conditional: If + present simple, will + base verb."
+    },
+    {
+     "type": "mcq",
+     "q": "Which modal verb gives advice?",
+     "opts": [
+      "should",
+      "will",
+      "must not",
+      "can't"
+     ],
+     "ans": 0,
+     "exp": "Should is used to give advice: You should save energy."
+    },
+    {
+     "type": "mcq",
+     "q": "“You must sort your rubbish.” The word “must” shows:",
+     "opts": [
+      "a question",
+      "obligation",
+      "ability",
+      "a past habit"
+     ],
+     "ans": 1,
+     "exp": "Must expresses strong obligation."
+    }
+   ]
+  },
+  {
+   "id": "2-9",
+   "date": "",
+   "unit": "Unit 2: Choices & Change",
+   "title": "Listening: Rethinking Waste Worldwide",
+   "pages": "44",
+   "duration": 45,
+   "objectives": [
+    "I can analyse the narrator’s tone and distinguish it from persuasive or critical viewpoints.",
+    "I can recommend a suitable waste management system for Kuwait, supported by reasons from the documentary."
+   ]
+  },
+  {
+   "id": "2-10",
+   "date": "",
+   "unit": "Unit 2: Choices & Change",
+   "title": "Speaking: Throw-away Culture",
+   "pages": "45",
+   "duration": 45,
+   "objectives": [
+    "I can identify the structure of a documentary speech by analysing its parts (hook, content, conclusion).",
+    "I can deliver a documentary-style speech by explaining the life cycle of a product using sequencing language."
+   ]
+  },
+  {
+   "id": "2-11",
+   "date": "",
+   "unit": "Unit 2: Choices & Change",
+   "title": "Writing: Habits for a Better World",
+   "pages": "46",
+   "duration": 45,
+   "objectives": [
+    "I can organise ideas about eco-friendly habits by completing a graphic organiser before writing.",
+    "I can write an expository essay with a clear introduction, two body paragraphs, and a conclusion."
+   ]
+  },
+  {
+   "id": "3-1",
+   "date": "",
+   "unit": "Unit 3: Exploring Heritage",
+   "title": "Opener: Stamps That Tell Our Story",
+   "pages": "52",
+   "duration": 45,
+   "objectives": [
+    "I can identify cultural values in visual texts by naming the traditions shown in the stamps.",
+    "I can use target vocabulary by completing sentences correctly."
+   ],
+   "check": [
+    {
+     "type": "mcq",
+     "q": "“Heritage” means:",
+     "opts": [
+      "today's weather",
+      "traditions, buildings and culture passed down from the past",
+      "a kind of energy",
+      "new technology"
+     ],
+     "ans": 1,
+     "exp": "Heritage is what a society inherits from earlier generations."
+    }
+   ]
+  },
+  {
+   "id": "3-2",
+   "date": "",
+   "unit": "Unit 3: Exploring Heritage",
+   "title": "Reading: Cultural Ambassadors",
+   "pages": "53",
+   "duration": 45,
+   "objectives": [
+    "I can distinguish between facts and opinions about Kuwaiti figures.",
+    "I can use new vocabulary items in context."
+   ]
+  },
+  {
+   "id": "3-3",
+   "date": "",
+   "unit": "Unit 3: Exploring Heritage",
+   "title": "Grammar: Non-Defining Relative Pronouns and Clauses",
+   "pages": "55",
+   "duration": 45,
+   "objectives": [
+    "I can accurately use non-defining relative pronouns.",
+    "I can write captions using non-defining relative clauses."
+   ],
+   "check": [
+    {
+     "type": "mcq",
+     "q": "Choose the correct non-defining relative clause:",
+     "opts": [
+      "Failaka Island, who is in Kuwait, has ancient ruins.",
+      "Failaka Island which is in Kuwait has ancient ruins, .",
+      "Failaka Island, that is in Kuwait, has ancient ruins.",
+      "Failaka Island, which is in Kuwait, has ancient ruins."
+     ],
+     "ans": 3,
+     "exp": "Non-defining clauses use commas and which (for things), not that."
+    },
+    {
+     "type": "mcq",
+     "q": "Which relative pronoun is used for people in a non-defining clause?",
+     "opts": [
+      "who",
+      "where",
+      "which",
+      "what"
+     ],
+     "ans": 0,
+     "exp": "Who is for people: My grandfather, who was a pearl diver, told us stories."
+    }
+   ]
+  },
+  {
+   "id": "3-4",
+   "date": "",
+   "unit": "Unit 3: Exploring Heritage",
+   "title": "Listening: Stories Beyond the Walls",
+   "pages": "56",
+   "duration": 45,
+   "objectives": [
+    "I can identify specific information about heritage sites by completing a listening table.",
+    "I can justify my choice for a new UNESCO site in writing."
+   ]
+  },
+  {
+   "id": "3-5",
+   "date": "",
+   "unit": "Unit 3: Exploring Heritage",
+   "title": "Speaking: Big Dreamers",
+   "pages": "57",
+   "duration": 45,
+   "objectives": [
+    "I can present a future profile by giving a one-minute talk with specific ideas.",
+    "I can use appropriate expressions to share my achievements during a presentation."
+   ]
+  },
+  {
+   "id": "3-6",
+   "date": "",
+   "unit": "Unit 3: Exploring Heritage",
+   "title": "Writing: Honour, Inspire, Remember",
+   "pages": "58",
+   "duration": 45,
+   "objectives": [
+    "I can produce a paragraph about honouring people by writing sentences with ideas and examples.",
+    "I can organise ideas logically by including a topic sentence, supporting ideas, and a conclusion in my paragraph."
+   ]
+  },
+  {
+   "id": "3-7",
+   "date": "",
+   "unit": "Unit 3: Exploring Heritage",
+   "title": "Reading: Can Technology Save Heritage?",
+   "pages": "59",
+   "duration": 45,
+   "objectives": [
+    "I can explain the writer’s purpose by choosing evidence that shows why the text was written.",
+    "I can design a robotic cultural ambassador for Kuwait by choosing values and items for it to protect culture."
+   ]
+  },
+  {
+   "id": "3-8",
+   "date": "",
+   "unit": "Unit 3: Exploring Heritage",
+   "title": "Grammar: Past Simple and Past Continuous",
+   "pages": "61",
+   "duration": 45,
+   "objectives": [
+    "I can differentiate between past simple and past continuous by choosing the correct forms in sentences.",
+    "I can produce a short story by writing sentences including past simple and past continuous verbs accurately."
+   ],
+   "check": [
+    {
+     "type": "mcq",
+     "q": "Choose the correct sentence:",
+     "opts": [
+      "While I visited the museum, I was seeing an old dhow.",
+      "While I was visiting the museum, I saw an old dhow.",
+      "While I was visit the museum, I see an old dhow.",
+      "While I am visiting the museum, I saw an old dhow."
+     ],
+     "ans": 1,
+     "exp": "Past continuous (was visiting) for the longer action, past simple (saw) for the shorter one."
+    },
+    {
+     "type": "mcq",
+     "q": "The past simple of “weave” is:",
+     "opts": [
+      "weaving",
+      "weaved out",
+      "woven",
+      "wove"
+     ],
+     "ans": 3,
+     "exp": "Weave – wove – woven is an irregular verb."
+    }
+   ]
+  },
+  {
+   "id": "3-9",
+   "date": "",
+   "unit": "Unit 3: Exploring Heritage",
+   "title": "Listening: Continuous Culture: Sadu Weaving",
+   "pages": "62",
+   "duration": 45,
+   "objectives": [
+    "I can extract the main ideas and supporting details from an audio clip.",
+    "I can express the importance of Sadu by providing suitable justifications."
+   ],
+   "check": [
+    {
+     "type": "mcq",
+     "q": "Sadu is a traditional Kuwaiti craft of:",
+     "opts": [
+      "boat building",
+      "weaving",
+      "pottery",
+      "pearl diving"
+     ],
+     "ans": 1,
+     "exp": "Sadu is traditional Bedouin weaving with geometric patterns."
+    }
+   ]
+  },
+  {
+   "id": "3-10",
+   "date": "",
+   "unit": "Unit 3: Exploring Heritage",
+   "title": "Speaking: Hidden Gems",
+   "pages": "63",
+   "duration": 45,
+   "objectives": [
+    "I can use functional language to make creative suggestions during the role-play.",
+    "I can justify how technology supports culture by explaining one idea clearly using an example during discussion."
+   ]
+  },
+  {
+   "id": "3-11",
+   "date": "",
+   "unit": "Unit 3: Exploring Heritage",
+   "title": "Writing: Preserving Heritage",
+   "pages": "64",
+   "duration": 45,
+   "objectives": [
+    "I can justify the importance of preserving heritage by giving reasons and examples in my writing.",
+    "I can produce an essay by writing a structured text with an introduction, 2 body paragraphs, and a conclusion."
+   ],
+   "check": [
+    {
+     "type": "mcq",
+     "q": "To “preserve” heritage means to:",
+     "opts": [
+      "forget it",
+      "protect it and keep it for the future",
+      "destroy it",
+      "sell it"
+     ],
+     "ans": 1,
+     "exp": "Preserve = keep safe from harm or loss."
+    }
+   ]
+  }
+ ]
+}
