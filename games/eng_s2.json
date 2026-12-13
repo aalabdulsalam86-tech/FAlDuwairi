@@ -60,7 +60,7 @@
         "may"
       ],
       "ans": 1,
-      "exp": "Correct answer: must"
+      "exp": "“Must” expresses strong obligation, e.g. You must wear a seatbelt."
     },
     {
       "type": "mcq",
@@ -96,7 +96,7 @@
         "cheerful"
       ],
       "ans": 2,
-      "exp": "Correct answer: careless"
+      "exp": "“Careless” has a negative meaning: someone who does not pay attention."
     },
     {
       "type": "mcq",
@@ -120,7 +120,7 @@
         "It is hard understand."
       ],
       "ans": 1,
-      "exp": "Correct answer: It is important to study"
+      "exp": "“It is important to + base verb” is a correct structure: It is important to study."
     },
     {
       "type": "mcq",
@@ -156,7 +156,7 @@
         "turn on"
       ],
       "ans": 0,
-      "exp": "Correct answer: take off"
+      "exp": "“Take off” is used for planes leaving the ground, so it relates to travel."
     },
     {
       "type": "mcq",
@@ -168,7 +168,7 @@
         "Sir/Madam,"
       ],
       "ans": 1,
-      "exp": "Correct answer: Dear Ahmed,"
+      "exp": "“Dear Ahmed,” is a friendly way to begin an informal letter."
     },
     {
       "type": "mcq",
@@ -180,7 +180,7 @@
         "Respectfully submitted,"
       ],
       "ans": 1,
-      "exp": "Correct answer: Best wishes,"
+      "exp": "“Best wishes,” is a friendly way to end an informal letter."
     },
     {
       "type": "mcq",
@@ -228,7 +228,7 @@
         "take uply"
       ],
       "ans": 0,
-      "exp": "Correct answer: take after"
+      "exp": "“Take after” means to look or behave like an older family member."
     },
     {
       "type": "mcq",
@@ -240,7 +240,7 @@
         "a colour only"
       ],
       "ans": 2,
-      "exp": "Correct answer: a part of the body"
+      "exp": "A body idiom includes a part of the body, e.g. “break a leg” or “keep an eye on”."
     },
     {
       "type": "mcq",
@@ -264,7 +264,7 @@
         "although"
       ],
       "ans": 2,
-      "exp": "Correct answer: then"
+      "exp": "“Then” shows the next step, so it is used for sequencing information."
     },
     {
       "type": "mcq",
@@ -312,7 +312,7 @@
         "when he was tired"
       ],
       "ans": 1,
-      "exp": "Correct answer: because he was tired"
+      "exp": "“Because” introduces a cause: because he was tired."
     },
     {
       "type": "mcq",
@@ -324,7 +324,7 @@
         "when she arrived"
       ],
       "ans": 2,
-      "exp": "Correct answer: although she was tired"
+      "exp": "“Although” shows opposition (contrast): although she was tired, she finished her work."
     },
     {
       "type": "mcq",

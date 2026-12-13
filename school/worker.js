@@ -15,7 +15,9 @@
 const TOKEN_TTL = 60 * 60 * 24 * 7;   // 7 days
 const STATUSES = ["present", "absent", "excused", "sick", "field_trip"];
 const CODE_TTL = 15 * 60;       // verification code valid 15 minutes
-const CODE_MAX_TRIES = 5;       // wrong attempts before a new code is needed
+const CODE_MAX_TRIES = 5;
+const LOGIN_MAX_FAILS = 5;       // wrong passwords before the account is locked
+const LOGIN_LOCK = 15 * 60;      // lock length in seconds       // wrong attempts before a new code is needed
 const RESEND_COOLDOWN = 60;     // seconds between code emails
 const MAX_OWN_CLASSES = 20;     // classes an outside teacher may upload
 const MAX_CLASS_SIZE = 80;      // students per uploaded class
@@ -124,6 +126,29 @@ async function userOut(env, row) {
 }
 
 // ---------- main ----------
+
+/* ---------- login lock: 5 wrong passwords lock that account for 15 minutes ---------- */
+async function lockTable(env) {
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS login_attempts (k TEXT PRIMARY KEY, fails INTEGER NOT NULL DEFAULT 0, locked_until INTEGER NOT NULL DEFAULT 0)").run();
+}
+async function lockedFor(env, k) {
+  const r = await env.DB.prepare("SELECT locked_until FROM login_attempts WHERE k=?").bind(k).first();
+  const left = r ? r.locked_until - Math.floor(Date.now() / 1000) : 0;
+  return left > 0 ? left : 0;
+}
+async function loginFailed(env, k) {
+  const now = Math.floor(Date.now() / 1000);
+  const r = await env.DB.prepare("SELECT fails FROM login_attempts WHERE k=?").bind(k).first();
+  const fails = (r ? r.fails : 0) + 1;
+  if (fails >= LOGIN_MAX_FAILS) {
+    await env.DB.prepare("INSERT INTO login_attempts(k,fails,locked_until) VALUES(?,0,?) ON CONFLICT(k) DO UPDATE SET fails=0, locked_until=excluded.locked_until").bind(k, now + LOGIN_LOCK).run();
+    return true;
+  }
+  await env.DB.prepare("INSERT INTO login_attempts(k,fails,locked_until) VALUES(?,?,0) ON CONFLICT(k) DO UPDATE SET fails=excluded.fails").bind(k, fails).run();
+  return false;
+}
+const lockMsg = (sec) => "تم إيقاف الدخول مؤقتاً بسبب تكرار كلمة مرور خاطئة. حاول مرة أخرى بعد " + Math.max(1, Math.ceil(sec / 60)) + " دقيقة.";
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -208,18 +233,27 @@ export default {
       if (path === "/auth/login" && method === "POST") {
         const user = String(body.email || body.username || "").trim();
         const password = String(body.password || "");
+        const lk = "login:" + user.toLowerCase();
+        await lockTable(env);
+        const left = await lockedFor(env, lk);
+        if (left) return json({ error: lockMsg(left) }, 429, cors);
+        const wrong = async (msg) => (await loginFailed(env, lk))
+          ? json({ error: lockMsg(LOGIN_LOCK) }, 429, cors)
+          : json({ error: msg }, 401, cors);
         if (env.ADMIN_USER && user === env.ADMIN_USER) {
           if (password === env.ADMIN_PASS) {
+            await env.DB.prepare("DELETE FROM login_attempts WHERE k=?").bind(lk).run();
             const token = await makeToken(env, { role: "admin", id: 0, email: user });
             return json({ token, user: { role: "admin", id: 0, email: user, name: "المدير", department: "إدارة المنصة", classes: [] } }, 200, cors);
           }
-          return json({ error: "كلمة المرور غير صحيحة" }, 401, cors);
+          return wrong("كلمة المرور غير صحيحة");
         }
         const row = await env.DB.prepare("SELECT * FROM teachers WHERE email=?").bind(user.toLowerCase()).first();
-        if (!row) return json({ error: "لا يوجد حساب بهذا البريد" }, 401, cors);
+        if (!row) return wrong("لا يوجد حساب بهذا البريد");
         if (!row.active) return json({ error: "الحساب موقوف — تواصل مع المدير" }, 403, cors);
         const { hash } = await hashPassword(password, row.salt);
-        if (hash !== row.pass_hash) return json({ error: "كلمة المرور غير صحيحة" }, 401, cors);
+        if (hash !== row.pass_hash) return wrong("كلمة المرور غير صحيحة");
+        await env.DB.prepare("DELETE FROM login_attempts WHERE k=?").bind(lk).run();
         if (!row.verified) {
           if (canResend(row)) await sendVerifyCode(env, row);
           return json({ pending: true, email: row.email, error: "لم يُفعَّل الحساب بعد — أدخل الرمز المرسل إلى بريدك" }, 403, cors);
@@ -241,7 +275,10 @@ export default {
         if (isAdmin) return json({ error: "n/a" }, 400, cors);
         if (!me.in_school) return json({ error: "اختيار شعب المدرسة متاح لمعلمي ثانوية فهد الدويري فقط. ارفع كشوف شعبك بدلاً من ذلك." }, 403, cors);
         const valid = await schoolCodes(env);
-        const classes = (Array.isArray(body.classes) ? body.classes.map(String) : []).filter(c => valid.includes(c));
+        const asked = Array.isArray(body.classes) ? body.classes.map(String) : [];
+        const unknown = asked.filter(c => !valid.includes(c));
+        if (unknown.length) return json({ error: "شعبة غير موجودة في قائمة شعب المدرسة: " + unknown.join("، ") }, 400, cors);
+        const classes = asked;
         await env.DB.prepare("UPDATE teachers SET classes=? WHERE id=?").bind(JSON.stringify(classes), me.id).run();
         return json({ ok: true, classes }, 200, cors);
       }
@@ -345,6 +382,7 @@ export default {
         const ids = [...new Set(rows.map(r => Number(r.student_id)))];
         const owned = (await env.DB.prepare(`SELECT id,class_code FROM students WHERE id IN (${ids.map(() => "?").join(",")})`).bind(...ids).all()).results;
         for (const s of owned) if (!canSee(s.class_code)) return json({ error: "غير مصرّح" }, 403, cors);
+        if (owned.length !== ids.length) return json({ error: "بعض الطلاب غير موجودين — حدّث الصفحة ثم أعد الحفظ" }, 400, cors);
         const stmt = env.DB.prepare(`INSERT INTO progress(student_id,teacher_id,week,status,behavior,activities,practical,project,exam,final_result,worksheet,note,updated_at)
           VALUES(?,?,?,?,?,?,?,?,?,?,?,?,datetime('now'))
           ON CONFLICT(student_id,teacher_id,week) DO UPDATE SET status=excluded.status,behavior=excluded.behavior,activities=excluded.activities,

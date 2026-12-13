@@ -1,6 +1,6 @@
 {
   "chapter": "🌍 English — Grade 12 Scientific — الفصل الأول",
-  "description": "10 سؤالاً — الثاني عشر علمي",
+  "description": "25 سؤالاً — الثاني عشر علمي",
   "questions": [
     {
       "type": "mcq",
@@ -12,7 +12,7 @@
         "A question"
       ],
       "ans": 2,
-      "exp": "Correct answer: The central message"
+      "exp": "The main idea is the central message the writer wants to tell the reader."
     },
     {
       "type": "mcq",
@@ -48,7 +48,7 @@
         "Weak"
       ],
       "ans": 1,
-      "exp": "Correct answer: Fast"
+      "exp": "“Quick” and “fast” have the same meaning, so they are synonyms."
     },
     {
       "type": "mcq",
@@ -60,7 +60,7 @@
         "going"
       ],
       "ans": 1,
-      "exp": "Correct answer: went"
+      "exp": "“Go” is irregular: its past tense is “went” (go – went – gone)."
     },
     {
       "type": "mcq",
@@ -107,7 +107,7 @@
         "adverb"
       ],
       "ans": 2,
-      "exp": "Correct answer: adjective"
+      "exp": "“Beautiful” describes a noun (a beautiful garden), so it is an adjective."
     },
     {
       "type": "mcq",
@@ -119,7 +119,187 @@
         "drawing"
       ],
       "ans": 2,
-      "exp": "Correct answer: understanding texts"
+      "exp": "Reading skills help us understand texts: find the main idea, details and the writer's purpose."
+    },
+    {
+      "type": "mcq",
+      "q": "Migration means:",
+      "opts": [
+        "moving to live in another place or country",
+        "staying in your home town",
+        "a type of weather",
+        "a school subject"
+      ],
+      "ans": 0,
+      "exp": "Migration is moving from one place or country to live in another."
+    },
+    {
+      "type": "mcq",
+      "q": "People who leave their country to live in another are called:",
+      "opts": [
+        "emigrants",
+        "tourists",
+        "residents",
+        "visitors"
+      ],
+      "ans": 0,
+      "exp": "“Emigrants” leave their own country; in the new country they are called immigrants."
+    },
+    {
+      "type": "mcq",
+      "q": "The law is:",
+      "opts": [
+        "a set of rules that everyone must follow",
+        "a kind of sport",
+        "a personal opinion",
+        "a short story"
+      ],
+      "ans": 0,
+      "exp": "Laws are official rules made by the state that everyone must obey."
+    },
+    {
+      "type": "mcq",
+      "q": "Honesty, respect and kindness are examples of:",
+      "opts": [
+        "human values",
+        "natural resources",
+        "endangered species",
+        "weather events"
+      ],
+      "ans": 0,
+      "exp": "Human values are the principles that guide how we behave, such as honesty and respect."
+    },
+    {
+      "type": "mcq",
+      "q": "Which of these is a precious natural resource in Kuwait?",
+      "opts": [
+        "oil",
+        "snow",
+        "rainforests",
+        "volcanoes"
+      ],
+      "ans": 0,
+      "exp": "Oil is Kuwait's most important natural resource."
+    },
+    {
+      "type": "mcq",
+      "q": "An endangered species is an animal or plant that:",
+      "opts": [
+        "may disappear completely",
+        "lives only in zoos",
+        "is very common",
+        "is dangerous to people"
+      ],
+      "ans": 0,
+      "exp": "Endangered species are at risk of extinction (dying out completely)."
+    },
+    {
+      "type": "mcq",
+      "q": "“The Earth at risk” is mainly about:",
+      "opts": [
+        "environmental problems such as pollution and global warming",
+        "space travel",
+        "football",
+        "fashion"
+      ],
+      "ans": 0,
+      "exp": "The topic covers dangers to our planet such as pollution, climate change and habitat loss."
+    },
+    {
+      "type": "mcq",
+      "q": "Choose the correct passive: “People pollute the sea.”",
+      "opts": [
+        "The sea is polluted by people.",
+        "The sea polluted people.",
+        "The sea was polluting people.",
+        "People are polluted by the sea."
+      ],
+      "ans": 0,
+      "exp": "Passive = object + be + past participle (+ by …): The sea is polluted by people."
+    },
+    {
+      "type": "mcq",
+      "q": "Choose the correct sentence:",
+      "opts": [
+        "If we save water, we will protect our resources.",
+        "If we will save water, we protect our resources.",
+        "If we saved water, we will protect our resources.",
+        "If we save water, we would protected our resources."
+      ],
+      "ans": 0,
+      "exp": "First conditional: If + present simple, will + base verb."
+    },
+    {
+      "type": "mcq",
+      "q": "Recycling helps the environment because it:",
+      "opts": [
+        "reduces waste",
+        "increases pollution",
+        "uses more energy",
+        "destroys forests"
+      ],
+      "ans": 0,
+      "exp": "Recycling turns used materials into new products, so there is less waste."
+    },
+    {
+      "type": "mcq",
+      "q": "The opposite of “legal” is:",
+      "opts": [
+        "illegal",
+        "unlegal",
+        "dislegal",
+        "inlegal"
+      ],
+      "ans": 0,
+      "exp": "We add the prefix il- to words starting with l: legal → illegal."
+    },
+    {
+      "type": "mcq",
+      "q": "“Global warming” refers to:",
+      "opts": [
+        "the rise in the Earth's average temperature",
+        "cold winters",
+        "a warm coat",
+        "summer holidays"
+      ],
+      "ans": 0,
+      "exp": "Global warming is the long-term rise in the Earth's temperature, mainly caused by greenhouse gases."
+    },
+    {
+      "type": "mcq",
+      "q": "Choose the correct word: “We must ___ energy by switching off lights.”",
+      "opts": [
+        "save",
+        "waste",
+        "spend",
+        "lose"
+      ],
+      "ans": 0,
+      "exp": "To “save” energy means to use less of it."
+    },
+    {
+      "type": "mcq",
+      "q": "A “refugee” is a person who:",
+      "opts": [
+        "has to leave their country because of war or danger",
+        "travels for fun",
+        "works in a hotel",
+        "studies abroad"
+      ],
+      "ans": 0,
+      "exp": "Refugees are forced to leave their home country to escape war, danger or persecution."
+    },
+    {
+      "type": "mcq",
+      "q": "Choose the correct relative pronoun: “The man ___ helped me was kind.”",
+      "opts": [
+        "who",
+        "which",
+        "where",
+        "when"
+      ],
+      "ans": 0,
+      "exp": "We use “who” for people."
     }
   ]
 }

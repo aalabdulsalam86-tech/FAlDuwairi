@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><script src="../assets/theme.js?v=20261213"></script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14254A">
+<title>🇫🇷 اللغة الفرنسية — الثاني عشر أدبي — الفصل الأول</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lesson.css?v=20261213"></head>
+<body>
+<div class="top">
+  <div class="brand" id="brand">🇫🇷 اللغة الفرنسية — الثاني عشر أدبي — الفصل الأول</div>
+  <div class="sp"></div>
+  <button class="tb timer" id="timer" onclick="toggleTimer()" ondblclick="resetTimer()" title="ضغطة: تشغيل/إيقاف · ضغطتان: إعادة">45:00</button>
+  <button class="tb hide-m" onclick="toggleFS()" title="ملء الشاشة (F)">⛶</button>
+  <button class="tb" onclick="renderList()">📋 الحصص</button>
+  <a class="tb hide-m" href="../index.html#gs">الموقع</a>
+</div>
+
+<div class="screen on" id="scr-list">
+  <div class="wrap">
+    <div class="hero" id="hero"></div>
+    <div class="list-head"><h2>📚 حصص الفصل الدراسي</h2><div id="list-links"></div></div>
+    <div id="list"></div>
+  </div>
+</div>
+
+<div class="screen" id="scr-lesson">
+  <div class="ls">
+    <div class="ls-hdr"><div class="ls-unit" id="ls-unit"></div><div class="ls-title" id="ls-title"></div></div>
+    <div class="stage" id="stage"></div>
+    <div class="bar">
+      <div class="rail" id="rail"></div>
+      <div class="nav">
+        <button class="nb p" id="prev" onclick="go(-1)">→ السابق</button>
+        <span class="counter" id="counter"></span>
+        <button class="nb n" id="next" onclick="go(1)">التالي ←</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============ LESSON CONFIG — edit per subject/semester ============
+window.LESSON_CONFIG = {
+  jsonFile: "fr12d_s1.json",          // lessons for this subject & semester
+  title: "🇫🇷 اللغة الفرنسية — الثاني عشر أدبي — الفصل الأول",
+  color: "#60a5fa",             // subject accent colour
+  gameFile: "fr12d_s1.html"           // matching review game in ../games/
+};
+// ====================================================================
+</script>
+<script src="lesson.js?v=20261213"></script>
+</body></html>
