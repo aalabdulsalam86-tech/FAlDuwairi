@@ -489,7 +489,7 @@ window.addEventListener("resize", () => {
   if (window.GAME_CONFIG && window.GAME_CONFIG.title) {
     const logo = document.querySelector(".logo");
     if (logo) logo.textContent = window.GAME_CONFIG.title;
-    document.title = window.GAME_CONFIG.title;
+    document.title = "لعبة مراجعة: " + window.GAME_CONFIG.title;
   }
 
   const loaded = await loadQuestions();
