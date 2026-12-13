@@ -4,7 +4,7 @@
   <!-- sites.google.com -->
 <meta charset="UTF-8"><script src="assets/theme.js?v=20261207"></script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>المساعد الذكي | مدرستي</title>
-<meta name="description" content="مساعد ذكي يجيب عن لوائح وزارة التربية للطلاب ويشرح أي مادة دراسية للصفوف من العاشر إلى الثاني عشر.">
+<meta name="description" content="مساعد المراجعة: يساعد طلاب المرحلة الثانوية على مذاكرة دروس كل مادة ومراجعتها للاختبارات، ويساعد المعلمين في محتوى المقررات.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <meta name="theme-color" content="#14254A">
@@ -99,7 +99,7 @@ textarea::placeholder{color:var(--mut)}
     <textarea id="inp" rows="1" placeholder="اكتب سؤالك هنا… (Enter للإرسال، Shift+Enter لسطر جديد)"></textarea>
     <button class="send" id="send" onclick="send()" title="إرسال" aria-label="إرسال السؤال">➤</button>
   </div>
-  <div class="foot">قد يخطئ المساعد أحياناً. للوائح الرسمية ارجع إلى إدارة المدرسة أو <a href="https://www.moe.edu.kw" target="_blank" rel="noopener">moe.edu.kw</a></div>
+  <div class="foot">مساعد للمراجعة والمذاكرة فقط، وقد يخطئ أحياناً: راجع الكتاب المدرسي ومعلمك. لأسئلة أنظمة المدرسة (الغياب وغيره) تواصل مع إدارة مدرستك. لا تكتب أي بيانات شخصية.</div>
 </main>
 <script src="assets/site.js?v=20261207" defer></script>
 
@@ -110,14 +110,14 @@ const API_URL = "https://falduwairi-assistant.a-alabdulsalam86.workers.dev";
 // =================================
 
 const STARTERS = [
-  { t: "ما عقوبة الغش في الاختبار؟", rule: true },
-  { t: "ما تصنيف المخالفات السلوكية ودرجاتها؟", rule: true },
-  { t: "هل يجوز العقاب البدني في المدرسة؟", rule: true },
-  { t: "ما حقوق الطالب في الدعم النفسي والاجتماعي؟", rule: true },
   { t: "اشرح لي الفرق بين while و for في Python" },
-  { t: "ما الفرق بين المفتاح الأساسي والمفتاح الخارجي في قواعد البيانات؟" },
+  { t: "لخّص لي قانون نيوتن الثاني مع مثال محلول" },
+  { t: "أعطني 5 أسئلة مراجعة في الإحصاء مع الحل" },
   { t: "كيف أحل معادلة من الدرجة الثانية؟" },
-  { t: "لخّص لي نموذج CIA في الأمن السيبراني" }
+  { t: "اعمل لي خطة مراجعة لمادة الكيمياء قبل الاختبار" },
+  { t: "Explain photosynthesis simply with an example" },
+  { t: "أنا معلم: اقترح نشاطاً لدرس إنشاء الجداول في SQLite للحادي عشر علمي", teach: true },
+  { t: "أنا معلم: أعطني أسئلة تقويم بثلاثة مستويات عن درس المتغيرات في البرمجة", teach: true }
 ];
 
 let history = [];
@@ -153,9 +153,9 @@ function add(role,text,cls=""){
   chat.appendChild(m);chat.scrollTop=chat.scrollHeight;return m;
 }
 function welcome(){
-  chat.innerHTML=`<div class="welcome"><div class="big" aria-hidden="true">🤖</div><h1>مرحباً! أنا المساعد الذكي لمنصة المراجعة</h1>
-  <p>أجيب عن أسئلتك حول <b>لوائح وزارة التربية</b> (الغياب، السلوك، الاختبارات، حقوق المتعلم)، وأساعدك في <b>أي مادة دراسية</b> لأي صف.</p>
-  <div class="chips">${STARTERS.map(s=>`<button class="chip${s.rule?" rule":""}" onclick="ask(${JSON.stringify(s.t).replace(/"/g,"&quot;")})">${esc(s.t)}</button>`).join("")}</div></div>`;
+  chat.innerHTML=`<div class="welcome"><div class="big" aria-hidden="true">🤖</div><h1>مرحباً! أنا مساعد المراجعة في منصة مدرستي</h1>
+  <p>أساعدك على <b>مذاكرة دروس أي مادة ومراجعتها</b> للصفوف من العاشر إلى الثاني عشر: شرح، أمثلة محلولة، تلخيص، وأسئلة تدريب. وأساعد <b>المعلمين</b> في محتوى فصول المقررات. أجيب بالعربية أو الإنجليزية حسب سؤالك.</p>
+  <div class="chips">${STARTERS.map(s=>`<button class="chip${s.teach?" rule":""}" onclick="ask(${JSON.stringify(s.t).replace(/"/g,"&quot;")})">${esc(s.t)}</button>`).join("")}</div></div>`;
 }
 function resetChat(){history=[];welcome();inp.value="";inp.focus();}
 function ask(t){inp.value=t;send();}
