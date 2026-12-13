@@ -149,10 +149,12 @@ td.why{font-size:13px;color:var(--mut);min-width:340px;white-space:normal;line-h
     <form id="f-reg" class="hidden" onsubmit="register(event)">
       <div class="f"><label>اسم المعلم</label><input id="r-name" required placeholder="الاسم الثلاثي"></div>
       <div class="f"><label>القسم</label><input id="r-dept" required placeholder="مثال: قسم الحاسوب"></div>
+      <div class="f"><label for="r-school">المدرسة (منطقة حولي التعليمية)</label><select id="r-school" required onchange="schoolOther('r')"><option value="">اختر مدرستك…</option></select></div>
+      <div class="f hidden" id="r-other-f"><label for="r-other">اسم المدرسة</label><input id="r-other" maxlength="80" placeholder="اكتب اسم مدرستك كاملاً"></div>
       <div class="f"><label>بريد وزارة التربية الرسمي</label><input id="r-email" dir="ltr" required placeholder="txxxxxxxxxxxx@moe.edu.kw" autocomplete="username"></div>
       <div class="f"><label>كلمة المرور (6 أحرف فأكثر)</label><input id="r-pass" type="password" required minlength="6" autocomplete="new-password"></div>
       <button class="btn gold" style="width:100%">إنشاء الحساب</button>
-      <p class="small mt">سيصلك رمز تفعيل على بريد الوزارة للتأكد من أنك معلم. بعد التفعيل:</p>
+      <p class="small mt">سيصلك رمز تفعيل على بريد الوزارة. بعد إدخال الرمز يكتمل تسجيلك ويبقى الحساب بانتظار اعتماد إدارة المدرسة، ثم تستطيع الدخول. بعد الاعتماد:</p>
       <p class="small">• معلمو المدرسة يختارون الشعب التي يدرّسونها من قائمة شعب المدرسة.</p>
       <p class="small">• المعلمون من مدارس أخرى يضيفون شعبهم بأنفسهم: رفع ملف (PDF أو Excel أو CSV أو نص) أو كتابة الأسماء يدوياً، ويمكن استخدام أسماء مستعارة.</p>
     </form>
@@ -160,9 +162,16 @@ td.why{font-size:13px;color:var(--mut);min-width:340px;white-space:normal;line-h
       <h3 style="margin-bottom:6px">📧 تفعيل الحساب</h3>
       <p class="small" style="margin-bottom:12px">أرسلنا رمزاً من 6 أرقام إلى <b dir="ltr" id="v-email"></b> — تحقق من البريد الوارد ومجلد البريد غير الهام (Junk).</p>
       <div class="f"><label>رمز التفعيل</label><input id="v-code" dir="ltr" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required autocomplete="one-time-code" placeholder="••••••" style="text-align:center;font-size:24px;letter-spacing:8px"></div>
-      <button class="btn gold" style="width:100%">تفعيل والدخول</button>
+      <button class="btn gold" style="width:100%">تأكيد الرمز</button>
       <div class="bar" style="justify-content:space-between"><button type="button" class="btn ghost sm" onclick="resendCode()">🔁 إرسال رمز جديد</button><button type="button" class="btn ghost sm" onclick="authTab('login')">رجوع</button></div>
     </form>
+    <div id="f-wait" class="hidden" style="text-align:center;padding:8px 0">
+      <div style="font-size:44px;line-height:1" aria-hidden="true">✅</div>
+      <h3 style="margin:10px 0 8px">اكتمل تسجيلك</h3>
+      <p id="wait-msg" style="line-height:1.9;margin-bottom:8px"></p>
+      <p class="small" style="margin-bottom:14px">تتأكد الإدارة من أنك معلم على رأس عملك في المدرسة التي اخترتها. لا حاجة لإعادة التسجيل.</p>
+      <button type="button" class="btn ghost" onclick="authTab('login')">العودة إلى تسجيل الدخول</button>
+    </div>
   </div>
 </div>
 
@@ -219,12 +228,23 @@ const clsByCode = code => ALLCLASSES.find(c => c.code === code) || { grade_label
 
 // ===================== AUTH =====================
 function authTab(t) { if (t === "reg" && !REGISTRATION_OPEN) t = "login";
-  $("t-login").classList.toggle("on", t === "login"); $("t-reg").classList.toggle("on", t === "reg"); $("f-login").classList.toggle("hidden", t !== "login"); $("f-reg").classList.toggle("hidden", t !== "reg"); $("f-verify").classList.toggle("hidden", t !== "verify"); $("auth-msg").innerHTML = ""; }
+  $("t-login").classList.toggle("on", t === "login"); $("t-reg").classList.toggle("on", t === "reg"); $("f-login").classList.toggle("hidden", t !== "login"); $("f-reg").classList.toggle("hidden", t !== "reg"); $("f-verify").classList.toggle("hidden", t !== "verify"); $("f-wait").classList.toggle("hidden", t !== "wait"); $("auth-msg").innerHTML = ""; if (t === "reg") loadSchools(); }
+let SCHOOLS = null;
+async function loadSchools() {   // the list lives in the server (school/worker.js) so there is one place to edit it
+  if (!SCHOOLS) { try { SCHOOLS = (await api("/schools")).schools; } catch { $("auth-msg").innerHTML = `<div class="err">تعذّر تحميل قائمة المدارس — حدّث الصفحة وحاول مرة أخرى</div>`; return; } }
+  if ($("r-school").options.length < 3) $("r-school").innerHTML = `<option value="">اختر مدرستك…</option>` + schoolOptions("");
+}
+function schoolOptions(sel) {
+  const grp = (g, label) => `<optgroup label="${label}">` + SCHOOLS.filter(x => x.g === g).map(x => `<option value="${esc(x.id)}" ${sel === x.id ? "selected" : ""}>${esc(x.name)}${x.m ? " (مسارات)" : ""}</option>`).join("") + `</optgroup>`;
+  return grp("b", "ثانويات البنين") + grp("g", "ثانويات البنات") + `<option value="other" ${String(sel).startsWith("other") ? "selected" : ""}>مدرسة أخرى (غير موجودة في القائمة)</option>`;
+}
+function schoolOther(p) { const on = $(p + "-school").value === "other"; $(p + "-other-f").classList.toggle("hidden", !on); $(p + "-other").required = on; if (on) $(p + "-other").focus(); }
+function showAwaiting(msg) { authTab("wait"); $("wait-msg").textContent = msg || "حسابك بانتظار اعتماد إدارة المدرسة."; }
 let PENDING_EMAIL = "";
 function showVerify(email, msg, isErr) { PENDING_EMAIL = email; authTab("verify"); $("v-email").textContent = email; $("v-code").value = ""; $("v-code").focus(); if (msg) $("auth-msg").innerHTML = `<div class="${isErr ? "err" : "ok"}">${esc(msg)}</div>`; }
 async function verifyCode(e) {
   e.preventDefault(); $("auth-msg").innerHTML = "";
-  try { const d = await api("/auth/verify", { method: "POST", body: { email: PENDING_EMAIL, code: $("v-code").value.trim() } }); TOKEN = d.token; localStorage.setItem("school_token", TOKEN); USER = d.user; await enter(); }
+  try { const d = await api("/auth/verify", { method: "POST", body: { email: PENDING_EMAIL, code: $("v-code").value.trim() } }); if (d.awaiting || !d.token) return showAwaiting(d.message); TOKEN = d.token; localStorage.setItem("school_token", TOKEN); USER = d.user; await enter(); }
   catch (err) { $("auth-msg").innerHTML = `<div class="err">${esc(err.message)}</div>`; }
 }
 async function resendCode() {
@@ -238,14 +258,14 @@ function classCheckboxes(container, selected = []) {
 async function login(e) {
   e.preventDefault(); $("auth-msg").innerHTML = "";
   try { const d = await api("/auth/login", { method: "POST", body: { email: $("l-user").value.trim(), password: $("l-pass").value } }); TOKEN = d.token; localStorage.setItem("school_token", TOKEN); USER = d.user; await enter(); }
-  catch (err) { if (err.data?.pending) showVerify(err.data.email, err.message, true); else $("auth-msg").innerHTML = `<div class="err">${esc(err.message)}</div>`; }
+  catch (err) { if (err.data?.pending) showVerify(err.data.email, err.message, true); else if (err.data?.awaiting) showAwaiting(err.message); else $("auth-msg").innerHTML = `<div class="err">${esc(err.message)}</div>`; }
 }
 async function register(e) {
   e.preventDefault(); $("auth-msg").innerHTML = "";
   const classes = [];
   const email = $("r-email").value.trim().toLowerCase();
   if (!/^[a-z0-9._-]+@moe\.edu\.kw$/.test(email)) { $("auth-msg").innerHTML = `<div class="err">البريد يجب أن يكون بريد وزارة التربية الرسمي (…@moe.edu.kw)</div>`; return; }
-  try { const d = await api("/auth/register", { method: "POST", body: { name: $("r-name").value, department: $("r-dept").value, email, password: $("r-pass").value, classes } }); showVerify(d.email, d.message); }
+  try { const d = await api("/auth/register", { method: "POST", body: { name: $("r-name").value, department: $("r-dept").value, school: $("r-school").value, school_other: $("r-other").value, email, password: $("r-pass").value, classes } }); showVerify(d.email, d.message); }
   catch (err) { if (err.data?.pending) showVerify(err.data.email, err.message, true); else $("auth-msg").innerHTML = `<div class="err">${esc(err.message)}</div>`; }
 }
 function logout() { TOKEN = ""; localStorage.removeItem("school_token"); location.reload(); }
@@ -755,19 +775,28 @@ function go(page) { setNav(null); if (page === "teachers") renderTeachers(); if 
 async function renderTeachers() {
   $("main").innerHTML = `<div class="hdr"><h2>👩‍🏫 المعلمون المسجّلون</h2></div><p class="small">جاري التحميل…</p>`;
   const { teachers } = await api("/admin/teachers");
+  const waiting = teachers.filter(t => t.verified && t.approved === 0);
+  const status = t => (t.approved === 0 ? (t.verified ? "<span class='flag f-yel'>بانتظار اعتمادك</span>" : "") : t.approved === -1 ? "<span class='flag f-red'>مرفوض</span>" : "<span class='flag f-grn'>معتمد</span>")
+    + (t.in_school ? "<span class='flag f-grn'>في قائمة معلمي المدرسة</span>" : "<span class='flag f-gray'>شعب خاصة</span>") + (t.active ? "" : "<span class='flag f-red'>موقوف</span>")
+    + (t.verified ? "<span class='flag f-grn'>✓ البريد مؤكد</span>" : `<span class='flag f-yel'>لم يؤكد البريد</span> <button class="btn ghost sm" title="تأكيد البريد يدوياً" onclick="approveTeacher(${t.id})">✓</button>`);
+  const decide = t => t.verified && t.approved !== 1 ? `<button class="btn sm" onclick="setApproval(${t.id},1)">✓ اعتماد</button> ` + (t.approved === 0 ? `<button class="btn danger sm" onclick="setApproval(${t.id},-1)">✕ رفض</button> ` : "") : "";
   $("main").innerHTML = `<div class="hdr"><h2>👩‍🏫 المعلمون المسجّلون</h2><span class="sub">${teachers.length} معلماً</span></div>
-  <div class="tbl-wrap"><table><thead><tr><th>الاسم</th><th>القسم</th><th>البريد</th><th>الشعب</th><th>سجلات</th><th>الحالة</th><th></th></tr></thead><tbody>
-  ${teachers.map(t => `<tr><td class="name">${esc(t.name)}</td><td>${esc(t.department)}</td><td dir="ltr" style="text-align:left" class="small">${esc(t.email)}</td><td>${t.classes.map(c => `<span class="flag f-gray">${esc(clsLabel(clsByCode(c)))}</span>`).join("") || "—"}</td><td>${t.records}</td><td>${t.in_school ? "<span class='flag f-grn'>من المدرسة</span>" : "<span class='flag f-yel'>من خارج المدرسة</span>"}${t.active ? "<span class='flag f-grn'>نشط</span>" : "<span class='flag f-red'>موقوف</span>"}${t.verified ? "<span class='flag f-grn'>✓ البريد مؤكد</span>" : `<span class='flag f-yel'>بانتظار التفعيل</span> <button class="btn ghost sm" title="اعتماد يدوي" onclick="approveTeacher(${t.id})">✓</button>`}</td>
-    <td style="white-space:nowrap"><button class="btn ghost sm" onclick='editTeacher(${JSON.stringify(t).replace(/'/g, "&#39;")})'>✏️</button> <button class="btn ghost sm" onclick="viewTeacherData(${t.id})">📊</button> <button class="btn ghost sm" onclick="toggleTeacher(${t.id},${t.active ? 0 : 1})">${t.active ? "⏸" : "▶"}</button> <button class="btn danger sm" onclick="delTeacher(${t.id})">🗑</button></td></tr>`).join("") || "<tr><td colspan='7' class='small'>لا يوجد معلمون مسجّلون بعد</td></tr>"}
+  ${waiting.length ? `<div class="ok" style="border-color:var(--gold)">🔔 ${waiting.length === 1 ? "طلب تسجيل واحد" : waiting.length === 2 ? "طلبا تسجيل" : waiting.length + " طلبات تسجيل"} بانتظار اعتمادك — تأكد أن المعلم على رأس عمله في مدرسته ثم اضغط «اعتماد».</div>` : ""}
+  <div class="tbl-wrap"><table><thead><tr><th>الاسم</th><th>المدرسة</th><th>القسم</th><th>البريد</th><th>الشعب</th><th>سجلات</th><th>الحالة</th><th></th></tr></thead><tbody>
+  ${teachers.map(t => `<tr${t.verified && t.approved === 0 ? ' style="background:var(--f-yel-bg,#FFF8E1)"' : ""}><td class="name">${esc(t.name)}</td><td>${esc(t.school_name || "لم تُحدَّد")}</td><td>${esc(t.department)}</td><td dir="ltr" style="text-align:left" class="small">${esc(t.email)}</td><td>${t.classes.map(c => `<span class="flag f-gray">${esc(clsLabel(clsByCode(c)))}</span>`).join("") || "—"}</td><td>${t.records}</td><td>${status(t)}${decide(t) ? `<div style="margin-top:6px;white-space:nowrap">${decide(t)}</div>` : ""}</td>
+    <td style="white-space:nowrap"><button class="btn ghost sm" onclick='editTeacher(${JSON.stringify(t).replace(/'/g, "&#39;")})'>✏️</button> <button class="btn ghost sm" onclick="viewTeacherData(${t.id})">📊</button> <button class="btn ghost sm" onclick="toggleTeacher(${t.id},${t.active ? 0 : 1})">${t.active ? "⏸" : "▶"}</button> <button class="btn danger sm" onclick="delTeacher(${t.id})">🗑</button></td></tr>`).join("") || "<tr><td colspan='8' class='small'>لا يوجد معلمون مسجّلون بعد</td></tr>"}
   </tbody></table></div>
   <div class="bar"><button class="btn ghost" onclick="cur.teacherFilter=null;alert('سيُعرض الآن مجموع بيانات كل المعلمين في الشعب');">👁 عرض بيانات الجميع</button><button class="btn ghost" onclick="exportAll()">⬇ تصدير كل البيانات CSV</button></div>`;
 }
-function editTeacher(t) {
-  modal(`<h3>✏️ ${esc(t.name)}</h3><div class="f"><label>الاسم</label><input id="et-name" value="${esc(t.name)}"></div><div class="f"><label>القسم</label><input id="et-dept" value="${esc(t.department)}"></div><div class="f"><label>كلمة مرور جديدة (اختياري)</label><input id="et-pass" type="password" placeholder="اتركه فارغاً لعدم التغيير"></div><div class="f"><label>الشعب</label><div class="cls-grid" id="et-classes"></div></div><div class="bar"><button class="btn" onclick="saveTeacher(${t.id})">حفظ</button><button class="btn ghost" onclick="closeModal()">إلغاء</button></div>`);
+async function editTeacher(t) {
+  if (!SCHOOLS) { try { SCHOOLS = (await api("/schools")).schools; } catch { SCHOOLS = []; } }
+  const sc = String(t.school || ""), other = sc.startsWith("other:") ? sc.slice(6) : "";
+  modal(`<h3>✏️ ${esc(t.name)}</h3><div class="f"><label>الاسم</label><input id="et-name" value="${esc(t.name)}"></div><div class="f"><label>القسم</label><input id="et-dept" value="${esc(t.department)}"></div><div class="f"><label for="et-school">المدرسة</label><select id="et-school" onchange="schoolOther('et')"><option value="">لم تُحدَّد</option>${schoolOptions(sc)}</select></div><div class="f ${other ? "" : "hidden"}" id="et-other-f"><label for="et-other">اسم المدرسة</label><input id="et-other" maxlength="80" value="${esc(other)}"></div><div class="f"><label>كلمة مرور جديدة (اختياري)</label><input id="et-pass" type="password" placeholder="اتركه فارغاً لعدم التغيير"></div><div class="f"><label>الشعب</label><div class="cls-grid" id="et-classes"></div></div><div class="bar"><button class="btn" onclick="saveTeacher(${t.id})">حفظ</button><button class="btn ghost" onclick="closeModal()">إلغاء</button></div>`);
   classCheckboxes($("et-classes"), t.classes);
 }
-async function saveTeacher(id) { const classes = [...$("et-classes").querySelectorAll("input:checked")].map(i => i.value); const b = { name: $("et-name").value, department: $("et-dept").value, classes }; if ($("et-pass").value) b.password = $("et-pass").value; await api("/admin/teachers/" + id, { method: "PATCH", body: b }); closeModal(); renderTeachers(); }
-async function approveTeacher(id) { if (!confirm("اعتماد هذا المعلم يدوياً دون رمز البريد؟")) return; await api("/admin/teachers/" + id, { method: "PATCH", body: { verified: 1 } }); renderTeachers(); }
+async function saveTeacher(id) { const classes = [...$("et-classes").querySelectorAll("input:checked")].map(i => i.value); const b = { name: $("et-name").value, department: $("et-dept").value, classes, school: $("et-school").value, school_other: $("et-other").value }; if ($("et-pass").value) b.password = $("et-pass").value; try { await api("/admin/teachers/" + id, { method: "PATCH", body: b }); } catch (err) { alert(err.message); return; } closeModal(); renderTeachers(); }
+async function setApproval(id, v) { if (!confirm(v === 1 ? "اعتماد هذا المعلم؟ سيستطيع الدخول وستصله رسالة على بريده." : "رفض طلب هذا المعلم؟ لن يستطيع الدخول.")) return; await api("/admin/teachers/" + id, { method: "PATCH", body: { approved: v } }); renderTeachers(); }
+async function approveTeacher(id) { if (!confirm("تأكيد بريد هذا المعلم يدوياً دون رمز البريد؟")) return; await api("/admin/teachers/" + id, { method: "PATCH", body: { verified: 1 } }); renderTeachers(); }
 async function toggleTeacher(id, active) { await api("/admin/teachers/" + id, { method: "PATCH", body: { active } }); renderTeachers(); }
 async function delTeacher(id) { if (!confirm("حذف المعلم وجميع سجلاته؟")) return; await api("/admin/teachers/" + id, { method: "DELETE" }); renderTeachers(); }
 function viewTeacherData(id) { cur.teacherFilter = id; alert("سيتم عرض وتعديل بيانات هذا المعلم عند فتح أي شعبة. للعودة لعرض الجميع اضغط «عرض بيانات الجميع»."); if (CLASSES.length) openClass(CLASSES[0].code, "grid"); }
