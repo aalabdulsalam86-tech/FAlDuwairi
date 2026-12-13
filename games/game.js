@@ -62,6 +62,8 @@ async function loadQuestions() {
       throw new Error("لا توجد أسئلة في الملف");
     }
     ALL_QUESTIONS = data.questions;
+    PLAN = Array.isArray(data.plan) ? data.plan : [];
+    setupPlanBar();
     return true;
   } catch (e) {
     document.body.innerHTML = `<div style="color:#f87171;padding:40px;text-align:center;font-family:Tajawal,sans-serif;direction:rtl">
@@ -76,8 +78,41 @@ async function loadQuestions() {
 // ============================================================
 // SESSION BUILDING — random 10, shuffled options
 // ============================================================
+/* ---- خطة المنهج: question banks that carry a weekly plan let the student choose the range ---- */
+let PLAN = [];            // [{week, date, title}] from the bank file
+let PLAN_SCOPE = "all";   // "all" | "sofar" | week number
+function planWeekNow() {  // last plan week whose date has arrived (0 = term not started, or no dates)
+  const t = new Date().toISOString().slice(0, 10);
+  let w = 0; PLAN.forEach(p => { if (p.date && p.date <= t) w = Math.max(w, p.week); });
+  return w;
+}
+function planPool() {
+  if (!PLAN.length) return ALL_QUESTIONS;
+  if (PLAN_SCOPE === "all") return ALL_QUESTIONS.filter(q => q.week);
+  if (PLAN_SCOPE === "sofar") { const w = planWeekNow(); return ALL_QUESTIONS.filter(q => q.week && q.week <= w); }
+  const w = Number(PLAN_SCOPE);
+  let pool = ALL_QUESTIONS.filter(q => q.week === w);
+  if (pool.length < 5) pool = pool.concat(shuffle(ALL_QUESTIONS.filter(q => q.week && q.week < w)).slice(0, 10 - pool.length));  // top up from earlier weeks
+  return pool;
+}
+function setupPlanBar() {
+  if (!PLAN.length) return;
+  const AR = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+  const now = planWeekNow(), last = Math.max(...PLAN.map(p => p.week));
+  const bar = document.createElement("div"); bar.className = "planbar";
+  const opts = [];
+  if (now > 0 && now < last) opts.push(`<option value="sofar">ما دُرس حتى الآن (حتى الأسبوع ${AR(now)})</option>`);
+  opts.push(`<option value="all">كل أسابيع الفصل حسب خطة المنهج</option>`);
+  PLAN.forEach(p => opts.push(`<option value="${p.week}">الأسبوع ${AR(p.week)}: ${String(p.title).replace(/[<>&"]/g, "")}</option>`));
+  bar.innerHTML = `<label for="plansel">📅 خطة المنهج</label><select id="plansel">${opts.join("")}</select>`;
+  const anchor = document.querySelector(".ptrack"); anchor.parentNode.insertBefore(bar, anchor);
+  const sel = bar.querySelector("select");
+  PLAN_SCOPE = (now > 0 && now < last) ? "sofar" : "all"; sel.value = PLAN_SCOPE;
+  sel.onchange = () => { PLAN_SCOPE = sel.value; rst(); };
+}
+
 function buildSession() {
-  const pool = shuffle(ALL_QUESTIONS);
+  const pool = shuffle(planPool());
   const picked = pool.slice(0, Math.min(10, pool.length));
   SESSION_QUESTIONS = picked.map(q => {
     if (q.type === "tf") {
