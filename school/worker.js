@@ -56,11 +56,12 @@ async function readToken(env, req) {
   const p = JSON.parse(new TextDecoder().decode(ub64u(body)));
   if (p.exp < Math.floor(Date.now() / 1000)) return null;
   if (p.role === "teacher") {
-    const row = await env.DB.prepare("SELECT id,email,name,department,classes,active,verified FROM teachers WHERE id=?").bind(p.id).first();
-    if (!row || !row.active || !row.verified) return null;
+    await ensureCols(env);
+    const row = await env.DB.prepare("SELECT id,email,name,department,classes,active,verified,approved,school FROM teachers WHERE id=?").bind(p.id).first();
+    if (!row || !row.active || !row.verified || row.approved !== 1) return null;
     const in_school = await inSchool(env, row.email);
     const own = (await env.DB.prepare("SELECT code FROM classes WHERE owner_id=?").bind(row.id).all()).results.map(r => r.code);
-    return { ...p, name: row.name, department: row.department, scheme: schemeOf(row.department), in_school, own,
+    return { ...p, name: row.name, department: row.department, scheme: schemeOf(row.department), in_school, own, school: row.school || "", school_name: schoolName(row.school),
       classes: in_school ? JSON.parse(row.classes || "[]") : [] };
   }
   return p;
@@ -121,8 +122,83 @@ async function sendVerifyCode(env, row) {
 const canResend = (row) => !row.verify_sent || nowSec() - row.verify_sent >= RESEND_COOLDOWN;
 async function userOut(env, row) {
   const in_school = await inSchool(env, row.email);
-  return { role: "teacher", id: row.id, email: row.email, name: row.name, department: row.department, scheme: schemeOf(row.department), in_school,
+  return { role: "teacher", id: row.id, email: row.email, name: row.name, department: row.department, scheme: schemeOf(row.department), in_school, school: row.school || "", school_name: schoolName(row.school),
     classes: in_school ? JSON.parse(row.classes || "[]") : [] };
+}
+
+// ---------- schools (المدارس الثانوية الحكومية في منطقة حولي التعليمية) ----------
+// g: b = بنين, g = بنات · m: 1 = تطبّق نظام المقررات «مسارات». عدّل القائمة هنا فقط؛ الصفحة تقرؤها من /schools.
+const SCHOOLS = [
+  { id: "b-ahmad-alrubai", name: "ثانوية أحمد الربعي", g: "b" },
+  { id: "b-jaber-alahmad", name: "ثانوية جابر الأحمد الصباح", g: "b", m: 1 },
+  { id: "b-saleh-shehab", name: "ثانوية صالح شهاب", g: "b" },
+  { id: "b-salahuddin", name: "ثانوية صلاح الدين", g: "b" },
+  { id: "b-abdulrazzaq-albaseer", name: "ثانوية عبدالرزاق البصير", g: "b" },
+  { id: "b-abdullah-alasousi", name: "ثانوية عبدالله العسعوسي", g: "b" },
+  { id: "b-abdullah-alrujaib", name: "ثانوية عبدالله عبداللطيف الرجيب", g: "b" },
+  { id: "b-farhan-alkhaled", name: "ثانوية فرحان الخالد", g: "b" },
+  { id: "b-palestine", name: "ثانوية فلسطين", g: "b" },
+  { id: "b-fahad-alduwairi", name: "ثانوية فهد الدويري", g: "b" },
+  { id: "b-fahad-alsalem", name: "ثانوية فهد السالم", g: "b" },
+  { id: "b-nasser-alsaeed", name: "ثانوية ناصر عبدالمحسن السعيد", g: "b" },
+  { id: "g-25-february", name: "ثانوية 25 فبراير", g: "g" },
+  { id: "g-umama-bint-bishr", name: "ثانوية أمامة بنت بشر", g: "g" },
+  { id: "g-bayan", name: "ثانوية بيان", g: "g" },
+  { id: "g-jabriya", name: "ثانوية الجابرية", g: "g" },
+  { id: "g-khalida-bint-alaswad", name: "ثانوية خالدة بنت الأسود", g: "g" },
+  { id: "g-salmiya", name: "ثانوية السالمية", g: "g" },
+  { id: "g-salwa", name: "ثانوية سلوى", g: "g", m: 1 },
+  { id: "g-fatima-alsarawi", name: "ثانوية فاطمة الصرعاوي", g: "g" },
+  { id: "g-maria-alqibtiya", name: "ثانوية ماريا القبطية", g: "g" },
+  { id: "g-mishref", name: "ثانوية مشرف", g: "g" }
+];
+// A school that is not in the list is stored as "other:<name typed by the teacher>".
+const schoolName = (id) => { if (String(id || "").startsWith("other:")) return id.slice(6) + " (مدرسة أخرى)"; const x = SCHOOLS.find(s => s.id === id); return x ? x.name + (x.g === "b" ? " للبنين" : " للبنات") : ""; };
+// Returns the value to store ("" = none), or null when the choice is not acceptable.
+function readSchool(id, other) {
+  id = String(id || "");
+  if (!id) return "";
+  if (id.startsWith("other:")) { other = id.slice(6); id = "other"; }
+  if (id === "other") { const n = String(other || "").replace(/[<>]/g, "").replace(/\s+/g, " ").trim(); return n.length >= 3 && n.length <= 80 ? "other:" + n : null; }
+  return SCHOOLS.some(x => x.id === id) ? id : null;
+}
+
+// ---------- admin approval of new teachers ----------
+// teachers.approved: 0 = بانتظار اعتماد الإدارة · 1 = معتمد · -1 = مرفوض. Accounts that existed before this feature stay approved.
+const AWAIT_MSG = "تم تأكيد بريدك. حسابك الآن بانتظار اعتماد إدارة المدرسة، وستصلك رسالة على بريدك عند الاعتماد.";
+const REJECT_MSG = "لم يُعتمد طلب التسجيل — راجع إدارة مدرستك.";
+let COLS_READY = false;
+async function ensureCols(env) {
+  if (COLS_READY) return;
+  try { await env.DB.prepare("SELECT school,approved FROM teachers LIMIT 1").first(); }
+  catch {
+    try { await env.DB.prepare("ALTER TABLE teachers ADD COLUMN school TEXT").run(); } catch {}
+    try { await env.DB.prepare("ALTER TABLE teachers ADD COLUMN approved INTEGER NOT NULL DEFAULT 1").run(); } catch {}
+  }
+  COLS_READY = true;
+}
+async function sendAdminNotice(env, row) {    // tells the admin (ADMIN_EMAIL) that a teacher confirmed their email and waits for approval; best effort
+  if (!env.RESEND_API_KEY || !env.MAIL_FROM || !env.ADMIN_EMAIL) return;
+  const c = (v) => String(v || "").replace(/[<>&]/g, "");
+  const sc = schoolName(row.school) || "لم تُحدَّد";
+  try {
+    await fetch("https://api.resend.com/emails", { method: "POST",
+      headers: { Authorization: "Bearer " + env.RESEND_API_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: env.MAIL_FROM, to: [env.ADMIN_EMAIL], subject: "معلم جديد بانتظار الاعتماد: " + c(row.name),
+        html: `<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;font-size:15px;color:#111"><p>سجّل معلم جديد في <b>بوابة المعلمين — مدرستي</b> وأكّد بريده، وهو بانتظار اعتمادك:</p><p>الاسم: <b>${c(row.name)}</b><br>المدرسة: ${c(sc)}<br>القسم: ${c(row.department)}<br>البريد: <span dir="ltr">${c(row.email)}</span></p><p>للاعتماد أو الرفض: ادخل بوابة المعلمين بحساب المدير ثم افتح «المعلمون المسجّلون».</p></div>`,
+        text: `معلم جديد بانتظار الاعتماد في بوابة المعلمين: ${c(row.name)} — ${c(sc)} — ${c(row.department)} — ${c(row.email)}` }) });
+  } catch {}
+}
+async function sendApprovedMail(env, row) {   // best effort: approval still stands if the email fails
+  if (!env.RESEND_API_KEY || !env.MAIL_FROM) return;
+  const name = String(row.name).replace(/[<>&]/g, "");
+  try {
+    await fetch("https://api.resend.com/emails", { method: "POST",
+      headers: { Authorization: "Bearer " + env.RESEND_API_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: env.MAIL_FROM, to: [row.email], subject: "تم اعتماد حسابك في بوابة المعلمين — مدرستي",
+        html: `<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;font-size:15px;color:#111"><p>مرحباً ${name}،</p><p>اعتمدت الإدارة حسابك في <b>بوابة المعلمين — مدرستي</b>. يمكنك الآن تسجيل الدخول ببريدك وكلمة المرور من صفحة بوابة المعلمين.</p></div>`,
+        text: `مرحباً ${name}، اعتمدت الإدارة حسابك في بوابة المعلمين — مدرستي. يمكنك الآن تسجيل الدخول.` }) });
+  } catch {}
 }
 
 // ---------- main ----------
@@ -169,8 +245,10 @@ export default {
     const body = (method === "GET" || method === "DELETE") ? {} : await request.json().catch(() => ({}));
 
     try {
+      await ensureCols(env);
       // ---------- public ----------
       if (path === "/" && method === "GET") return json({ ok: true, service: "falduwairi-school" }, 200, cors);
+      if (path === "/schools" && method === "GET") return json({ schools: SCHOOLS }, 200, cors);
       if (path === "/classes/all" && method === "GET") {
         const r = await env.DB.prepare("SELECT code,grade,grade_label,section FROM classes WHERE owner_id IS NULL ORDER BY grade,section").all();
         return json({ classes: r.results }, 200, cors);
@@ -183,6 +261,8 @@ export default {
         if (!isMoeEmail(email)) return json({ error: "البريد يجب أن يكون بريد وزارة التربية الرسمي (…@moe.edu.kw)" }, 400, cors);
         if (!password || password.length < 6) return json({ error: "كلمة المرور يجب ألا تقل عن 6 أحرف" }, 400, cors);
         if (!name || !department) return json({ error: "اسم المعلم والقسم مطلوبان" }, 400, cors);
+        const school = readSchool(body.school, body.school_other);
+        if (school === null) return json({ error: body.school === "other" ? "اكتب اسم مدرستك (3 أحرف على الأقل)" : "اختر مدرستك من القائمة" }, 400, cors);
         // classes are chosen after the email is confirmed; any sent now must be school classes and the teacher on the staff list
         if (classes.length) {
           const valid = await schoolCodes(env);
@@ -194,12 +274,12 @@ export default {
         const { hash, salt } = await hashPassword(password);
         let id;
         if (exists) {   // registered before but never verified → update details and send a new code
-          await env.DB.prepare("UPDATE teachers SET name=?,department=?,pass_hash=?,salt=?,classes=? WHERE id=?")
-            .bind(String(name).trim(), String(department).trim(), hash, salt, JSON.stringify(classes), exists.id).run();
+          await env.DB.prepare("UPDATE teachers SET name=?,department=?,pass_hash=?,salt=?,classes=?,school=? WHERE id=?")
+            .bind(String(name).trim(), String(department).trim(), hash, salt, JSON.stringify(classes), school || null, exists.id).run();
           id = exists.id;
         } else {
-          const r = await env.DB.prepare("INSERT INTO teachers(email,name,department,pass_hash,salt,classes,verified) VALUES(?,?,?,?,?,?,0)")
-            .bind(email, String(name).trim(), String(department).trim(), hash, salt, JSON.stringify(classes)).run();
+          const r = await env.DB.prepare("INSERT INTO teachers(email,name,department,pass_hash,salt,classes,verified,school,approved) VALUES(?,?,?,?,?,?,0,?,0)")
+            .bind(email, String(name).trim(), String(department).trim(), hash, salt, JSON.stringify(classes), school || null).run();
           id = r.meta.last_row_id;
         }
         await sendVerifyCode(env, { id, email, name });
@@ -219,6 +299,8 @@ export default {
         }
         await env.DB.prepare("UPDATE teachers SET verified=1,verify_hash=NULL,verify_exp=NULL,verify_tries=0 WHERE id=?").bind(row.id).run();
         if (!row.active) return json({ error: "تم التفعيل، لكن الحساب موقوف — تواصل مع المدير" }, 403, cors);
+        if (row.approved === 0) { await sendAdminNotice(env, row); return json({ awaiting: true, message: AWAIT_MSG }, 200, cors); }   // email confirmed; the admin must approve before the first sign-in
+        if (row.approved === -1) return json({ error: REJECT_MSG }, 403, cors);
         const token = await makeToken(env, { role: "teacher", id: row.id, email });
         return json({ token, user: await userOut(env, row) }, 200, cors);
       }
@@ -258,6 +340,8 @@ export default {
           if (canResend(row)) await sendVerifyCode(env, row);
           return json({ pending: true, email: row.email, error: "لم يُفعَّل الحساب بعد — أدخل الرمز المرسل إلى بريدك" }, 403, cors);
         }
+        if (row.approved === 0) return json({ awaiting: true, error: AWAIT_MSG }, 403, cors);
+        if (row.approved === -1) return json({ error: REJECT_MSG }, 403, cors);
         const token = await makeToken(env, { role: "teacher", id: row.id, email: row.email });
         return json({ token, user: await userOut(env, row) }, 200, cors);
       }
@@ -420,9 +504,9 @@ export default {
 
       if (path === "/admin/teachers" && method === "GET") {
         let staffN = 0; try { staffN = (await env.DB.prepare("SELECT COUNT(*) AS n FROM staff").first()).n; } catch {}
-        const r = await env.DB.prepare(`SELECT id,email,name,department,classes,active,verified,created_at,(SELECT COUNT(*) FROM progress p WHERE p.teacher_id=teachers.id) AS records,
-          ${staffN ? "(SELECT COUNT(*) FROM staff s WHERE s.email=teachers.email)" : "1"} AS in_school FROM teachers ORDER BY created_at DESC`).all();
-        return json({ teachers: r.results.map(t => ({ ...t, classes: JSON.parse(t.classes || "[]") })) }, 200, cors);
+        const r = await env.DB.prepare(`SELECT id,email,name,department,classes,active,verified,approved,school,created_at,(SELECT COUNT(*) FROM progress p WHERE p.teacher_id=teachers.id) AS records,
+          ${staffN ? "(SELECT COUNT(*) FROM staff s WHERE s.email=teachers.email)" : "1"} AS in_school FROM teachers ORDER BY (verified=1 AND approved=0) DESC, created_at DESC`).all();
+        return json({ teachers: r.results.map(t => ({ ...t, school_name: schoolName(t.school), classes: JSON.parse(t.classes || "[]") })) }, 200, cors);
       }
       const mT = path.match(/^\/admin\/teachers\/(\d+)$/);
       if (mT && method === "PATCH") {
@@ -432,9 +516,14 @@ export default {
         if (Array.isArray(body.classes)) { sets.push("classes=?"); args.push(JSON.stringify(body.classes.map(String))); }
         if (body.active !== undefined) { sets.push("active=?"); args.push(body.active ? 1 : 0); }
         if (body.verified !== undefined) { sets.push("verified=?"); args.push(body.verified ? 1 : 0); }
+        if (body.approved !== undefined) { const a = Number(body.approved); if (![1, 0, -1].includes(a)) return json({ error: "قيمة اعتماد غير صحيحة" }, 400, cors); sets.push("approved=?"); args.push(a); }
+        if (body.school !== undefined) { const sc = readSchool(body.school, body.school_other); if (sc === null) return json({ error: "اختر مدرسة من القائمة أو اكتب اسم المدرسة الأخرى" }, 400, cors); sets.push("school=?"); args.push(sc || null); }
         if (body.password) { const { hash, salt } = await hashPassword(String(body.password)); sets.push("pass_hash=?", "salt=?"); args.push(hash, salt); }
         if (!sets.length) return json({ error: "لا تغييرات" }, 400, cors);
+        const before = await env.DB.prepare("SELECT email,name,approved FROM teachers WHERE id=?").bind(id).first();
+        if (!before) return json({ error: "المعلم غير موجود" }, 404, cors);
         await env.DB.prepare(`UPDATE teachers SET ${sets.join(",")} WHERE id=?`).bind(...args, id).run();
+        if (Number(body.approved) === 1 && before.approved !== 1) await sendApprovedMail(env, before);
         return json({ ok: true }, 200, cors);
       }
       if (mT && method === "DELETE") {
