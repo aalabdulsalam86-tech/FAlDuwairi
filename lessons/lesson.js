@@ -133,6 +133,7 @@ function renderList() {
   if (DATA.book) links.push(`<a href="${esc(DATA.book)}" target="_blank">📕 الكتاب المدرسي</a>`);
   if (DATA.plan) links.push(`<a href="${esc(DATA.plan)}" target="_blank">🗂 خطة التدريس</a>`);
   if (CFG.gameFile) links.push(`<a href="../games/${esc(CFG.gameFile)}">🎮 لعبة المراجعة</a>`);
+  links.push(`<a href="../index.html#gs">🏠 الموقع</a>`);
   $("list-links").innerHTML = links.join("");
   showScreen("list");
 }
