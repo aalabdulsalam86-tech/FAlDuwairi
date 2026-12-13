@@ -896,7 +896,7 @@ function runSearch(go){
   if(!q){box.classList.remove("is-open");box.innerHTML="";return}
   const words=q.split(" ");
   const hits=ALL_SUBJ.filter(x=>words.every(w=>x.hay.includes(w))).slice(0,12);
-  box.innerHTML=hits.length?hits.map((x,i)=>`<button type="button" role="option" data-i="${i}"><span aria-hidden="true">${x.s.e}</span>${esc(x.s.n)}<small>${esc(GR[x.g].ar)}</small></button>`).join(""):`<p>لا توجد مادة بهذا الاسم.</p>`;
+  box.innerHTML=hits.length?hits.map((x,i)=>`<button type="button" role="option" data-i="${i}"><span aria-hidden="true">${x.s.e}</span>${esc(x.s.n)}<small>${esc(GR[x.g].ar)}${x.s.av?"":" · قريباً"}</small></button>`).join(""):`<p>لا توجد مادة بهذا الاسم.</p>`;
   box.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{closeSearch();const h=hits[i];curG=h.g;if(h.s.av)showSubject(h.g,h.s);else showGrade(h.g)});
   box.classList.add("is-open");
   if(go&&hits.length===1)box.querySelector("button").click();
@@ -912,6 +912,24 @@ document.querySelector(".search").addEventListener("keydown",e=>{   // arrow key
 });
 
 let curG="g10",curS=1,curSubjName="";
+/* each grade and subject view has its own address (#g/g10, #s/g10/3), so refresh and the back button keep the place */
+let ROUTING=false;
+function setHash(h){if(ROUTING)return;const want=h||"";if(location.hash===want)return;try{history.pushState(null,"",want||location.pathname+location.search)}catch(e){}}
+function route(){
+  const p=location.hash.slice(1).split("/");ROUTING=true;
+  try{
+    if(p[0]==="g"&&GR[p[1]])showGrade(p[1]);
+    else if((p[0]==="s"||p[0]==="c")&&GS[p[1]]&&GS[p[1]][+p[2]]&&GS[p[1]][+p[2]].av){
+      showSubject(p[1],GS[p[1]][+p[2]]);
+      if(p[0]==="c"&&!hasDirectGame(p[1],curSubjName))showSemester(p[1],+p[3]===2?2:1);
+    }
+    else if(!document.getElementById("page-home").classList.contains("is-active"))showPage("home");
+  }finally{ROUTING=false}
+}
+window.addEventListener("popstate",route);
+/* subjects that already have interactive lessons (files in lessons/ with content) */
+const LESSONS_READY=new Set(["_template", "cs11_s1", "cs11d_s1", "cs12_s1", "cs12d_s1", "cs_s1", "mara_s1", "mcs_s1", "meng_s1", "mex_s1", "mis_s1", "mmath_s1", "msci_s1", "msoc_s1"]);
+function lessonReady(g,name,sem){const k=DIRECT_GAMES[g]&&DIRECT_GAMES[g][name];return !!k&&LESSONS_READY.has(k+"_s"+sem)}
 function showPage(id){
   document.querySelectorAll(".view").forEach(p=>p.classList.remove("is-active"));
   document.getElementById("page-"+id).classList.add("is-active");
@@ -919,7 +937,7 @@ function showPage(id){
   if(id==="home")document.querySelector('.mainnav a').setAttribute("aria-current","page");
   window.scrollTo({top:0,behavior:"instant"});
 }
-function goHome(e){if(e)e.preventDefault();showPage("home")}
+function goHome(e){if(e)e.preventDefault();showPage("home");setHash("")}
 function goGrades(e){
   if(e)e.preventDefault();
   if(!document.getElementById("page-home").classList.contains("is-active"))showPage("home");
@@ -936,11 +954,12 @@ function showGrade(g){
     const c=document.createElement(s.av?"button":"div");
     if(s.av){c.type="button";c.onclick=()=>showSubject(g,s)}
     c.className="card";
-    c.innerHTML=`<span class="card__emoji" aria-hidden="true">${s.e}</span><span class="card__title">${esc(s.n)}</span>
+    const kinds=s.av?("ألعاب مراجعة"+(lessonReady(g,s.n,1)||lessonReady(g,s.n,2)?" · حصص تفاعلية":"")):"";
+    c.innerHTML=`<span class="card__emoji" aria-hidden="true">${s.e}</span><span class="card__title">${esc(s.n)}</span>${kinds?`<span class="card__text">${kinds}</span>`:""}
       <span class="card__foot">${s.av?`<span class="card__go">ابدأ${ARROW}</span>`:`<span>قريباً</span>`}</span>`;
     grid.appendChild(c);
   });
-  showPage("grade");
+  showPage("grade");setHash("#g/"+g);
 }
 function hasDirectGame(g,subjName){return DIRECT_GAMES[g]&&DIRECT_GAMES[g][subjName]}
 function showSubject(g,s){
@@ -955,20 +974,21 @@ function showSubject(g,s){
   document.getElementById("s1n").textContent=n1?"عدد الوحدات: "+AR_DIGITS(n1):"";
   document.getElementById("s2n").textContent=n2?"عدد الوحدات: "+AR_DIGITS(n2):"";
   applyModeUI();
-  showPage("subject");
+  showPage("subject");setHash("#s/"+g+"/"+GS[g].indexOf(s));
 }
 /* content mode: "games" (ألعاب المراجعة) or "lessons" (حصص تفاعلية). Lessons live in lessons/<prefix>_s<sem>.html */
+const SOON_SEM={g10m:[2]};   /* semesters whose books are not published yet */
 let curMode="games";try{curMode=sessionStorage.getItem("contentMode")||"games"}catch(e){}
 function setMode(m){curMode=m;try{sessionStorage.setItem("contentMode",m)}catch(e){}applyModeUI()}
 function applyModeUI(){
   const lessons=curMode==="lessons";
   document.getElementById("ms-games").setAttribute("aria-pressed",String(!lessons));
   document.getElementById("ms-lessons").setAttribute("aria-pressed",String(lessons));
-  const label=lessons?"حصة اليوم":(hasDirectGame(curG,curSubjName)?"ابدأ اللعبة":"الوحدات");
-  document.getElementById("s1p").textContent=label;
-  document.getElementById("s2p").textContent=label;
+  const label=sem=>(SOON_SEM[curG]||[]).includes(sem)?"قريباً":lessons?(lessonReady(curG,curSubjName,sem)?"افتح الحصص":"الحصص قريباً"):(hasDirectGame(curG,curSubjName)?"ابدأ اللعبة":"الوحدات");
+  document.getElementById("s1p").textContent=label(1);
+  document.getElementById("s2p").textContent=label(2);
 }
-const SOON_SEM={g10m:[2]};   /* semesters whose books are not published yet */
+
 function showSemester(g,sem){
   const soon=(SOON_SEM[g]||[]).includes(sem);
   if(hasDirectGame(g,curSubjName)&&!soon){
@@ -996,8 +1016,9 @@ function showSemester(g,sem){
       list.appendChild(row);
     });
   }
-  showPage("chapters");
+  showPage("chapters");setHash("#c/"+g+"/"+GS[g].findIndex(x=>x.n===curSubjName)+"/"+sem);
 }
+if(/^#[gsc]\//.test(location.hash))route();
 
 /* hero showcase: one example card at a time, changes every 5 seconds */
 (function(){

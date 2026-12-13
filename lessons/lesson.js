@@ -78,7 +78,9 @@ function lessonStatus(l, today) {
 }
 
 // ---------- LIST SCREEN ----------
+let BOOTED = false;
 function renderList() {
+  if (BOOTED && location.hash.indexOf("#l/") === 0) { curLesson = null; try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
   const today = resolveToday();
   const L = DATA.lessons || [];
   const hero = $("hero");
@@ -162,7 +164,26 @@ function openLesson(id) {
   renderRail();
   renderStage();
   showScreen("lesson");
+  setAddr(true);
 }
+/* the open lesson and slide live in the address (#l/W02A/5), so a refresh or a shared link returns to the same place */
+function setAddr(push) {
+  const h = curLesson ? "#l/" + encodeURIComponent(curLesson.id) + (si ? "/" + si : "") : "";
+  if (location.hash === h) return;
+  try { history[push ? "pushState" : "replaceState"](null, "", h || location.pathname + location.search); } catch (e) {}
+}
+function fromAddr() {
+  const p = location.hash.slice(1).split("/");
+  if (p[0] !== "l" || !p[1]) return false;
+  const id = decodeURIComponent(p[1]);
+  if (!(DATA.lessons || []).some(l => l.id === id)) return false;
+  if (!curLesson || curLesson.id !== id) openLesson(id);
+  const n = Math.max(0, Math.min(STAGES.length - 1, parseInt(p[2] || "0", 10) || 0));
+  if (n !== si) { si = n; renderRail(); renderStage(); }
+  setAddr(false);
+  return true;
+}
+window.addEventListener("popstate", () => { if (!fromAddr()) { curLesson = null; renderList(); } });
 
 function renderRail() {
   const rail = $("rail");
@@ -332,7 +353,7 @@ function go(d) {
   const n = si + d;
   if (n < 0) return;
   if (n >= STAGES.length) { finishLesson(); return; }
-  si = n; renderRail(); renderStage();
+  si = n; renderRail(); renderStage(); setAddr(false);
 }
 function finishLesson() {
   stopTimer();
@@ -378,7 +399,7 @@ function resetTimer() { stopTimer(); T.left = T.total; drawTimer(); }
 // ---------- BOOT ----------
 (async function boot() {
   // the site design uses one navy accent for every subject (CFG.color is kept in the configs but not applied)
-  if (CFG.title) { document.title = CFG.title; $("brand").textContent = CFG.title; }
+  if (CFG.title) { document.title = "حصة تفاعلية: " + CFG.title; $("brand").textContent = CFG.title; }
   try {
     const r = await fetch(CFG.jsonFile);
     if (!r.ok) throw new Error("HTTP " + r.status);
@@ -389,4 +410,6 @@ function resetTimer() { stopTimer(); T.left = T.total; drawTimer(); }
     console.warn("lesson json:", e.message);
   }
   renderList();
+  fromAddr();
+  BOOTED = true;
 })();
