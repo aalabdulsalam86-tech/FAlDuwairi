@@ -15,6 +15,8 @@ CREATE TABLE IF NOT EXISTS teachers (
   verify_hash TEXT,
   verify_exp INTEGER,
   verify_tries INTEGER NOT NULL DEFAULT 0,
+  school TEXT,                          -- school id from the SCHOOLS list in worker.js (منطقة حولي التعليمية)
+  approved INTEGER NOT NULL DEFAULT 1,  -- 0 = waiting for the admin · 1 = approved · -1 = rejected (new sign-ups are inserted with 0)
   verify_sent INTEGER,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
