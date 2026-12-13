@@ -105,7 +105,7 @@ async function sendVerifyCode(env, row) {
   const code = String(n).padStart(6, "0");
   const html = `<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;font-size:15px;color:#111">
     <p>مرحباً ${String(row.name).replace(/[<>&]/g, "")}،</p>
-    <p>رمز تفعيل حسابك في <b>بوابة المعلمين — ثانوية فهد الدويري</b>:</p>
+    <p>رمز تفعيل حسابك في <b>بوابة المعلمين — مدرستي</b>:</p>
     <p style="font-size:30px;font-weight:bold;letter-spacing:8px;direction:ltr;text-align:center;background:#f1f5f9;border-radius:10px;padding:14px">${code}</p>
     <p>الرمز صالح لمدة 15 دقيقة. إذا لم تطلب إنشاء حساب فتجاهل هذه الرسالة.</p></div>`;
   const r = await fetch("https://api.resend.com/emails", {
@@ -273,7 +273,7 @@ export default {
 
       if (path === "/me/classes" && method === "PATCH") {       // teacher updates own classes
         if (isAdmin) return json({ error: "n/a" }, 400, cors);
-        if (!me.in_school) return json({ error: "اختيار شعب المدرسة متاح لمعلمي ثانوية فهد الدويري فقط. ارفع كشوف شعبك بدلاً من ذلك." }, 403, cors);
+        if (!me.in_school) return json({ error: "اختيار شعب المدرسة متاح لمعلمي المدرسة فقط. ارفع كشوف شعبك بدلاً من ذلك." }, 403, cors);
         const valid = await schoolCodes(env);
         const asked = Array.isArray(body.classes) ? body.classes.map(String) : [];
         const unknown = asked.filter(c => !valid.includes(c));
@@ -297,7 +297,7 @@ export default {
 
       // ---------- outside teachers: their own uploaded classes ----------
       if (path === "/me/own-classes" && method === "POST") {
-        if (isAdmin || me.in_school) return json({ error: "رفع الكشوف متاح للمعلمين من خارج ثانوية فهد الدويري فقط" }, 403, cors);
+        if (isAdmin || me.in_school) return json({ error: "رفع الكشوف متاح للمعلمين من خارج المدرسة فقط" }, 403, cors);
         const label = String(body.label || "").trim().slice(0, 60);
         const alias = !!body.alias;
         const names = (Array.isArray(body.students) ? body.students : []).map(n => studentName(n, alias)).filter(n => n.length >= (alias ? 1 : 2));
