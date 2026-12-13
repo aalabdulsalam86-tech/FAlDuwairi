@@ -72,7 +72,7 @@
         "You should to go there."
       ],
       "ans": 0,
-      "exp": "Correct answer: You should try the grilled fish restaurant"
+      "exp": "A recommendation suggests something good to do; “You should…” is used to recommend."
     },
     {
       "type": "mcq",
@@ -156,7 +156,7 @@
         "fear"
       ],
       "ans": 1,
-      "exp": "Correct answer: calm"
+      "exp": "“Calm” is closest in meaning to “peace”: both describe a quiet state with no trouble."
     },
     {
       "type": "mcq",
@@ -180,7 +180,7 @@
         "only one sentence"
       ],
       "ans": 1,
-      "exp": "Correct answer: the reader’s opinion about the book"
+      "exp": "A book review describes the book and gives the reader's opinion about it."
     },
     {
       "type": "mcq",
@@ -216,7 +216,7 @@
         "stronger"
       ],
       "ans": 0,
-      "exp": "Correct answer: well-known"
+      "exp": "“Well-known” is a compound adjective: two words joined with a hyphen that describe a noun."
     },
     {
       "type": "mcq",
@@ -240,7 +240,7 @@
         "written like a text message"
       ],
       "ans": 1,
-      "exp": "Correct answer: clear, organized, and objective"
+      "exp": "A formal report should be clear, organized and objective (facts, not personal feelings)."
     },
     {
       "type": "mcq",
@@ -288,7 +288,7 @@
         "That’s impossible."
       ],
       "ans": 1,
-      "exp": "Correct answer: What should I do?"
+      "exp": "“What should I do?” asks someone for advice."
     },
     {
       "type": "mcq",
@@ -300,7 +300,7 @@
         "describe a person"
       ],
       "ans": 1,
-      "exp": "Correct answer: explain steps clearly"
+      "exp": "Instructions explain steps clearly so the reader can do something in the right order."
     },
     {
       "type": "mcq",
@@ -336,7 +336,7 @@
         "Do can you swim?"
       ],
       "ans": 0,
-      "exp": "Correct answer: Can you swim?"
+      "exp": "Questions with “can” put “can” before the subject: Can you swim?"
     },
     {
       "type": "mcq",
@@ -348,7 +348,7 @@
         "student"
       ],
       "ans": 2,
-      "exp": "Correct answer: information"
+      "exp": "“Information” is uncountable: we don't say “an information” or “informations”."
     },
     {
       "type": "mcq",
