@@ -45,6 +45,29 @@ const FN = [
   ["💡 حاول مجدداً!", "لا بأس، المراجعة ستساعدك على الفهم", "⭐⭐"]
 ];
 
+
+/* ---- Arabic pages: keep maths, coordinates and Latin text in their own left-to-right run, so "(3, 0)" never shows as "(0, 3)" ---- */
+function escH(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function ltrRun(p) {
+  const m = p.match(/^(\s*)([\s\S]*?)([\s:;,.]*)$/), core = m[2];
+  const ok = core.length >= 2 && /[A-Za-z0-9]/.test(core) &&
+    (/[A-Za-z]/.test(core) || /[=|<>+−×÷^∫√%]/.test(core) || /^[−-]\d/.test(core) || /[({][^(){}]*\d[^(){}]*[,;][^(){}]*\d[^(){}]*[)}]/.test(core));
+  return ok ? escH(m[1]) + '<bdi dir="ltr">' + escH(core) + "</bdi>" + escH(m[3]) : escH(p);
+}
+function mx(s) {   // escaped HTML with left-to-right runs isolated; ** and ` markers are left alone for fmt()
+  return String(s == null ? "" : s).split(/(\*\*|`|\n)/).map(seg => (seg === "**" || seg === "`" || seg === "\n") ? seg
+    : seg.split(/([^؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]+)/).map((p, i) => i % 2 ? ltrRun(p) : escH(p)).join("")).join("");
+}
+/* options that point at the other options stay where they make sense */
+const OPT_LAST = /^(جميع|كل)\s+ما\s+(سبق|ذ[ُ]?كر)|^لا\s+شيء\s+مما\s+(سبق|ذ[ُ]?كر)|^ليس\s+مما\s+سبق|^all of the above|^none of the above/i;
+const OPT_REFS = /(^|[\s(])[أابجد]\s*و\s*[أابجد]([\s)]|$)|الإجابتان|both a and b/i;
+function shuffleOpts(opts, ans) {   // returns {opts, ans}; "جميع ما سبق" style options are kept last
+  if (opts.some(o => OPT_REFS.test(String(o)))) return { opts: [...opts], ans };
+  const tagged = opts.map((t, i) => ({ t, c: i === ans }));
+  const out = shuffle(tagged.filter(x => !OPT_LAST.test(String(x.t).trim()))).concat(tagged.filter(x => OPT_LAST.test(String(x.t).trim())));
+  return { opts: out.map(x => x.t), ans: out.findIndex(x => x.c) };
+}
+
 // ============================================================
 // QUESTION LOADING
 // ============================================================
@@ -66,10 +89,11 @@ async function loadQuestions() {
     setupPlanBar();
     return true;
   } catch (e) {
-    document.body.innerHTML = `<div style="color:#f87171;padding:40px;text-align:center;font-family:Tajawal,sans-serif;direction:rtl">
-      <h2>⚠️ خطأ في تحميل الأسئلة</h2>
-      <p style="margin-top:12px;color:#94a3b8">${e.message}</p>
-      <p style="margin-top:8px;color:#64748b;font-size:13px">الملف: ${cfg.jsonFile}</p>
+    console.error("questions:", cfg.jsonFile, e);
+    document.body.innerHTML = `<div class="loadfail" dir="rtl" role="alert">
+      <h2>تعذّر تحميل الأسئلة</h2>
+      <p>تحقّق من الاتصال بالإنترنت ثم أعد المحاولة.</p>
+      <div class="loadfail-btns"><button type="button" onclick="location.reload()">إعادة المحاولة</button><a href="../index.html#grades">العودة إلى الصفوف</a></div>
     </div>`;
     return false;
   }
@@ -129,13 +153,12 @@ function buildSession() {
       };
     } else {
       // Multiple choice — shuffle options, track correct index
-      const correctText = q.opts[q.ans];
-      const shuffled = shuffle(q.opts);
+      const sh = shuffleOpts(q.opts, q.ans);
       return {
         type: "mcq",
         q: q.q,
-        opts: shuffled,
-        ans: shuffled.indexOf(correctText),
+        opts: sh.opts,
+        ans: sh.ans,
         exp: q.exp || ""
       };
     }
@@ -171,7 +194,7 @@ function lq() {
   document.getElementById("qn").textContent = "QUESTION " + String(cq + 1).padStart(2, "0");
   const qc = document.getElementById("qc");
   qc.classList.remove("si"); void qc.offsetWidth; qc.classList.add("si");
-  document.getElementById("qt").textContent = q.q;
+  document.getElementById("qt").innerHTML = mx(q.q);
   const og = document.getElementById("og");
   og.innerHTML = "";
   og.className = "opts" + (q.type === "tf" ? " tf" : "");
@@ -179,8 +202,8 @@ function lq() {
     const b = document.createElement("button");
     b.className = "opt";
     b.innerHTML = q.type === "tf"
-      ? `<span>${o}</span>`
-      : `<span class="ltr">${L[i]}</span><span>${o}</span>`;
+      ? `<span>${escH(o)}</span>`
+      : `<span class="ltr">${L[i]}</span><span>${mx(o)}</span>`;
     b.addEventListener("click", () => pick(i, b));
     og.appendChild(b);
   });
@@ -226,7 +249,7 @@ function pick(idx, btn) {
   // Explanation shown for EVERY answer (correct or wrong)
   if (q.exp) {
     const ex = document.getElementById("ex");
-    ex.textContent = "💡 " + q.exp;
+    ex.innerHTML = "💡 " + mx(q.exp);
     ex.style.display = "block";
     setTimeout(() => ex.classList.add("show"), 50);
   }
@@ -262,13 +285,13 @@ function sf() {
       <div class="rv-head">
         <span class="rv-num">${i + 1}</span>
         <span class="rv-mark">${a.isCorrect ? "✅" : "❌"}</span>
-        <span class="rv-q">${a.q}</span>
+        <span class="rv-q">${mx(a.q)}</span>
       </div>
       <div class="rv-body">
         ${a.isCorrect
-          ? `<div class="rv-line"><strong>إجابتك:</strong> ${a.chosen}</div>`
-          : `<div class="rv-line wrong-line"><strong>إجابتك:</strong> ${a.chosen}</div>
-             <div class="rv-line right-line"><strong>الصواب:</strong> ${a.correct}</div>`
+          ? `<div class="rv-line"><strong>إجابتك:</strong> ${mx(a.chosen)}</div>`
+          : `<div class="rv-line wrong-line"><strong>إجابتك:</strong> ${mx(a.chosen)}</div>
+             <div class="rv-line right-line"><strong>الصواب:</strong> ${mx(a.correct)}</div>`
         }
         ${a.exp ? `<div class="rv-exp">💡 ${a.exp}</div>` : ""}
       </div>`;
