@@ -1,6 +1,6 @@
 {
   "chapter": "🌍 English — Grade 12 Scientific — الفصل الثاني",
-  "description": "10 سؤالاً — الثاني عشر علمي",
+  "description": "25 سؤالاً — الثاني عشر علمي",
   "questions": [
     {
       "type": "mcq",
@@ -12,7 +12,7 @@
         "paragraph only"
       ],
       "ans": 1,
-      "exp": "Correct answer: introduction, body, conclusion"
+      "exp": "An essay has three parts: an introduction, body paragraphs and a conclusion."
     },
     {
       "type": "mcq",
@@ -36,7 +36,7 @@
         "addition"
       ],
       "ans": 1,
-      "exp": "Correct answer: reason"
+      "exp": "“Because” introduces a reason, e.g. I stayed home because I was ill."
     },
     {
       "type": "mcq",
@@ -96,7 +96,7 @@
         "title"
       ],
       "ans": 1,
-      "exp": "Correct answer: first sentence of paragraph"
+      "exp": "The topic sentence is usually the first sentence; it tells the main idea of the paragraph."
     },
     {
       "type": "mcq",
@@ -108,7 +108,7 @@
         "title"
       ],
       "ans": 1,
-      "exp": "Correct answer: explain the idea"
+      "exp": "Supporting details explain the main idea with examples, facts and reasons."
     },
     {
       "type": "mcq",
@@ -121,6 +121,186 @@
       ],
       "ans": 2,
       "exp": "Meaning: \"correcting mistakes\""
+    },
+    {
+      "type": "mcq",
+      "q": "People today have longer lives mainly because of:",
+      "opts": [
+        "better healthcare and food",
+        "less sleep",
+        "more stress",
+        "fewer doctors"
+      ],
+      "ans": 0,
+      "exp": "Better medicine, healthcare and nutrition help people live longer."
+    },
+    {
+      "type": "mcq",
+      "q": "Which is an advantage of living in the countryside?",
+      "opts": [
+        "fresh air and quiet",
+        "heavy traffic",
+        "crowded streets",
+        "noise pollution"
+      ],
+      "ans": 0,
+      "exp": "The countryside usually has cleaner air and is quieter than the city."
+    },
+    {
+      "type": "mcq",
+      "q": "Which is an advantage of living in a town or city?",
+      "opts": [
+        "more services and jobs",
+        "no shops",
+        "no transport",
+        "no hospitals"
+      ],
+      "ans": 0,
+      "exp": "Cities usually offer more jobs, schools, hospitals and transport."
+    },
+    {
+      "type": "mcq",
+      "q": "“Pushing the limits” means:",
+      "opts": [
+        "trying to do more than was thought possible",
+        "stopping early",
+        "giving up",
+        "staying at home"
+      ],
+      "ans": 0,
+      "exp": "To push the limits is to go beyond what people thought they could do."
+    },
+    {
+      "type": "mcq",
+      "q": "“The final frontier” usually refers to:",
+      "opts": [
+        "space",
+        "the desert",
+        "the ocean floor only",
+        "a border between two countries"
+      ],
+      "ans": 0,
+      "exp": "“The final frontier” is a common phrase for space exploration."
+    },
+    {
+      "type": "mcq",
+      "q": "A genius is a person who is:",
+      "opts": [
+        "exceptionally intelligent or talented",
+        "very lazy",
+        "always late",
+        "very tall"
+      ],
+      "ans": 0,
+      "exp": "A genius has outstanding intelligence or creative ability."
+    },
+    {
+      "type": "mcq",
+      "q": "Choose the correct sentence:",
+      "opts": [
+        "She has lived here for ten years.",
+        "She has lived here since ten years.",
+        "She lives here for ten years ago.",
+        "She living here for ten years."
+      ],
+      "ans": 0,
+      "exp": "Present perfect with “for” + a period of time: has lived … for ten years."
+    },
+    {
+      "type": "mcq",
+      "q": "Choose the correct form: “If I ___ a scientist, I would study space.”",
+      "opts": [
+        "were",
+        "am",
+        "will be",
+        "be"
+      ],
+      "ans": 0,
+      "exp": "Second conditional: If + past simple (were), would + base verb."
+    },
+    {
+      "type": "mcq",
+      "q": "The opposite of “ancient” is:",
+      "opts": [
+        "modern",
+        "old",
+        "historic",
+        "traditional"
+      ],
+      "ans": 0,
+      "exp": "Ancient means very old; modern means new or present-day."
+    },
+    {
+      "type": "mcq",
+      "q": "Choose the correct word: “Astronauts travel into space in a ___.”",
+      "opts": [
+        "spacecraft",
+        "submarine",
+        "taxi",
+        "bicycle"
+      ],
+      "ans": 0,
+      "exp": "A spacecraft is a vehicle designed to travel in space."
+    },
+    {
+      "type": "mcq",
+      "q": "“Achievement” means:",
+      "opts": [
+        "something done successfully with effort",
+        "a failure",
+        "a holiday",
+        "a problem"
+      ],
+      "ans": 0,
+      "exp": "An achievement is something you succeed in doing, usually after hard work."
+    },
+    {
+      "type": "mcq",
+      "q": "Choose the correct passive: “Scientists made an important discovery.”",
+      "opts": [
+        "An important discovery was made by scientists.",
+        "An important discovery made scientists.",
+        "Scientists were made an important discovery.",
+        "An important discovery is make by scientists."
+      ],
+      "ans": 0,
+      "exp": "Past passive = was/were + past participle: was made."
+    },
+    {
+      "type": "mcq",
+      "q": "Which word describes old customs passed down over many years?",
+      "opts": [
+        "traditions",
+        "inventions",
+        "gadgets",
+        "headlines"
+      ],
+      "ans": 0,
+      "exp": "Traditions are customs and beliefs passed from one generation to the next."
+    },
+    {
+      "type": "mcq",
+      "q": "Choose the correct reported speech: He said, “I am tired.”",
+      "opts": [
+        "He said that he was tired.",
+        "He said that I am tired.",
+        "He said he is tire.",
+        "He says that he were tired."
+      ],
+      "ans": 0,
+      "exp": "In reported speech the tense moves back: am → was, and I → he."
+    },
+    {
+      "type": "mcq",
+      "q": "Choose the correct comparative: “Life in the city is ___ than life in the village.”",
+      "opts": [
+        "busier",
+        "more busy",
+        "busiest",
+        "the busier"
+      ],
+      "ans": 0,
+      "exp": "Two-syllable adjectives ending in -y take -ier: busy → busier."
     }
   ]
 }

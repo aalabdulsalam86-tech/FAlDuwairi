@@ -156,7 +156,7 @@
         "A letter"
       ],
       "ans": 1,
-      "exp": "Correct answer: A describing word"
+      "exp": "An adjective describes a noun, e.g. a “tall” building."
     },
     {
       "type": "mcq",
@@ -168,7 +168,7 @@
         "A verb"
       ],
       "ans": 1,
-      "exp": "Correct answer: A word that describes a verb"
+      "exp": "An adverb describes a verb (how, when or where something happens), e.g. She runs “quickly”."
     },
     {
       "type": "mcq",
@@ -216,7 +216,7 @@
         "A letter"
       ],
       "ans": 1,
-      "exp": "Correct answer: The doer of the action"
+      "exp": "The subject is the person or thing that does the action, e.g. “Ali” plays football."
     },
     {
       "type": "mcq",
@@ -228,7 +228,7 @@
         "A letter"
       ],
       "ans": 1,
-      "exp": "Correct answer: The receiver of the action"
+      "exp": "The object is the person or thing that receives the action, e.g. Ali plays “football”."
     },
     {
       "type": "mcq",

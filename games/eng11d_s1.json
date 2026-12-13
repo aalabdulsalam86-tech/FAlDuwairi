@@ -12,7 +12,7 @@
         "الأمر"
       ],
       "ans": 1,
-      "exp": "Correct answer: العادات"
+      "exp": "نستخدم المضارع البسيط Present Simple للعادات والحقائق الثابتة، مثل: I go to school every day."
     },
     {
       "type": "mcq",
@@ -24,7 +24,7 @@
         "الأمر"
       ],
       "ans": 1,
-      "exp": "Correct answer: الماضي"
+      "exp": "نستخدم الماضي البسيط Past Simple لحدث وقع وانتهى في الماضي، مثل: I visited Failaka last year."
     },
     {
       "type": "mcq",
@@ -36,7 +36,7 @@
         "العادة"
       ],
       "ans": 2,
-      "exp": "Correct answer: المستقبل"
+      "exp": "نستخدم will للحديث عن المستقبل، مثل: I will travel tomorrow."
     },
     {
       "type": "mcq",
@@ -84,7 +84,7 @@
         "الضرب"
       ],
       "ans": 1,
-      "exp": "Correct answer: الوصف"
+      "exp": "الفعل to be (am, is, are) يُستخدم لوصف الأشخاص والأشياء وحالاتهم، مثل: She is kind."
     },
     {
       "type": "mcq",
@@ -120,7 +120,7 @@
         "حرف"
       ],
       "ans": 1,
-      "exp": "Correct answer: جمع"
+      "exp": "plural تعني الجمع، وغالباً نضيف s للاسم: book → books."
     },
     {
       "type": "mcq",
@@ -132,7 +132,7 @@
         "ظرف"
       ],
       "ans": 1,
-      "exp": "Correct answer: اسم"
+      "exp": "noun هو الاسم: اسم شخص أو مكان أو شيء، مثل teacher وKuwait."
     },
     {
       "type": "mcq",
@@ -144,7 +144,7 @@
         "ظرف"
       ],
       "ans": 1,
-      "exp": "Correct answer: فعل"
+      "exp": "verb هو الفعل: كلمة تدل على حدث أو عمل، مثل write وplay."
     },
     {
       "type": "mcq",
@@ -156,7 +156,7 @@
         "حرف"
       ],
       "ans": 1,
-      "exp": "Correct answer: صفة"
+      "exp": "adjective هي الصفة: تصف الاسم، مثل a “big” house."
     },
     {
       "type": "mcq",
@@ -168,7 +168,7 @@
         "فعل"
       ],
       "ans": 1,
-      "exp": "Correct answer: حال"
+      "exp": "adverb يصف الفعل ويقابل الحال في العربية، مثل He speaks “slowly”."
     },
     {
       "type": "mcq",
@@ -196,15 +196,15 @@
     },
     {
       "type": "mcq",
-      "q": "sentence تتكون من:",
+      "q": "الجملة sentence في الإنجليزية تتكون على الأقل من:",
       "opts": [
         "كلمة",
         "جملة",
         "فعل وفاعل",
         "حرف"
       ],
-      "ans": 1,
-      "exp": "Correct answer: جملة"
+      "ans": 2,
+      "exp": "الجملة في الإنجليزية تحتاج على الأقل فاعلاً وفعلاً، مثل: Ali (فاعل) runs (فعل)."
     },
     {
       "type": "mcq",
@@ -216,7 +216,7 @@
         "الحرف"
       ],
       "ans": 1,
-      "exp": "Correct answer: الفاعل"
+      "exp": "subject هو الفاعل: من يقوم بالفعل، مثل “Sara” reads."
     },
     {
       "type": "mcq",
@@ -228,7 +228,7 @@
         "الحرف"
       ],
       "ans": 1,
-      "exp": "Correct answer: المفعول"
+      "exp": "object هو المفعول به: من يقع عليه الفعل، مثل Sara reads “a book”."
     },
     {
       "type": "mcq",
@@ -240,7 +240,7 @@
         "أسماء"
       ],
       "ans": 1,
-      "exp": "Correct answer: علامات الترقيم"
+      "exp": "punctuation علامات الترقيم مثل النقطة (.) والفاصلة (,) وعلامة الاستفهام (?)."
     }
   ]
 }

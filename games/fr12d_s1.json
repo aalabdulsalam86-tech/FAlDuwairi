@@ -4,7 +4,7 @@
   "questions": [
     {
       "type": "mcq",
-      "q": "Que signifie \"Bonjour\" ?؟",
+      "q": "Que signifie « Bonjour » ?",
       "opts": [
         "مساء الخير",
         "صباح الخير",
@@ -12,7 +12,7 @@
         "شكراً"
       ],
       "ans": 1,
-      "exp": "Correct answer: صباح الخير"
+      "exp": "Bonjour تحية تُقال صباحاً ونهاراً، وتعني «صباح الخير»."
     },
     {
       "type": "mcq",

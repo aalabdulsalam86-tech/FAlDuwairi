@@ -12,7 +12,7 @@
         "العادة"
       ],
       "ans": 1,
-      "exp": "Correct answer: حدث الآن"
+      "exp": "Present Continuous لحدث يحدث الآن: am/is/are + verb-ing، مثل I am studying now."
     },
     {
       "type": "mcq",
@@ -36,7 +36,7 @@
         "الأمر"
       ],
       "ans": 0,
-      "exp": "Correct answer: حدث مستمر في الماضي"
+      "exp": "Past Continuous لحدث كان مستمراً في وقت معيّن في الماضي: was/were + verb-ing."
     },
     {
       "type": "mcq",
@@ -60,7 +60,7 @@
         "big"
       ],
       "ans": 0,
-      "exp": "Correct answer: can"
+      "exp": "can من الأفعال الناقصة modal verbs، وتدل على القدرة، مثل I can swim."
     },
     {
       "type": "mcq",
@@ -108,7 +108,7 @@
         "حذف"
       ],
       "ans": 0,
-      "exp": "Correct answer: مقارنة"
+      "exp": "comparative صيغة المقارنة بين شيئين، مثل taller than."
     },
     {
       "type": "mcq",
@@ -120,7 +120,7 @@
         "طرح"
       ],
       "ans": 1,
-      "exp": "Correct answer: أعلى درجة"
+      "exp": "superlative صيغة التفضيل لأعلى درجة، مثل the tallest."
     },
     {
       "type": "mcq",
@@ -156,7 +156,7 @@
         "big"
       ],
       "ans": 0,
-      "exp": "Correct answer: in"
+      "exp": "in حرف جر preposition يدل على المكان أو الزمن، مثل in the room وin May."
     },
     {
       "type": "mcq",
@@ -192,7 +192,7 @@
         "طرح"
       ],
       "ans": 0,
-      "exp": "Correct answer: ربط"
+      "exp": "conjunction أداة ربط تصل الكلمات أو الجمل، مثل and وbut وbecause."
     },
     {
       "type": "mcq",
@@ -228,7 +228,7 @@
         "رسم"
       ],
       "ans": 1,
-      "exp": "Correct answer: قراءة"
+      "exp": "reading تعني مهارة القراءة."
     },
     {
       "type": "mcq",
@@ -240,7 +240,7 @@
         "رسم"
       ],
       "ans": 1,
-      "exp": "Correct answer: كتابة"
+      "exp": "writing تعني مهارة الكتابة."
     }
   ]
 }
