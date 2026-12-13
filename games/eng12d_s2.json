@@ -24,7 +24,7 @@
         "none"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"present\""
+      "exp": "'Are' is a present form of 'be'. 'Are' plus a verb with -ing makes the present continuous, an action happening now."
     },
     {
       "type": "mcq",
@@ -36,7 +36,7 @@
         "had"
       ],
       "ans": 0,
-      "exp": "The correct answer is: \"will\""
+      "exp": "We make the future simple with 'will' plus the base verb, as in 'I will travel next week.' The other words are past forms."
     },
     {
       "type": "mcq",
@@ -48,7 +48,7 @@
         "none"
       ],
       "ans": 2,
-      "exp": "The correct answer is: \"future\""
+      "exp": "'Will' plus the base verb talks about a time after now, so the sentence is in the future tense."
     },
     {
       "type": "mcq",
@@ -60,7 +60,7 @@
         "none"
       ],
       "ans": 2,
-      "exp": "The correct answer is: \"past\""
+      "exp": "'Went' is the irregular past form of 'go', so the sentence talks about a finished action in the past."
     },
     {
       "type": "mcq",
@@ -72,7 +72,7 @@
         "none"
       ],
       "ans": 0,
-      "exp": "The correct answer is: \"present perfect\""
+      "exp": "'Have' or 'has' plus the past participle makes the present perfect. 'Eaten' is the past participle of 'eat'."
     },
     {
       "type": "mcq",
@@ -84,7 +84,7 @@
         "none"
       ],
       "ans": 0,
-      "exp": "The correct answer is: \"present continuous\""
+      "exp": "'Is' plus a verb with -ing makes the present continuous. It shows an action happening now."
     },
     {
       "type": "mcq",
@@ -96,7 +96,7 @@
         "none"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"past continuous\""
+      "exp": "'Was' or 'were' plus a verb with -ing makes the past continuous. It shows an action in progress in the past."
     },
     {
       "type": "mcq",
@@ -108,7 +108,7 @@
         "none"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"question\""
+      "exp": "The sentence starts with the helping verb 'do' and ends with a question mark, so it asks for an answer."
     },
     {
       "type": "mcq",
@@ -120,7 +120,7 @@
         "none"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"command\""
+      "exp": "The sentence starts with the base verb and has no subject. This is the imperative form, used to tell someone to do something."
     },
     {
       "type": "mcq",
@@ -132,7 +132,7 @@
         "choice"
       ],
       "ans": 0,
-      "exp": "The correct answer is: \"reason\""
+      "exp": "'Because' introduces the cause of something, as in 'I stayed home because I was ill.'"
     },
     {
       "type": "mcq",
@@ -144,7 +144,7 @@
         "choice"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"contrast\""
+      "exp": "'But' joins two different or opposite ideas, as in 'The test was hard, but I passed.'"
     },
     {
       "type": "mcq",
@@ -156,7 +156,7 @@
         "choice"
       ],
       "ans": 2,
-      "exp": "The correct answer is: \"addition\""
+      "exp": "'And' adds one idea or thing to another, as in 'I bought a pen and a book.'"
     },
     {
       "type": "mcq",
@@ -168,7 +168,7 @@
         "choice"
       ],
       "ans": 3,
-      "exp": "The correct answer is: \"choice\""
+      "exp": "'Or' shows there are two or more possibilities to pick from, as in 'Do you want tea or coffee?'"
     },
     {
       "type": "mcq",
@@ -180,7 +180,7 @@
         "قليل جداً"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"جداً\""
+      "exp": "'Very' comes before an adjective or adverb to make it stronger, as in 'very hot'."
     },
     {
       "type": "mcq",
@@ -192,7 +192,7 @@
         "متعب"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"سعيد\""
+      "exp": "'Happy' is an adjective for a good feeling of joy. Its opposite is 'sad'."
     },
     {
       "type": "mcq",
@@ -204,7 +204,7 @@
         "متعب"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"حزين\""
+      "exp": "'Sad' is an adjective for the feeling of being unhappy. Its opposite is 'happy'."
     },
     {
       "type": "mcq",
@@ -216,7 +216,7 @@
         "متعب"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"غاضب\""
+      "exp": "'Angry' is an adjective for the strong feeling you have when something is unfair or annoys you."
     },
     {
       "type": "mcq",
@@ -228,7 +228,7 @@
         "غاضب"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"متعب\""
+      "exp": "'Tired' is an adjective for the feeling that you need rest or sleep, for example after hard work."
     },
     {
       "type": "mcq",
@@ -240,7 +240,7 @@
         "مهندس"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"معلم\""
+      "exp": "A teacher is a person whose job is to teach students in a school. The word comes from the verb 'teach'."
     },
     {
       "type": "mcq",
@@ -252,7 +252,7 @@
         "طالب"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"طبيب\""
+      "exp": "A doctor is a person whose job is to treat sick people, usually in a hospital or clinic."
     },
     {
       "type": "mcq",
@@ -264,7 +264,7 @@
         "طالب"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"مهندس\""
+      "exp": "An engineer is a person whose job is to design or build things like machines, roads and buildings."
     },
     {
       "type": "mcq",
@@ -276,7 +276,7 @@
         "مهندس"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"طالب\""
+      "exp": "A student is a person who studies at a school or university. The word comes from the verb 'study'."
     },
     {
       "type": "mcq",
@@ -288,7 +288,7 @@
         "شارع"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"مدرسة\""
+      "exp": "A school is the place where students go to learn and teachers work."
     },
     {
       "type": "mcq",
@@ -300,7 +300,7 @@
         "شارع"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"بيت\""
+      "exp": "A house is a building where a person or a family lives."
     }
   ]
 }

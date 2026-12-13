@@ -946,7 +946,7 @@
         "If < 100"
       ],
       "ans": 1,
-      "exp": "Case Is < 100.",
+      "exp": "في Select Case تُستخدم الكلمة Is مع معاملات المقارنة، فنكتب Case Is < 100، أما كتابة Case < 100 مباشرة فليست الصيغة الصحيحة في Visual Basic.",
       "week": 9
     },
     {
@@ -1031,7 +1031,7 @@
         "Format ← Align"
       ],
       "ans": 1,
-      "exp": "Build ← Build ProjectName.",
+      "exp": "أمر Build يترجم المشروع وينتج ملفًا تنفيذيًا بامتداد exe يعمل خارج بيئة Visual Basic، أما Save All فيحفظ ملفات المشروع فقط.",
       "week": 10
     },
     {
