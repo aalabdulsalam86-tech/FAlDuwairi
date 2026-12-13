@@ -152,7 +152,16 @@ const SCHOOLS = [
   { id: "g-maria-alqibtiya", name: "ثانوية ماريا القبطية", g: "g" },
   { id: "g-mishref", name: "ثانوية مشرف", g: "g" }
 ];
-const schoolName = (id) => { const x = SCHOOLS.find(s => s.id === id); return x ? x.name + (x.g === "b" ? " للبنين" : " للبنات") : ""; };
+// A school that is not in the list is stored as "other:<name typed by the teacher>".
+const schoolName = (id) => { if (String(id || "").startsWith("other:")) return id.slice(6) + " (مدرسة أخرى)"; const x = SCHOOLS.find(s => s.id === id); return x ? x.name + (x.g === "b" ? " للبنين" : " للبنات") : ""; };
+// Returns the value to store ("" = none), or null when the choice is not acceptable.
+function readSchool(id, other) {
+  id = String(id || "");
+  if (!id) return "";
+  if (id.startsWith("other:")) { other = id.slice(6); id = "other"; }
+  if (id === "other") { const n = String(other || "").replace(/[<>]/g, "").replace(/\s+/g, " ").trim(); return n.length >= 3 && n.length <= 80 ? "other:" + n : null; }
+  return SCHOOLS.some(x => x.id === id) ? id : null;
+}
 
 // ---------- admin approval of new teachers ----------
 // teachers.approved: 0 = بانتظار اعتماد الإدارة · 1 = معتمد · -1 = مرفوض. Accounts that existed before this feature stay approved.
@@ -167,6 +176,18 @@ async function ensureCols(env) {
     try { await env.DB.prepare("ALTER TABLE teachers ADD COLUMN approved INTEGER NOT NULL DEFAULT 1").run(); } catch {}
   }
   COLS_READY = true;
+}
+async function sendAdminNotice(env, row) {    // tells the admin (ADMIN_EMAIL) that a teacher confirmed their email and waits for approval; best effort
+  if (!env.RESEND_API_KEY || !env.MAIL_FROM || !env.ADMIN_EMAIL) return;
+  const c = (v) => String(v || "").replace(/[<>&]/g, "");
+  const sc = schoolName(row.school) || "لم تُحدَّد";
+  try {
+    await fetch("https://api.resend.com/emails", { method: "POST",
+      headers: { Authorization: "Bearer " + env.RESEND_API_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: env.MAIL_FROM, to: [env.ADMIN_EMAIL], subject: "معلم جديد بانتظار الاعتماد: " + c(row.name),
+        html: `<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;font-size:15px;color:#111"><p>سجّل معلم جديد في <b>بوابة المعلمين — مدرستي</b> وأكّد بريده، وهو بانتظار اعتمادك:</p><p>الاسم: <b>${c(row.name)}</b><br>المدرسة: ${c(sc)}<br>القسم: ${c(row.department)}<br>البريد: <span dir="ltr">${c(row.email)}</span></p><p>للاعتماد أو الرفض: ادخل بوابة المعلمين بحساب المدير ثم افتح «المعلمون المسجّلون».</p></div>`,
+        text: `معلم جديد بانتظار الاعتماد في بوابة المعلمين: ${c(row.name)} — ${c(sc)} — ${c(row.department)} — ${c(row.email)}` }) });
+  } catch {}
 }
 async function sendApprovedMail(env, row) {   // best effort: approval still stands if the email fails
   if (!env.RESEND_API_KEY || !env.MAIL_FROM) return;
@@ -240,8 +261,8 @@ export default {
         if (!isMoeEmail(email)) return json({ error: "البريد يجب أن يكون بريد وزارة التربية الرسمي (…@moe.edu.kw)" }, 400, cors);
         if (!password || password.length < 6) return json({ error: "كلمة المرور يجب ألا تقل عن 6 أحرف" }, 400, cors);
         if (!name || !department) return json({ error: "اسم المعلم والقسم مطلوبان" }, 400, cors);
-        const school = String(body.school || "");
-        if (school && !SCHOOLS.some(x => x.id === school)) return json({ error: "اختر مدرستك من القائمة" }, 400, cors);
+        const school = readSchool(body.school, body.school_other);
+        if (school === null) return json({ error: body.school === "other" ? "اكتب اسم مدرستك (3 أحرف على الأقل)" : "اختر مدرستك من القائمة" }, 400, cors);
         // classes are chosen after the email is confirmed; any sent now must be school classes and the teacher on the staff list
         if (classes.length) {
           const valid = await schoolCodes(env);
@@ -278,7 +299,7 @@ export default {
         }
         await env.DB.prepare("UPDATE teachers SET verified=1,verify_hash=NULL,verify_exp=NULL,verify_tries=0 WHERE id=?").bind(row.id).run();
         if (!row.active) return json({ error: "تم التفعيل، لكن الحساب موقوف — تواصل مع المدير" }, 403, cors);
-        if (row.approved === 0) return json({ awaiting: true, message: AWAIT_MSG }, 200, cors);   // email confirmed; the admin must approve before the first sign-in
+        if (row.approved === 0) { await sendAdminNotice(env, row); return json({ awaiting: true, message: AWAIT_MSG }, 200, cors); }   // email confirmed; the admin must approve before the first sign-in
         if (row.approved === -1) return json({ error: REJECT_MSG }, 403, cors);
         const token = await makeToken(env, { role: "teacher", id: row.id, email });
         return json({ token, user: await userOut(env, row) }, 200, cors);
@@ -496,7 +517,7 @@ export default {
         if (body.active !== undefined) { sets.push("active=?"); args.push(body.active ? 1 : 0); }
         if (body.verified !== undefined) { sets.push("verified=?"); args.push(body.verified ? 1 : 0); }
         if (body.approved !== undefined) { const a = Number(body.approved); if (![1, 0, -1].includes(a)) return json({ error: "قيمة اعتماد غير صحيحة" }, 400, cors); sets.push("approved=?"); args.push(a); }
-        if (body.school !== undefined) { const sc = String(body.school || ""); if (sc && !SCHOOLS.some(x => x.id === sc)) return json({ error: "مدرسة غير موجودة في القائمة" }, 400, cors); sets.push("school=?"); args.push(sc || null); }
+        if (body.school !== undefined) { const sc = readSchool(body.school, body.school_other); if (sc === null) return json({ error: "اختر مدرسة من القائمة أو اكتب اسم المدرسة الأخرى" }, 400, cors); sets.push("school=?"); args.push(sc || null); }
         if (body.password) { const { hash, salt } = await hashPassword(String(body.password)); sets.push("pass_hash=?", "salt=?"); args.push(hash, salt); }
         if (!sets.length) return json({ error: "لا تغييرات" }, 400, cors);
         const before = await env.DB.prepare("SELECT email,name,approved FROM teachers WHERE id=?").bind(id).first();
