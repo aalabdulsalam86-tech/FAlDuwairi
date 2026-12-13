@@ -50,7 +50,8 @@ const FN = [
 function escH(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function ltrRun(p) {
   const m = p.match(/^([\s:;,.،]*(?:[=≈]\s*)?)([\s\S]*?)([\s:;,.،]*)$/), core = m[2];
-  const ok = core.length >= 2 && /[A-Za-z0-9]/.test(core) &&
+  const ok = /^[<>=!≤≥≠≈+\-−×÷*\/%^|&]+$/.test(core) ||   // bare operators such as > or >= would be mirrored in Arabic text
+    core.length >= 2 && /[A-Za-z0-9]/.test(core) &&
     (/[A-Za-z]/.test(core) || /[=|<>+−×÷^∫√%]/.test(core) || /^[−-]\d/.test(core) || /[({][^(){}]*\d[^(){}]*[,;][^(){}]*\d[^(){}]*[)}]/.test(core));
   return ok ? escH(m[1]) + '<bdi dir="ltr">' + escH(core) + "</bdi>" + escH(m[3]) : escH(p);
 }
