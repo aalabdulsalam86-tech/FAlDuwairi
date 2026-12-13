@@ -72,15 +72,15 @@ function renderList() {
   } else {
     hero.innerHTML = `
       <div class="hero-tag">حصة اليوم</div>
-      <h1 class="hero-title">${L.length ? "لم تُحدَّد حصة لليوم" : "لم تُضف حصص هذا الفصل بعد"}</h1>
-      <p class="hero-sub">${L.length ? "اختر حصة من القائمة واضغط «تعيين كحصة اليوم»، أو أضف تاريخها في ملف الحصص." : "سيظهر المحتوى هنا بعد إضافة الدروس من الكتاب المدرسي وخطة التدريس إلى ملف <code>" + esc(CFG.jsonFile || "") + "</code>."}</p>`;
+      <h1 class="hero-title">${L.length ? "لم تُحدَّد حصة لليوم" : "حصص هذه المادة قادمة قريباً"}</h1>
+      <p class="hero-sub">${L.length ? "اختر حصة من القائمة لتبدأ." : "نعمل على إضافة حصص هذا الفصل من الكتاب المدرسي. إلى ذلك الحين، راجع دروسك بلعبة المراجعة."}</p>${!L.length && CFG.gameFile ? `<a class="start-btn" href="../games/${esc(CFG.gameFile)}">🎮 ابدأ لعبة المراجعة</a>` : ""}`;
     hero.classList.add("empty");
   }
 
   const list = $("list");
   list.innerHTML = "";
   if (!L.length) {
-    list.innerHTML = `<div class="empty-list"><span>📂</span><h3>قائمة الحصص فارغة</h3><p>كل حصة تُضاف كعنصر في مصفوفة <code>lessons</code> داخل ملف JSON — انظر <code>_template.json</code> للصيغة.</p></div>`;
+    list.innerHTML = `<div class="empty-list"><span>📂</span><h3>لا توجد حصص بعد</h3><p>ستظهر حصص الفصل الدراسي هنا فور إضافتها.</p></div>`;
   } else {
     L.forEach((l, i) => {
       const st = lessonStatus(l, today);
