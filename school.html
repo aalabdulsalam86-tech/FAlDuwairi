@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><script src="assets/theme.js?v=20261215"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><script src="assets/theme.js?v=20261216"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>بوابة المعلمين | مدرستي</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#14254A">
@@ -142,26 +142,27 @@ td.why{font-size:13px;color:var(--mut);min-width:340px;white-space:normal;line-h
     <div class="tabs"><button class="tab on" id="t-login" onclick="authTab('login')">🔐 تسجيل الدخول</button><button class="tab" id="t-reg" onclick="authTab('reg')">📝 تسجيل معلم جديد</button></div>
     <div id="auth-msg"></div>
     <form id="f-login" onsubmit="login(event)">
-      <div class="f"><label>البريد الرسمي أو اسم المستخدم</label><input id="l-user" dir="ltr" placeholder="txxxxxxxxxxxx@moe.edu.kw" required autocomplete="username"></div>
-      <div class="f"><label>كلمة المرور</label><input id="l-pass" type="password" required autocomplete="current-password"></div>
+      <div class="f"><label for="l-user">البريد الرسمي أو اسم المستخدم</label><input id="l-user" dir="ltr" placeholder="txxxxxxxxxxxx@moe.edu.kw" required autocomplete="username"></div>
+      <div class="f"><label for="l-pass">كلمة المرور</label><input id="l-pass" type="password" required autocomplete="current-password"></div>
       <button class="btn" style="width:100%">دخول</button>
     </form>
     <form id="f-reg" class="hidden" onsubmit="register(event)">
-      <div class="f"><label>اسم المعلم</label><input id="r-name" required placeholder="الاسم الثلاثي"></div>
-      <div class="f"><label>القسم</label><input id="r-dept" required placeholder="مثال: قسم الحاسوب"></div>
+      <div class="f"><label for="r-name">اسم المعلم</label><input id="r-name" required placeholder="الاسم الثلاثي"></div>
+      <div class="f"><label for="r-dept">القسم</label><input id="r-dept" required placeholder="مثال: قسم الحاسوب"></div>
       <div class="f"><label for="r-school">المدرسة (منطقة حولي التعليمية)</label><select id="r-school" required onchange="schoolOther('r')"><option value="">اختر مدرستك…</option></select></div>
       <div class="f hidden" id="r-other-f"><label for="r-other">اسم المدرسة</label><input id="r-other" maxlength="80" placeholder="اكتب اسم مدرستك كاملاً"></div>
-      <div class="f"><label>بريد وزارة التربية الرسمي</label><input id="r-email" dir="ltr" required placeholder="txxxxxxxxxxxx@moe.edu.kw" autocomplete="username"></div>
-      <div class="f"><label>كلمة المرور (6 أحرف فأكثر)</label><input id="r-pass" type="password" required minlength="6" autocomplete="new-password"></div>
+      <div class="f"><label for="r-email">بريد وزارة التربية الرسمي</label><input id="r-email" dir="ltr" required placeholder="txxxxxxxxxxxx@moe.edu.kw" autocomplete="username"></div>
+      <div class="f"><label for="r-pass">كلمة المرور (6 أحرف فأكثر)</label><input id="r-pass" type="password" required minlength="6" autocomplete="new-password"></div>
       <button class="btn gold" style="width:100%">إنشاء الحساب</button>
       <p class="small mt">سيصلك رمز تفعيل على بريد الوزارة. بعد إدخال الرمز يكتمل تسجيلك ويبقى الحساب بانتظار اعتماد إدارة المدرسة، ثم تستطيع الدخول. بعد الاعتماد:</p>
       <p class="small">• معلمو المدرسة يختارون الشعب التي يدرّسونها من قائمة شعب المدرسة.</p>
+      <p class="small">• كيف نتعامل مع بيانات المعلمين والطلاب: <a href="privacy.html">الخصوصية وحماية البيانات</a>.</p>
       <p class="small">• المعلمون من مدارس أخرى يضيفون شعبهم بأنفسهم: رفع ملف (PDF أو Excel أو CSV أو نص) أو كتابة الأسماء يدوياً، ويمكن استخدام أسماء مستعارة.</p>
     </form>
     <form id="f-verify" class="hidden" onsubmit="verifyCode(event)">
       <h3 style="margin-bottom:6px">📧 تفعيل الحساب</h3>
       <p class="small" style="margin-bottom:12px">أرسلنا رمزاً من 6 أرقام إلى <b dir="ltr" id="v-email"></b> — تحقق من البريد الوارد ومجلد البريد غير الهام (Junk).</p>
-      <div class="f"><label>رمز التفعيل</label><input id="v-code" dir="ltr" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required autocomplete="one-time-code" placeholder="••••••" style="text-align:center;font-size:24px;letter-spacing:8px"></div>
+      <div class="f"><label for="v-code">رمز التفعيل</label><input id="v-code" dir="ltr" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required autocomplete="one-time-code" placeholder="••••••" style="text-align:center;font-size:24px;letter-spacing:8px"></div>
       <button class="btn gold" style="width:100%">تأكيد الرمز</button>
       <div class="bar" style="justify-content:space-between"><button type="button" class="btn ghost sm" onclick="resendCode()">🔁 إرسال رمز جديد</button><button type="button" class="btn ghost sm" onclick="authTab('login')">رجوع</button></div>
     </form>
@@ -791,7 +792,7 @@ async function renderTeachers() {
 async function editTeacher(t) {
   if (!SCHOOLS) { try { SCHOOLS = (await api("/schools")).schools; } catch { SCHOOLS = []; } }
   const sc = String(t.school || ""), other = sc.startsWith("other:") ? sc.slice(6) : "";
-  modal(`<h3>✏️ ${esc(t.name)}</h3><div class="f"><label>الاسم</label><input id="et-name" value="${esc(t.name)}"></div><div class="f"><label>القسم</label><input id="et-dept" value="${esc(t.department)}"></div><div class="f"><label for="et-school">المدرسة</label><select id="et-school" onchange="schoolOther('et')"><option value="">لم تُحدَّد</option>${schoolOptions(sc)}</select></div><div class="f ${other ? "" : "hidden"}" id="et-other-f"><label for="et-other">اسم المدرسة</label><input id="et-other" maxlength="80" value="${esc(other)}"></div><div class="f"><label>كلمة مرور جديدة (اختياري)</label><input id="et-pass" type="password" placeholder="اتركه فارغاً لعدم التغيير"></div><div class="f"><label>الشعب</label><div class="cls-grid" id="et-classes"></div></div><div class="bar"><button class="btn" onclick="saveTeacher(${t.id})">حفظ</button><button class="btn ghost" onclick="closeModal()">إلغاء</button></div>`);
+  modal(`<h3>✏️ ${esc(t.name)}</h3><div class="f"><label for="et-name">الاسم</label><input id="et-name" value="${esc(t.name)}"></div><div class="f"><label for="et-dept">القسم</label><input id="et-dept" value="${esc(t.department)}"></div><div class="f"><label for="et-school">المدرسة</label><select id="et-school" onchange="schoolOther('et')"><option value="">لم تُحدَّد</option>${schoolOptions(sc)}</select></div><div class="f ${other ? "" : "hidden"}" id="et-other-f"><label for="et-other">اسم المدرسة</label><input id="et-other" maxlength="80" value="${esc(other)}"></div><div class="f"><label for="et-pass">كلمة مرور جديدة (اختياري)</label><input id="et-pass" type="password" placeholder="اتركه فارغاً لعدم التغيير"></div><div class="f"><label>الشعب</label><div class="cls-grid" id="et-classes"></div></div><div class="bar"><button class="btn" onclick="saveTeacher(${t.id})">حفظ</button><button class="btn ghost" onclick="closeModal()">إلغاء</button></div>`);
   classCheckboxes($("et-classes"), t.classes);
 }
 async function saveTeacher(id) { const classes = [...$("et-classes").querySelectorAll("input:checked")].map(i => i.value); const b = { name: $("et-name").value, department: $("et-dept").value, classes, school: $("et-school").value, school_other: $("et-other").value }; if ($("et-pass").value) b.password = $("et-pass").value; try { await api("/admin/teachers/" + id, { method: "PATCH", body: b }); } catch (err) { alert(err.message); return; } closeModal(); renderTeachers(); }

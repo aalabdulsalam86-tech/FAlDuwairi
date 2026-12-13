@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-type="software">
 <head>
   <!-- sites.google.com -->
-<meta charset="UTF-8"><script src="assets/theme.js?v=20261215"></script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="UTF-8"><script src="assets/theme.js?v=20261216"></script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>المساعد الذكي | مدرستي</title>
 <meta name="description" content="مساعد المراجعة: يساعد طلاب المرحلة الثانوية على مذاكرة دروس كل مادة ومراجعتها للاختبارات، ويساعد المعلمين في محتوى المقررات.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261215">
+<link rel="stylesheet" href="assets/site.css?v=20261216">
 <style>
 :root{--bg:var(--g-main);--card:var(--g-raise);--txt:var(--ink);--mut:var(--muted);--brd:var(--line);--cyan:var(--action);--red:#ef4444}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -25,13 +25,13 @@ a{color:var(--cyan)}
 .chatwrap{flex:1;display:flex;flex-direction:column;max-width:900px;width:100%;margin:0 auto;padding:18px 20px 16px;min-height:0}
 .chat{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:6px 4px 10px;scroll-behavior:smooth}
 .chat::-webkit-scrollbar{width:6px}.chat::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:3px}
-.msg{display:flex;gap:10px;max-width:86%;animation:fd .25s ease}
+.msg{display:flex;gap:10px;max-width:86%;min-width:0;animation:fd .25s ease}
 @keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .msg.user{align-self:flex-start;flex-direction:row-reverse}
 .msg.bot{align-self:flex-end}
 .av{width:34px;height:34px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:17px;background:rgba(255,255,255,.06);border:1px solid var(--brd)}
 .bot .av{background:var(--action-soft);border-color:rgba(34,211,238,.3)}
-.bub{background:var(--card);border:1px solid var(--brd);border-radius:16px;padding:12px 16px;font-size:16px;line-height:1.85;overflow-wrap:anywhere}
+.bub{min-width:0;max-width:100%;background:var(--card);border:1px solid var(--brd);border-radius:16px;padding:12px 16px;font-size:16px;line-height:1.85;overflow-wrap:anywhere}
 .user .bub{background:var(--action-soft);border-color:rgba(34,211,238,.28);border-top-left-radius:4px}
 .bot .bub{border-top-right-radius:4px}
 .bub p{margin-bottom:8px}.bub p:last-child{margin-bottom:0}
@@ -39,7 +39,7 @@ a{color:var(--cyan)}
 .bub li{margin-bottom:3px}
 .bub b{color:var(--ink);font-weight:700}
 .bub code{font-family:ui-monospace,Menlo,monospace;background:rgba(255,255,255,.08);border-radius:5px;padding:1px 6px;font-size:.9em;direction:ltr;unicode-bidi:embed}
-.bub pre{background:#0b1220;border:1px solid var(--brd);border-radius:10px;padding:12px 14px;margin:8px 0;overflow-x:auto;direction:ltr;text-align:left}
+.bub pre{max-width:100%;background:#0b1220;border:1px solid var(--brd);border-radius:10px;padding:12px 14px;margin:8px 0;overflow-x:auto;direction:ltr;text-align:left}
 .bub pre code{background:none;padding:0;font-size:14px;line-height:1.6;color:#c7f0ff}
 .bub.err{border-color:rgba(239,68,68,.5);color:#fca5a5}
 .ref{margin:10px 0 2px;background:var(--g-alt);border:1px solid var(--line);border-right:2px solid var(--action);border-radius:var(--r-md);padding:10px 14px;font-size:16px;color:var(--ink)}
@@ -99,9 +99,9 @@ textarea::placeholder{color:var(--mut)}
     <textarea id="inp" rows="1" placeholder="اكتب سؤالك هنا… (Enter للإرسال، Shift+Enter لسطر جديد)"></textarea>
     <button class="send" id="send" onclick="send()" title="إرسال" aria-label="إرسال السؤال">➤</button>
   </div>
-  <div class="foot">مساعد للمراجعة والمذاكرة فقط، وقد يخطئ أحياناً: راجع الكتاب المدرسي ومعلمك. لأسئلة أنظمة المدرسة (الغياب وغيره) تواصل مع إدارة مدرستك. لا تكتب أي بيانات شخصية.</div>
+  <div class="foot">مساعد للمراجعة والمذاكرة فقط، وقد يخطئ أحياناً: راجع الكتاب المدرسي ومعلمك. لأسئلة أنظمة المدرسة (الغياب وغيره) تواصل مع إدارة مدرستك. لا تكتب أي بيانات شخصية. <a href="privacy.html">الخصوصية</a></div>
 </main>
-<script src="assets/site.js?v=20261215" defer></script>
+<script src="assets/site.js?v=20261216" defer></script>
 
 <script>
 // ============ CONFIG ============
@@ -131,7 +131,9 @@ function md(src){
   src=src.replace(/```(\w*)\n?([\s\S]*?)```/g,(m,l,c)=>{blocks.push(`<pre><code>${esc(c.replace(/\n$/,""))}</code></pre>`);return `\u0000${blocks.length-1}\u0000`;});
   let h=esc(src)
     .replace(/`([^`\n]+)`/g,"<code>$1</code>")
-    .replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+    .replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")
+    .replace(/\$\$?([^$\n]{1,120})\$\$?/g,'<bdi dir="ltr">$1</bdi>')          // $x = 3$ → left-to-right, without the dollar signs
+    .replace(/(^|[\s(«:،])(\([−\-]?\d+(?:\.\d+)?\s*[,،]\s*[−\-]?\d+(?:\.\d+)?\))/g,'$1<bdi dir="ltr">$2</bdi>');   // coordinates such as (3, 0)
   const lines=h.split("\n"); let out="",list=null;
   const flush=()=>{if(list){out+=`</${list}>`;list=null;}};
   for(let ln of lines){

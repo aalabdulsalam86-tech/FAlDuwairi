@@ -19,9 +19,35 @@ function ar(n) { return String(n).replace(/\d/g, d => AR_DIGITS[d]); }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 // tiny markup: **bold**, `code`, line breaks
 function fmt(s) {
-  return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>").replace(/\n/g, "<br>");
+  return mx(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>").replace(/\n/g, "<br>");
 }
 function shuffle(a) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+/* ---- Arabic pages: keep maths, coordinates and Latin text in their own left-to-right run, so "(3, 0)" never shows as "(0, 3)" ---- */
+function escH(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function ltrRun(p) {
+  const m = p.match(/^(\s*)([\s\S]*?)([\s:;,.]*)$/), core = m[2];
+  const ok = core.length >= 2 && /[A-Za-z0-9]/.test(core) &&
+    (/[A-Za-z]/.test(core) || /[=|<>+−×÷^∫√%]/.test(core) || /^[−-]\d/.test(core) || /[({][^(){}]*\d[^(){}]*[,;][^(){}]*\d[^(){}]*[)}]/.test(core));
+  return ok ? escH(m[1]) + '<bdi dir="ltr">' + escH(core) + "</bdi>" + escH(m[3]) : escH(p);
+}
+function mx(s) {   // escaped HTML with left-to-right runs isolated; ** and ` markers are left alone for fmt()
+  return String(s == null ? "" : s).split(/(\*\*|`|\n)/).map(seg => (seg === "**" || seg === "`" || seg === "\n") ? seg
+    : seg.split(/([^؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]+)/).map((p, i) => i % 2 ? ltrRun(p) : escH(p)).join("")).join("");
+}
+/* options that point at the other options stay where they make sense */
+const OPT_LAST = /^(جميع|كل)\s+ما\s+(سبق|ذ[ُ]?كر)|^لا\s+شيء\s+مما\s+(سبق|ذ[ُ]?كر)|^ليس\s+مما\s+سبق|^all of the above|^none of the above/i;
+const OPT_REFS = /(^|[\s(])[أابجد]\s*و\s*[أابجد]([\s)]|$)|الإجابتان|both a and b/i;
+function shuffleOpts(opts, ans) {   // returns {opts, ans}; "جميع ما سبق" style options are kept last
+  if (opts.some(o => OPT_REFS.test(String(o)))) return { opts: [...opts], ans };
+  const tagged = opts.map((t, i) => ({ t, c: i === ans }));
+  const out = shuffle(tagged.filter(x => !OPT_LAST.test(String(x.t).trim()))).concat(tagged.filter(x => OPT_LAST.test(String(x.t).trim())));
+  return { opts: out.map(x => x.t), ans: out.findIndex(x => x.c) };
+}
+function mixCheck(q) {   // answer choices in a new order each time the lesson is opened (true/false stays as is)
+  if (q.type === "tf" || !Array.isArray(q.opts) || typeof q.ans !== "number") return q;
+  const sh = shuffleOpts(q.opts, q.ans); return Object.assign({}, q, { opts: sh.opts, ans: sh.ans });
+}
+
 function todayISO() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 function fmtDate(iso) {
   if (!iso) return "";
@@ -52,7 +78,9 @@ function lessonStatus(l, today) {
 }
 
 // ---------- LIST SCREEN ----------
+let BOOTED = false;
 function renderList() {
+  if (BOOTED && location.hash.indexOf("#l/") === 0) { curLesson = null; try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
   const today = resolveToday();
   const L = DATA.lessons || [];
   const hero = $("hero");
@@ -105,6 +133,7 @@ function renderList() {
   if (DATA.book) links.push(`<a href="${esc(DATA.book)}" target="_blank">📕 الكتاب المدرسي</a>`);
   if (DATA.plan) links.push(`<a href="${esc(DATA.plan)}" target="_blank">🗂 خطة التدريس</a>`);
   if (CFG.gameFile) links.push(`<a href="../games/${esc(CFG.gameFile)}">🎮 لعبة المراجعة</a>`);
+  links.push(`<a href="../index.html#gs">🏠 الموقع</a>`);
   $("list-links").innerHTML = links.join("");
   showScreen("list");
 }
@@ -118,7 +147,7 @@ function buildStages(l) {
   if (l.warmup && l.warmup.length) S.push({ group: "🔥 التمهيد", kind: "warmup" });
   (l.content || []).forEach((c, i) => S.push({ group: "📖 الشرح", kind: "content", sec: c, idx: i, total: l.content.length }));
   if (l.activity && l.activity.type) S.push({ group: "🧩 النشاط", kind: "activity" });
-  (l.check || []).forEach((q, i) => S.push({ group: "✅ التحقق", kind: "check", q: q, idx: i, total: l.check.length }));
+  (l.check || []).forEach((q, i) => S.push({ group: "✅ التحقق", kind: "check", q: mixCheck(q), idx: i, total: l.check.length }));
   if (l.summary && l.summary.length) S.push({ group: "📝 الملخص", kind: "summary" });
   if (l.homework) S.push({ group: "🏠 الواجب", kind: "homework" });
   if (!S.length) S.push({ group: "📖 الحصة", kind: "blank" });
@@ -136,7 +165,26 @@ function openLesson(id) {
   renderRail();
   renderStage();
   showScreen("lesson");
+  setAddr(true);
 }
+/* the open lesson and slide live in the address (#l/W02A/5), so a refresh or a shared link returns to the same place */
+function setAddr(push) {
+  const h = curLesson ? "#l/" + encodeURIComponent(curLesson.id) + (si ? "/" + si : "") : "";
+  if (location.hash === h) return;
+  try { history[push ? "pushState" : "replaceState"](null, "", h || location.pathname + location.search); } catch (e) {}
+}
+function fromAddr() {
+  const p = location.hash.slice(1).split("/");
+  if (p[0] !== "l" || !p[1]) return false;
+  const id = decodeURIComponent(p[1]);
+  if (!(DATA.lessons || []).some(l => l.id === id)) return false;
+  if (!curLesson || curLesson.id !== id) openLesson(id);
+  const n = Math.max(0, Math.min(STAGES.length - 1, parseInt(p[2] || "0", 10) || 0));
+  if (n !== si) { si = n; renderRail(); renderStage(); }
+  setAddr(false);
+  return true;
+}
+window.addEventListener("popstate", () => { if (!fromAddr()) { curLesson = null; renderList(); } });
 
 function renderRail() {
   const rail = $("rail");
@@ -306,7 +354,7 @@ function go(d) {
   const n = si + d;
   if (n < 0) return;
   if (n >= STAGES.length) { finishLesson(); return; }
-  si = n; renderRail(); renderStage();
+  si = n; renderRail(); renderStage(); setAddr(false);
 }
 function finishLesson() {
   stopTimer();
@@ -352,7 +400,7 @@ function resetTimer() { stopTimer(); T.left = T.total; drawTimer(); }
 // ---------- BOOT ----------
 (async function boot() {
   // the site design uses one navy accent for every subject (CFG.color is kept in the configs but not applied)
-  if (CFG.title) { document.title = CFG.title; $("brand").textContent = CFG.title; }
+  if (CFG.title) { document.title = "حصة تفاعلية: " + CFG.title; $("brand").textContent = CFG.title; }
   try {
     const r = await fetch(CFG.jsonFile);
     if (!r.ok) throw new Error("HTTP " + r.status);
@@ -363,4 +411,6 @@ function resetTimer() { stopTimer(); T.left = T.total; drawTimer(); }
     console.warn("lesson json:", e.message);
   }
   renderList();
+  fromAddr();
+  BOOTED = true;
 })();

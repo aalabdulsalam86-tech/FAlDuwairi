@@ -1,6 +1,6 @@
 {
   "chapter": "🌍 English — Grade 11 Scientific — الفصل الأول",
-  "description": "20 سؤالاً — الحادي عشر علمي",
+  "description": "19 سؤالاً — الحادي عشر علمي",
   "questions": [
     {
       "type": "mcq",
@@ -12,7 +12,7 @@
         "Commands"
       ],
       "ans": 1,
-      "exp": "The correct use is: Habits"
+      "exp": "We use the Present Simple for things we do regularly or that are always true. Example: I go to school every day."
     },
     {
       "type": "mcq",
@@ -24,7 +24,7 @@
         "Commands"
       ],
       "ans": 1,
-      "exp": "The correct use is: The past"
+      "exp": "We use the Past Simple for actions that started and finished in the past. Example: I visited my uncle yesterday."
     },
     {
       "type": "mcq",
@@ -36,7 +36,7 @@
         "Habits"
       ],
       "ans": 2,
-      "exp": "The correct use is: The future"
+      "exp": "We put \"will\" before the verb to talk about things that happen later, after now. Example: I will travel next week."
     },
     {
       "type": "mcq",
@@ -48,7 +48,7 @@
         "playing"
       ],
       "ans": 2,
-      "exp": "The correct answer is: \"played\""
+      "exp": "The word 'yesterday' shows a finished time in the past, so we use the past simple. Regular verbs add -ed: play becomes played."
     },
     {
       "type": "mcq",
@@ -60,7 +60,7 @@
         "playing"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"plays\""
+      "exp": "'Every day' shows a habit, so we use the present simple. With he, she or it, the verb takes -s: she plays."
     },
     {
       "type": "mcq",
@@ -72,7 +72,7 @@
         "was"
       ],
       "ans": 0,
-      "exp": "The correct answer is: \"will\""
+      "exp": "'Tomorrow' is a future time. We make the future with 'will' and the base verb: I will go."
     },
     {
       "type": "mcq",
@@ -84,7 +84,7 @@
         "Multiplication"
       ],
       "ans": 1,
-      "exp": "The correct use is: Description"
+      "exp": "We use am, is and are to describe a person or thing or say what it is. Example: She is tall. They are happy."
     },
     {
       "type": "mcq",
@@ -96,7 +96,7 @@
         "be"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"are\""
+      "exp": "The verb 'be' changes with the subject. With plural subjects like 'they', 'we' and 'you', we use 'are'."
     },
     {
       "type": "mcq",
@@ -108,7 +108,7 @@
         "be"
       ],
       "ans": 2,
-      "exp": "The correct answer is: \"am\""
+      "exp": "The verb 'be' has a special form for 'I'. We always say 'I am', never 'I is' or 'I are'."
     },
     {
       "type": "mcq",
@@ -120,7 +120,7 @@
         "Letter"
       ],
       "ans": 1,
-      "exp": "Meaning: \"More than one\""
+      "exp": "A plural noun shows two or more people or things. We usually add -s or -es: one book, two books."
     },
     {
       "type": "mcq",
@@ -132,7 +132,7 @@
         "An adverb"
       ],
       "ans": 1,
-      "exp": "Definition: A name (person, place, or thing)"
+      "exp": "Nouns are naming words. They tell us who or what we are talking about, for example: Ahmed, Kuwait, book."
     },
     {
       "type": "mcq",
@@ -144,7 +144,7 @@
         "An adverb"
       ],
       "ans": 1,
-      "exp": "Definition: An action word"
+      "exp": "Verbs tell us what someone or something does, for example: run, eat, write. Every sentence needs a verb."
     },
     {
       "type": "mcq",
@@ -180,7 +180,7 @@
         "A verb"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"An adverb\""
+      "exp": "An adverb tells us how an action is done. Many adverbs are made from an adjective plus -ly: quick becomes quickly."
     },
     {
       "type": "mcq",
@@ -192,7 +192,7 @@
         "An adverb"
       ],
       "ans": 1,
-      "exp": "The correct answer is: \"An adjective\""
+      "exp": "An adjective describes a noun. 'Big' tells us about the size of a thing, as in 'a big house'."
     },
     {
       "type": "mcq",
@@ -204,7 +204,7 @@
         "A letter"
       ],
       "ans": 1,
-      "exp": "Definition: A complete group of words"
+      "exp": "One word alone is not a sentence. A sentence has a subject and a verb and gives a complete idea, like: The boy plays football."
     },
     {
       "type": "mcq",
@@ -229,18 +229,6 @@
       ],
       "ans": 1,
       "exp": "The object is the person or thing that receives the action, e.g. Ali plays “football”."
-    },
-    {
-      "type": "mcq",
-      "q": "Punctuation means:",
-      "opts": [
-        "Grammar rules",
-        "Punctuation marks",
-        "Verbs",
-        "Nouns"
-      ],
-      "ans": 1,
-      "exp": "Meaning: \"Punctuation marks\""
     }
   ]
 }

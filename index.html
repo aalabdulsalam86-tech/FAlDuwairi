@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-type="software">
 <head>
   <!-- sites.google.com -->
-<meta charset="UTF-8"><script src="assets/theme.js?v=20261215"></script>
+<meta charset="UTF-8"><script src="assets/theme.js?v=20261216"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مدرستي: ألعاب مراجعة وحصص تفاعلية لطلاب الثانوية في الكويت</title>
 <meta name="description" content="منصة مدرستي لطلاب المرحلة الثانوية في منطقة حولي التعليمية: أكثر من ٣٠٠٠ سؤال مراجعة مع الشرح، وحصص تفاعلية، ومساعد ذكي للصفوف من العاشر إلى الثاني عشر.">
@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261215">
+<link rel="stylesheet" href="assets/site.css?v=20261216">
 <style>
 /* search in the masthead */
 .search{position:relative;flex:0 1 380px;margin-inline-start:auto}
@@ -33,12 +33,12 @@
 .search button{height:44px;padding:0 18px;border:0;border-radius:var(--r-btn);background:var(--navy-bg);color:#fff;font-weight:700;cursor:pointer}
 .search__results{position:absolute;inset-inline:0;top:calc(100% + 6px);z-index:25;background:var(--g-raise);border:1px solid var(--line-strong);border-radius:var(--r-lg);box-shadow:0 12px 28px rgba(20,37,74,.12);padding:var(--s-2);display:none;max-height:360px;overflow:auto}
 .search__results.is-open{display:block}
-.search__results button{display:flex;width:100%;align-items:center;gap:var(--s-3);min-height:44px;padding:var(--s-2) var(--s-3);border:0;background:transparent;border-radius:var(--r-md);cursor:pointer;text-align:start;font-size:16px}
+.search__results button{color:var(--ink);display:flex;width:100%;align-items:center;gap:var(--s-3);min-height:44px;padding:var(--s-2) var(--s-3);border:0;background:transparent;border-radius:var(--r-md);cursor:pointer;text-align:start;font-size:16px}
 .search__results button:hover,.search__results button:focus-visible{background:var(--action-soft)}
 .search__results small{color:var(--muted);margin-inline-start:auto;font-size:14px}
 .search__results p{padding:var(--s-3);color:var(--muted);font-size:15px}
 @media (max-width:1023px){.search{flex-basis:300px}}
-@media (max-width:639px){.search{display:none}}
+@media (max-width:639px){.masthead .wrap{flex-wrap:wrap}.search{order:5;flex:1 1 100%;margin:0 0 var(--s-2)}}
 
 /* hero */
 .hero{padding-top:var(--s-6) !important}
@@ -248,7 +248,7 @@
             <div class="qcard__top"><span>الحادي عشر علمي</span><span>٩ مواد</span></div>
             <div class="qcard__q">مواد صفّك كما تدرسها في المدرسة</div>
             <div class="subs"><span>إسلامية</span><span>عربي</span><span>إنجليزي</span><span>رياضيات</span><span>فيزياء</span><span>كيمياء</span><span>أحياء</span><span>جيولوجيا</span><span>حاسوب</span></div>
-            <p class="explain">لكل مادة لعبتا مراجعة للفصلين، وصفحة حصص.</p>
+            <p class="explain">لكل مادة لعبتا مراجعة للفصلين، وحصص تفاعلية لمواد مختارة.</p>
           </div>
         </div>
         <div class="show__bar">
@@ -264,7 +264,7 @@
   <div class="stat-row">
     <div class="stat"><b><bdi dir="ltr">٣٠٠٠+</bdi></b><span>سؤال مع الشرح</span></div>
     <div class="stat"><b>٩٦</b><span>لعبة مراجعة</span></div>
-    <div class="stat"><b>٢٩</b><span>مادة دراسية</span></div>
+    <div class="stat"><b>٢٠</b><span>مادة دراسية</span></div>
     <div class="stat"><b>٦</b><span>صفوف ومسارات</span></div>
   </div>
 </div></section>
@@ -299,7 +299,7 @@
 </div></section>
 
 <section class="grades" id="gs"><div class="wrap">
-  <div class="sec-head"><h2>الصفوف الدراسية</h2><p>لكل صف ألعاب مراجعة وحصص تفاعلية للفصلين الدراسيين</p></div>
+  <div class="sec-head"><h2>الصفوف الدراسية</h2><p>لكل صف ألعاب مراجعة للفصلين الدراسيين، وحصص تفاعلية لمواد مختارة</p></div>
   <div class="grid" id="grades-grid"></div>
 </div></section>
 
@@ -363,7 +363,7 @@
         <p class="footer__about">منصة مراجعة لطلاب المدارس الثانوية في منطقة حولي التعليمية، ولكل طلاب المرحلة الثانوية في الكويت.</p>
       </div>
       <div class="footer__cols">
-        <div><h3>روابط سريعة</h3><ul><li><a href="#gs" onclick="goGrades(event)">الصفوف الدراسية</a></li><li><a href="assistant.html">المساعد الذكي</a></li><li><a href="school.html">دخول المعلمين</a></li></ul></div>
+        <div><h3>روابط سريعة</h3><ul><li><a href="#gs" onclick="goGrades(event)">الصفوف الدراسية</a></li><li><a href="assistant.html">المساعد الذكي</a></li><li><a href="school.html">دخول المعلمين</a></li><li><a href="privacy.html">الخصوصية</a></li></ul></div>
         <div><h3>المعلم</h3><ul><li><a href="about.html">أ. عبدالله العبدالسلام</a></li><li><a href="mailto:Aij86@icloud.com">البريد الإلكتروني</a></li></ul></div>
       </div>
     </div>
@@ -374,7 +374,7 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=20261215" defer></script>
+<script src="assets/site.js?v=20261216" defer></script>
 <script>
 const GR={
   g10:{ar:"الصف العاشر",en:"Grade 10",emoji:"🔟",color:"#00f5ff"},
@@ -888,12 +888,15 @@ function filterServices(f){
 
 /* subject search */
 const ALL_SUBJ=[];GRADE_ORDER.forEach(g=>(GS[g]||[]).forEach(s=>ALL_SUBJ.push({g,s})));
-const norm=t=>String(t).replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/\s+/g," ").trim().toLowerCase();
+const norm=t=>String(t).replace(/[\u064B-\u0652]/g,"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").toLowerCase().split(/\s+/).filter(Boolean).map(w=>w.length>4&&w.startsWith("ال")?w.slice(2):w).join(" ");
+const GRADE_WORDS={g10:"10 عاشر العاشر",g10m:"10 عاشر العاشر مسارات",g11s:"11 حادي عشر الحادي عشر علمي",g11d:"11 حادي عشر الحادي عشر ادبي",g12s:"12 ثاني عشر الثاني عشر علمي",g12d:"12 ثاني عشر الثاني عشر ادبي"};
+ALL_SUBJ.forEach(x=>{x.hay=norm(x.s.n+" "+GR[x.g].ar+" "+(GRADE_WORDS[x.g]||""))});
 function runSearch(go){
   const q=norm(document.getElementById("q").value),box=document.getElementById("q-results");
   if(!q){box.classList.remove("is-open");box.innerHTML="";return}
-  const hits=ALL_SUBJ.filter(x=>norm(x.s.n).includes(q)||norm(GR[x.g].ar).includes(q)).slice(0,12);
-  box.innerHTML=hits.length?hits.map((x,i)=>`<button type="button" role="option" data-i="${i}"><span aria-hidden="true">${x.s.e}</span>${esc(x.s.n)}<small>${esc(GR[x.g].ar)}</small></button>`).join(""):`<p>لا توجد مادة بهذا الاسم.</p>`;
+  const words=q.split(" ");
+  const hits=ALL_SUBJ.filter(x=>words.every(w=>x.hay.includes(w))).slice(0,12);
+  box.innerHTML=hits.length?hits.map((x,i)=>`<button type="button" role="option" data-i="${i}"><span aria-hidden="true">${x.s.e}</span>${esc(x.s.n)}<small>${esc(GR[x.g].ar)}${x.s.av?"":" · قريباً"}</small></button>`).join(""):`<p>لا توجد مادة بهذا الاسم.</p>`;
   box.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{closeSearch();const h=hits[i];curG=h.g;if(h.s.av)showSubject(h.g,h.s);else showGrade(h.g)});
   box.classList.add("is-open");
   if(go&&hits.length===1)box.querySelector("button").click();
@@ -901,8 +904,32 @@ function runSearch(go){
 function closeSearch(){const b=document.getElementById("q-results");b.classList.remove("is-open");document.getElementById("q").value=""}
 document.addEventListener("click",e=>{if(!e.target.closest(".search"))document.getElementById("q-results").classList.remove("is-open")});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("q-results").classList.remove("is-open")});
+document.querySelector(".search").addEventListener("keydown",e=>{   // arrow keys move through the results
+  if(e.key!=="ArrowDown"&&e.key!=="ArrowUp")return;
+  const bs=[...document.querySelectorAll("#q-results button")];if(!bs.length)return;
+  e.preventDefault();const i=bs.indexOf(document.activeElement);
+  if(e.key==="ArrowDown")bs[Math.min(i+1,bs.length-1)].focus();else if(i<=0)document.getElementById("q").focus();else bs[i-1].focus();
+});
 
 let curG="g10",curS=1,curSubjName="";
+/* each grade and subject view has its own address (#g/g10, #s/g10/3), so refresh and the back button keep the place */
+let ROUTING=false;
+function setHash(h){if(ROUTING)return;const want=h||"";if(location.hash===want)return;try{history.pushState(null,"",want||location.pathname+location.search)}catch(e){}}
+function route(){
+  const p=location.hash.slice(1).split("/");ROUTING=true;
+  try{
+    if(p[0]==="g"&&GR[p[1]])showGrade(p[1]);
+    else if((p[0]==="s"||p[0]==="c")&&GS[p[1]]&&GS[p[1]][+p[2]]&&GS[p[1]][+p[2]].av){
+      showSubject(p[1],GS[p[1]][+p[2]]);
+      if(p[0]==="c"&&!hasDirectGame(p[1],curSubjName))showSemester(p[1],+p[3]===2?2:1);
+    }
+    else if(!document.getElementById("page-home").classList.contains("is-active"))showPage("home");
+  }finally{ROUTING=false}
+}
+window.addEventListener("popstate",route);
+/* subjects that already have interactive lessons (files in lessons/ with content) */
+const LESSONS_READY=new Set(["_template", "cs11_s1", "cs11d_s1", "cs12_s1", "cs12d_s1", "cs_s1", "mara_s1", "mcs_s1", "meng_s1", "mex_s1", "mis_s1", "mmath_s1", "msci_s1", "msoc_s1"]);
+function lessonReady(g,name,sem){const k=DIRECT_GAMES[g]&&DIRECT_GAMES[g][name];return !!k&&LESSONS_READY.has(k+"_s"+sem)}
 function showPage(id){
   document.querySelectorAll(".view").forEach(p=>p.classList.remove("is-active"));
   document.getElementById("page-"+id).classList.add("is-active");
@@ -910,7 +937,7 @@ function showPage(id){
   if(id==="home")document.querySelector('.mainnav a').setAttribute("aria-current","page");
   window.scrollTo({top:0,behavior:"instant"});
 }
-function goHome(e){if(e)e.preventDefault();showPage("home")}
+function goHome(e){if(e)e.preventDefault();showPage("home");setHash("")}
 function goGrades(e){
   if(e)e.preventDefault();
   if(!document.getElementById("page-home").classList.contains("is-active"))showPage("home");
@@ -927,11 +954,12 @@ function showGrade(g){
     const c=document.createElement(s.av?"button":"div");
     if(s.av){c.type="button";c.onclick=()=>showSubject(g,s)}
     c.className="card";
-    c.innerHTML=`<span class="card__emoji" aria-hidden="true">${s.e}</span><span class="card__title">${esc(s.n)}</span>
+    const kinds=s.av?("ألعاب مراجعة"+(lessonReady(g,s.n,1)||lessonReady(g,s.n,2)?" · حصص تفاعلية":"")):"";
+    c.innerHTML=`<span class="card__emoji" aria-hidden="true">${s.e}</span><span class="card__title">${esc(s.n)}</span>${kinds?`<span class="card__text">${kinds}</span>`:""}
       <span class="card__foot">${s.av?`<span class="card__go">ابدأ${ARROW}</span>`:`<span>قريباً</span>`}</span>`;
     grid.appendChild(c);
   });
-  showPage("grade");
+  showPage("grade");setHash("#g/"+g);
 }
 function hasDirectGame(g,subjName){return DIRECT_GAMES[g]&&DIRECT_GAMES[g][subjName]}
 function showSubject(g,s){
@@ -946,20 +974,21 @@ function showSubject(g,s){
   document.getElementById("s1n").textContent=n1?"عدد الوحدات: "+AR_DIGITS(n1):"";
   document.getElementById("s2n").textContent=n2?"عدد الوحدات: "+AR_DIGITS(n2):"";
   applyModeUI();
-  showPage("subject");
+  showPage("subject");setHash("#s/"+g+"/"+GS[g].indexOf(s));
 }
 /* content mode: "games" (ألعاب المراجعة) or "lessons" (حصص تفاعلية). Lessons live in lessons/<prefix>_s<sem>.html */
+const SOON_SEM={g10m:[2]};   /* semesters whose books are not published yet */
 let curMode="games";try{curMode=sessionStorage.getItem("contentMode")||"games"}catch(e){}
 function setMode(m){curMode=m;try{sessionStorage.setItem("contentMode",m)}catch(e){}applyModeUI()}
 function applyModeUI(){
   const lessons=curMode==="lessons";
   document.getElementById("ms-games").setAttribute("aria-pressed",String(!lessons));
   document.getElementById("ms-lessons").setAttribute("aria-pressed",String(lessons));
-  const label=lessons?"حصة اليوم":(hasDirectGame(curG,curSubjName)?"ابدأ اللعبة":"الوحدات");
-  document.getElementById("s1p").textContent=label;
-  document.getElementById("s2p").textContent=label;
+  const label=sem=>(SOON_SEM[curG]||[]).includes(sem)?"قريباً":lessons?(lessonReady(curG,curSubjName,sem)?"افتح الحصص":"الحصص قريباً"):(hasDirectGame(curG,curSubjName)?"ابدأ اللعبة":"الوحدات");
+  document.getElementById("s1p").textContent=label(1);
+  document.getElementById("s2p").textContent=label(2);
 }
-const SOON_SEM={g10m:[2]};   /* semesters whose books are not published yet */
+
 function showSemester(g,sem){
   const soon=(SOON_SEM[g]||[]).includes(sem);
   if(hasDirectGame(g,curSubjName)&&!soon){
@@ -987,8 +1016,9 @@ function showSemester(g,sem){
       list.appendChild(row);
     });
   }
-  showPage("chapters");
+  showPage("chapters");setHash("#c/"+g+"/"+GS[g].findIndex(x=>x.n===curSubjName)+"/"+sem);
 }
+if(/^#[gsc]\//.test(location.hash))route();
 
 /* hero showcase: one example card at a time, changes every 5 seconds */
 (function(){
