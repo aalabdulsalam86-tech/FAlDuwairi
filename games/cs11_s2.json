@@ -24,7 +24,7 @@
         "Standard Quick Language"
       ],
       "ans": 1,
-      "exp": "الإجابة الصحيحة: Structured Query Language. (ضمن موضوع: 🔵 الفصل: الفصل الثاني (SQL – Structured Query Language))"
+      "exp": "الإجابة الصحيحة: Structured Query Language.)"
     },
     {
       "type": "mcq",
@@ -48,7 +48,7 @@
         "WHERE SELECT"
       ],
       "ans": 1,
-      "exp": "الإجابة الصحيحة: SELECT FROM table. (ضمن موضوع: 🔵 الفصل: الفصل الثاني (SQL – Structured Query Language))"
+      "exp": "الإجابة الصحيحة: SELECT FROM table.)"
     },
     {
       "type": "mcq",
@@ -204,7 +204,7 @@
         "ترتيب"
       ],
       "ans": 1,
-      "exp": "الإجابة الصحيحة: ربط شرطين. (ضمن موضوع: 🔵 الفصل: الفصل الثاني (SQL – Structured Query Language))"
+      "exp": "الإجابة الصحيحة: ربط شرطين.)"
     },
     {
       "type": "mcq",
@@ -216,7 +216,7 @@
         "ترتيب"
       ],
       "ans": 1,
-      "exp": "الإجابة الصحيحة: ربط شرطين أو أكثر. (ضمن موضوع: 🔵 الفصل: الفصل الثاني (SQL – Structured Query Language))"
+      "exp": "الإجابة الصحيحة: ربط شرطين أو أكثر.)"
     },
     {
       "type": "mcq",
@@ -240,7 +240,7 @@
         "الرسم"
       ],
       "ans": 1,
-      "exp": "الإجابة الصحيحة: إدارة البيانات داخل قواعد البيانات. (ضمن موضوع: 🔵 الفصل: الفصل الثاني (SQL – Structured Query Language))"
+      "exp": "الإجابة الصحيحة: إدارة البيانات داخل قواعد البيانات.)"
     }
   ]
 }

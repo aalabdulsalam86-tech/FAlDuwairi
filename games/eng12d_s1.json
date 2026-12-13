@@ -33,7 +33,7 @@
         "sad",
         "happy",
         "angry",
-        "tired (نكمل إلى 20…)"
+        "tired"
       ],
       "ans": 1,
       "exp": "The correct answer is: \"happy\""
