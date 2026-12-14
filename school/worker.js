@@ -67,6 +67,8 @@ async function readToken(env, req) {
   return p;
 }
 const isMoeEmail = (e) => /^[a-z0-9._-]+@moe\.edu\.kw$/i.test(e);
+// Teachers may type only the user name of their Ministry email (t286020801426); the domain is added here.
+const moeAddr = (v) => { const t = String(v || "").trim().toLowerCase(); return /^[a-z0-9._-]+$/.test(t) ? t + "@moe.edu.kw" : t; };
 
 // ---------- school staff list ----------
 // A teacher whose email is on the staff list is "in school": they pick from the school's classes.
@@ -255,7 +257,7 @@ export default {
       }
       if (path === "/auth/register" && method === "POST") {
         if (String(env.REGISTRATION || "").toLowerCase() === "closed") return json({ error: "التسجيل مغلق حالياً — ستُفتح بوابة المعلمين قريباً" }, 403, cors);
-        const email = String(body.email || "").trim().toLowerCase();
+        const email = moeAddr(body.email);
         const { password, name, department } = body;
         let classes = Array.isArray(body.classes) ? body.classes.map(String) : [];
         if (!isMoeEmail(email)) return json({ error: "البريد يجب أن يكون بريد وزارة التربية الرسمي (…@moe.edu.kw)" }, 400, cors);
@@ -286,7 +288,7 @@ export default {
         return json({ pending: true, email, message: "أرسلنا رمز تفعيل من 6 أرقام إلى " + email }, 200, cors);
       }
       if (path === "/auth/verify" && method === "POST") {
-        const email = String(body.email || "").trim().toLowerCase();
+        const email = moeAddr(body.email);
         const code = String(body.code || "").replace(/\D/g, "");
         const row = await env.DB.prepare("SELECT * FROM teachers WHERE email=?").bind(email).first();
         if (!row) return json({ error: "لا يوجد حساب بهذا البريد" }, 404, cors);
@@ -305,7 +307,7 @@ export default {
         return json({ token, user: await userOut(env, row) }, 200, cors);
       }
       if (path === "/auth/resend" && method === "POST") {
-        const email = String(body.email || "").trim().toLowerCase();
+        const email = moeAddr(body.email);
         const row = await env.DB.prepare("SELECT * FROM teachers WHERE email=?").bind(email).first();
         if (!row || row.verified) return json({ error: "لا يوجد حساب بانتظار التفعيل بهذا البريد" }, 400, cors);
         if (!canResend(row)) return json({ error: "انتظر دقيقة قبل طلب رمز جديد" }, 429, cors);
@@ -313,7 +315,9 @@ export default {
         return json({ ok: true, message: "أُرسل رمز جديد إلى " + email }, 200, cors);
       }
       if (path === "/auth/login" && method === "POST") {
-        const user = String(body.email || body.username || "").trim();
+        const raw = String(body.email || body.username || "").trim();
+        const isAdmin = !!env.ADMIN_USER && raw === env.ADMIN_USER;
+        const user = isAdmin ? raw : moeAddr(raw);   // teachers: t286020801426 or the full address
         const password = String(body.password || "");
         const lk = "login:" + user.toLowerCase();
         await lockTable(env);
@@ -322,7 +326,7 @@ export default {
         const wrong = async (msg) => (await loginFailed(env, lk))
           ? json({ error: lockMsg(LOGIN_LOCK) }, 429, cors)
           : json({ error: msg }, 401, cors);
-        if (env.ADMIN_USER && user === env.ADMIN_USER) {
+        if (isAdmin) {
           if (password === env.ADMIN_PASS) {
             await env.DB.prepare("DELETE FROM login_attempts WHERE k=?").bind(lk).run();
             const token = await makeToken(env, { role: "admin", id: 0, email: user });
@@ -331,7 +335,7 @@ export default {
           return wrong("كلمة المرور غير صحيحة");
         }
         const row = await env.DB.prepare("SELECT * FROM teachers WHERE email=?").bind(user.toLowerCase()).first();
-        if (!row) return wrong("لا يوجد حساب بهذا البريد");
+        if (!row) return wrong("لا يوجد حساب بهذا الاسم");
         if (!row.active) return json({ error: "الحساب موقوف — تواصل مع المدير" }, 403, cors);
         const { hash } = await hashPassword(password, row.salt);
         if (hash !== row.pass_hash) return wrong("كلمة المرور غير صحيحة");
