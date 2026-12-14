@@ -147,7 +147,7 @@ td.why{font-size:13px;color:var(--mut);min-width:340px;white-space:normal;line-h
     <div class="tabs"><button class="tab on" id="t-login" onclick="authTab('login')">🔐 تسجيل الدخول</button><button class="tab" id="t-reg" onclick="authTab('reg')">📝 تسجيل معلم جديد</button></div>
     <div id="auth-msg"></div>
     <form id="f-login" onsubmit="login(event)">
-      <div class="f"><label for="l-user">اسم المستخدم</label><input id="l-user" dir="ltr" placeholder="t286020801426" required autocomplete="username" autocapitalize="none" spellcheck="false"><small class="hint">اسم المستخدم في بريد الوزارة فقط، دون <bdi dir="ltr">@moe.edu.kw</bdi></small></div>
+      <div class="f"><label for="l-user">اسم المستخدم</label><input id="l-user" dir="ltr" placeholder="tXXXXXXXXXXXX" required autocomplete="username" autocapitalize="none" spellcheck="false"><small class="hint">اسم المستخدم في بريد الوزارة فقط، دون <bdi dir="ltr">@moe.edu.kw</bdi></small></div>
       <div class="f"><label for="l-pass">كلمة المرور</label><input id="l-pass" type="password" required autocomplete="current-password"></div>
       <button class="btn" style="width:100%">دخول</button>
     </form>
@@ -156,7 +156,7 @@ td.why{font-size:13px;color:var(--mut);min-width:340px;white-space:normal;line-h
       <div class="f"><label for="r-dept">القسم</label><input id="r-dept" required placeholder="مثال: قسم الحاسوب"></div>
       <div class="f"><label for="r-school">المدرسة (منطقة حولي التعليمية)</label><select id="r-school" required onchange="schoolOther('r')"><option value="">اختر مدرستك…</option></select></div>
       <div class="f hidden" id="r-other-f"><label for="r-other">اسم المدرسة</label><input id="r-other" maxlength="80" placeholder="اكتب اسم مدرستك كاملاً"></div>
-      <div class="f"><label for="r-email">اسم المستخدم في بريد وزارة التربية</label><div class="moe" dir="ltr"><input id="r-email" dir="ltr" required placeholder="t286020801426" autocomplete="username" autocapitalize="none" spellcheck="false"><span>@moe.edu.kw</span></div><small class="hint">يصل رمز التفعيل إلى هذا البريد، ويصبح اسم المستخدم للدخول.</small></div>
+      <div class="f"><label for="r-email">اسم المستخدم في بريد وزارة التربية</label><div class="moe" dir="ltr"><input id="r-email" dir="ltr" required placeholder="tXXXXXXXXXXXX" autocomplete="username" autocapitalize="none" spellcheck="false"><span>@moe.edu.kw</span></div><small class="hint">يصل رمز التفعيل إلى هذا البريد، ويصبح اسم المستخدم للدخول.</small></div>
       <div class="f"><label for="r-pass">كلمة المرور (6 أحرف فأكثر)</label><input id="r-pass" type="password" required minlength="6" autocomplete="new-password"></div>
       <button class="btn gold" style="width:100%">إنشاء الحساب</button>
       <p class="small mt">سيصلك رمز تفعيل على بريد الوزارة. بعد إدخال الرمز يكتمل تسجيلك ويبقى الحساب بانتظار اعتماد إدارة المدرسة، ثم تستطيع الدخول. بعد الاعتماد:</p>
@@ -271,7 +271,7 @@ async function register(e) {
   const classes = [];
   let email = $("r-email").value.trim().toLowerCase();
   if (/^[a-z0-9._-]+$/.test(email)) email += "@moe.edu.kw";   // the user name alone is enough
-  if (!/^[a-z0-9._-]+@moe\.edu\.kw$/.test(email)) { $("auth-msg").innerHTML = `<div class="err">اكتب اسم المستخدم في بريد وزارة التربية فقط، مثل t286020801426</div>`; return; }
+  if (!/^[a-z0-9._-]+@moe\.edu\.kw$/.test(email)) { $("auth-msg").innerHTML = `<div class="err">اكتب اسم المستخدم في بريد وزارة التربية فقط، مثل tXXXXXXXXXXXX</div>`; return; }
   try { const d = await api("/auth/register", { method: "POST", body: { name: $("r-name").value, department: $("r-dept").value, school: $("r-school").value, school_other: $("r-other").value, email, password: $("r-pass").value, classes } }); showVerify(d.email, d.message); }
   catch (err) { if (err.data?.pending) showVerify(err.data.email, err.message, true); else $("auth-msg").innerHTML = `<div class="err">${esc(err.message)}</div>`; }
 }
