@@ -38,6 +38,11 @@ a{color:var(--navy)}
 .f input,.f select,.f textarea{background:var(--card);border:1px solid var(--brd2);border-radius:8px;min-height:44px;padding:10px 12px;color:var(--txt);outline:none;transition:.2s;font-size:15px}
 .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(20,37,74,.1)}
 .f input[dir=ltr]{text-align:left}
+.f .hint{font-size:13px;color:var(--mut)}
+.moe{display:flex;align-items:stretch;border:1px solid var(--brd2);border-radius:8px;overflow:hidden;background:var(--card)}
+.moe input{flex:1;min-width:0;border:0!important;border-radius:0!important;box-shadow:none!important}
+.moe span{display:flex;align-items:center;padding:0 12px;background:var(--soft,#EEF2F8);color:var(--mut);font-size:15px;border-inline-start:1px solid var(--brd2)}
+.moe:focus-within{border-color:var(--navy);box-shadow:0 0 0 3px rgba(20,37,74,.1)}
 .btn{background:var(--navy-bg);color:#fff;border:none;border-radius:8px;min-height:44px;padding:10px 20px;font-weight:700;font-size:15px;transition:.2s}
 .btn:hover{background:var(--navy2)}.btn:disabled{opacity:.4;cursor:default}
 .btn.gold{background:var(--navy-bg)}.btn.ghost{background:var(--card);color:var(--navy);border:1px solid var(--brd2)}.btn.ghost:hover{border-color:var(--navy)}.btn.danger{background:var(--f-red-bg);color:var(--f-red);border:1px solid #E8B4AD}
@@ -142,7 +147,7 @@ td.why{font-size:13px;color:var(--mut);min-width:340px;white-space:normal;line-h
     <div class="tabs"><button class="tab on" id="t-login" onclick="authTab('login')">🔐 تسجيل الدخول</button><button class="tab" id="t-reg" onclick="authTab('reg')">📝 تسجيل معلم جديد</button></div>
     <div id="auth-msg"></div>
     <form id="f-login" onsubmit="login(event)">
-      <div class="f"><label for="l-user">البريد الرسمي أو اسم المستخدم</label><input id="l-user" dir="ltr" placeholder="txxxxxxxxxxxx@moe.edu.kw" required autocomplete="username"></div>
+      <div class="f"><label for="l-user">اسم المستخدم</label><input id="l-user" dir="ltr" placeholder="t286020801426" required autocomplete="username" autocapitalize="none" spellcheck="false"><small class="hint">اسم المستخدم في بريد الوزارة فقط، دون <bdi dir="ltr">@moe.edu.kw</bdi></small></div>
       <div class="f"><label for="l-pass">كلمة المرور</label><input id="l-pass" type="password" required autocomplete="current-password"></div>
       <button class="btn" style="width:100%">دخول</button>
     </form>
@@ -151,7 +156,7 @@ td.why{font-size:13px;color:var(--mut);min-width:340px;white-space:normal;line-h
       <div class="f"><label for="r-dept">القسم</label><input id="r-dept" required placeholder="مثال: قسم الحاسوب"></div>
       <div class="f"><label for="r-school">المدرسة (منطقة حولي التعليمية)</label><select id="r-school" required onchange="schoolOther('r')"><option value="">اختر مدرستك…</option></select></div>
       <div class="f hidden" id="r-other-f"><label for="r-other">اسم المدرسة</label><input id="r-other" maxlength="80" placeholder="اكتب اسم مدرستك كاملاً"></div>
-      <div class="f"><label for="r-email">بريد وزارة التربية الرسمي</label><input id="r-email" dir="ltr" required placeholder="txxxxxxxxxxxx@moe.edu.kw" autocomplete="username"></div>
+      <div class="f"><label for="r-email">اسم المستخدم في بريد وزارة التربية</label><div class="moe" dir="ltr"><input id="r-email" dir="ltr" required placeholder="t286020801426" autocomplete="username" autocapitalize="none" spellcheck="false"><span>@moe.edu.kw</span></div><small class="hint">يصل رمز التفعيل إلى هذا البريد، ويصبح اسم المستخدم للدخول.</small></div>
       <div class="f"><label for="r-pass">كلمة المرور (6 أحرف فأكثر)</label><input id="r-pass" type="password" required minlength="6" autocomplete="new-password"></div>
       <button class="btn gold" style="width:100%">إنشاء الحساب</button>
       <p class="small mt">سيصلك رمز تفعيل على بريد الوزارة. بعد إدخال الرمز يكتمل تسجيلك ويبقى الحساب بانتظار اعتماد إدارة المدرسة، ثم تستطيع الدخول. بعد الاعتماد:</p>
@@ -264,8 +269,9 @@ async function login(e) {
 async function register(e) {
   e.preventDefault(); $("auth-msg").innerHTML = "";
   const classes = [];
-  const email = $("r-email").value.trim().toLowerCase();
-  if (!/^[a-z0-9._-]+@moe\.edu\.kw$/.test(email)) { $("auth-msg").innerHTML = `<div class="err">البريد يجب أن يكون بريد وزارة التربية الرسمي (…@moe.edu.kw)</div>`; return; }
+  let email = $("r-email").value.trim().toLowerCase();
+  if (/^[a-z0-9._-]+$/.test(email)) email += "@moe.edu.kw";   // the user name alone is enough
+  if (!/^[a-z0-9._-]+@moe\.edu\.kw$/.test(email)) { $("auth-msg").innerHTML = `<div class="err">اكتب اسم المستخدم في بريد وزارة التربية فقط، مثل t286020801426</div>`; return; }
   try { const d = await api("/auth/register", { method: "POST", body: { name: $("r-name").value, department: $("r-dept").value, school: $("r-school").value, school_other: $("r-other").value, email, password: $("r-pass").value, classes } }); showVerify(d.email, d.message); }
   catch (err) { if (err.data?.pending) showVerify(err.data.email, err.message, true); else $("auth-msg").innerHTML = `<div class="err">${esc(err.message)}</div>`; }
 }
