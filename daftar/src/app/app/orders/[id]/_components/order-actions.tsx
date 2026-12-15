@@ -42,6 +42,7 @@ export function OrderActions({
   targets,
   canWriteOrders,
   canReportFailure,
+  canManageBilling = false,
 }: {
   orderId: string;
   status: OrderStatus;
@@ -51,6 +52,8 @@ export function OrderActions({
   targets: OrderStatus[];
   canWriteOrders: boolean;
   canReportFailure: boolean;
+  /** Adds an upgrade button to the message when confirming would pass the plan's monthly order limit. */
+  canManageBilling?: boolean;
 }) {
   const t = useTranslations("orders.detail");
   const ts = useTranslations("statuses.order");
@@ -72,7 +75,13 @@ export function OrderActions({
       try {
         const res = await changeStatusAction(orderId, to, why ?? null);
         if (!res.ok) {
-          toast.error(te(res.error));
+          if (res.error === "plan_limit" && canManageBilling) {
+            toast.error(te(res.error), {
+              action: { label: tc("upgrade"), onClick: () => router.push("/app/subscription?limit=orders") },
+            });
+          } else {
+            toast.error(te(res.error));
+          }
           return;
         }
         const warnings = (res.data as { warnings?: string[] } | null)?.warnings ?? [];
