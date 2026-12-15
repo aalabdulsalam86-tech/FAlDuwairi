@@ -13,6 +13,7 @@ const schema = z.object({
   EMAIL_PROVIDER: z.enum(["console", "resend"]).default("console"),
   RESEND_API_KEY: z.string().optional(),
   EMAIL_FROM: z.string().default("Daftar <no-reply@example.com>"),
+  SUPPORT_EMAIL: z.string().email().optional(),
   BILLING_PROVIDER: z.enum(["sandbox", "myfatoorah", "tap"]).default("sandbox"),
   BILLING_WEBHOOK_SECRET: z.string().min(16).optional(),
   MYFATOORAH_API_KEY: z.string().optional(),
