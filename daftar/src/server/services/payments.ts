@@ -87,10 +87,12 @@ export interface PaymentListRow {
 
 export async function listPayments(
   ctx: BusinessContext,
-  f: { q?: string; method?: string; kind?: string; from?: string; to?: string; page?: string | number },
+  f: { q?: string; method?: string; kind?: string; from?: string; to?: string; page?: string | number; pageSize?: number },
 ): Promise<Page<PaymentListRow> & { totals: { inMinor: number; outMinor: number } }> {
   if (!can(ctx, "payments.read")) throw new AppError("forbidden");
-  const { page, limit, offset } = pageParams(f.page, 30);
+  // Screens use 30 rows; exports ask for bigger pages (capped so one query stays bounded).
+  const size = Math.min(Math.max(Math.trunc(f.pageSize ?? 30), 1), 5000);
+  const { page, limit, offset } = pageParams(f.page, size);
   const tz = ctx.business.timezone;
   return tenantTx(ctx, async (tx) => {
     const q = f.q?.trim();
