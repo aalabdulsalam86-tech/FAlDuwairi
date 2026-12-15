@@ -14,6 +14,7 @@ const launchOptions = localChromium ? { executablePath: localChromium } : {};
 
 export default defineConfig({
   testDir: "tests/e2e",
+  globalSetup: "./tests/e2e/global-setup.ts",
   fullyParallel: false,
   workers: 1,
   retries: process.env.CI ? 1 : 0,
@@ -38,6 +39,7 @@ export default defineConfig({
         url: `${baseURL}/login`,
         reuseExistingServer: Boolean(process.env.PW_REUSE_SERVER),
         timeout: 120_000,
-        env: { NODE_ENV: "production" },
+        // The sandbox billing provider is refused in production builds unless explicitly allowed (test-only).
+        env: { NODE_ENV: "production", BILLING_SANDBOX_ALLOWED: "true" },
       },
 });
