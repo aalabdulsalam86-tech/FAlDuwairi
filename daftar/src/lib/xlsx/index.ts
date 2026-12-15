@@ -49,7 +49,6 @@ const DAY_MS = 86_400_000;
 const INVALID_SHEET_CHARS = /[[\]:*?/\\]/g;
 
 // XML 1.0 forbids most control characters; drop them rather than produce an unreadable file.
-// eslint-disable-next-line no-control-regex
 const INVALID_XML = /[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g;
 
 export function escapeXml(value: string): string {

@@ -1,1 +1,121 @@
-{}
+{
+  "meta": {
+    "title": "Set up your business"
+  },
+  "shell": {
+    "signOut": "Sign out",
+    "backToApp": "Back to the app"
+  },
+  "intro": {
+    "title": "Let's set up your business",
+    "titleNew": "Add another business",
+    "subtitle": "A few quick questions. You can change everything later in Settings.",
+    "trial": "Your free {days}-day trial of every feature starts when you finish. No card needed.",
+    "greeting": "Welcome, {name}"
+  },
+  "progress": "Step {step} of {total}",
+  "progressLabel": "Setup progress",
+  "steps": {
+    "business": "Business name",
+    "category": "What do you sell?",
+    "channels": "Where do you sell?",
+    "region": "Country and numbering",
+    "contact": "Contact details",
+    "delivery": "Delivery",
+    "product": "Your first product"
+  },
+  "hints": {
+    "business": "This name appears on invoices and messages to your customers.",
+    "category": "Pick the closest one. It helps us set sensible defaults.",
+    "channels": "Choose all that apply. You can skip this step.",
+    "region": "We use these for prices, dates and order numbers.",
+    "contact": "Shown on your invoices. All optional.",
+    "delivery": "Set a delivery fee per governorate and your delivery time slots. Leave a fee empty if you don't deliver there.",
+    "product": "Add one product now to see how orders work, or skip and add products later."
+  },
+  "fields": {
+    "name": "Business name",
+    "namePlaceholder": "e.g. Rose Desserts",
+    "slug": "Short link name",
+    "slugHint": "A unique short name in English letters, numbers and dashes. You can change it later.",
+    "slugChecking": "Checking…",
+    "slugAvailable": "Available",
+    "slugUseSuggestion": "Use {slug}",
+    "country": "Country",
+    "currency": "Currency",
+    "timezone": "Time zone",
+    "orderPrefix": "Order number prefix",
+    "orderPrefixHint": "Your orders will be numbered like {example}",
+    "phone": "Business phone",
+    "phoneHint": "WhatsApp number customers can reach you on",
+    "instagram": "Instagram account",
+    "instagramHint": "Your handle or profile link",
+    "logo": "Logo",
+    "logoHint": "JPG, PNG or WebP, up to 2 MB",
+    "logoChoose": "Choose a logo",
+    "logoChange": "Change logo",
+    "logoRemove": "Remove logo",
+    "logoPreview": "Logo preview",
+    "zones": "Delivery fee by governorate",
+    "zoneFee": "Delivery fee to {governorate}",
+    "zonesOutsideKuwait": "Delivery areas for your country can be added later in Settings.",
+    "slots": "Delivery time slots",
+    "slotsHint": "For example 10:00-12:00. Customers' orders can be scheduled into these.",
+    "slotNew": "New time slot",
+    "slotAdd": "Add slot",
+    "slotRemove": "Remove {slot}",
+    "slotSuggestions": "Quick add",
+    "productName": "Product name",
+    "productNamePlaceholder": "e.g. Chocolate cake",
+    "productPrice": "Selling price",
+    "productCost": "Cost",
+    "productCostHint": "What it costs you to make or buy. Leave empty if you don't know yet.",
+    "productAdd": "Add a product",
+    "productSkip": "Skip for now",
+    "productSkipped": "No product will be added. You can add products any time."
+  },
+  "countries": {
+    "KW": "Kuwait",
+    "SA": "Saudi Arabia",
+    "AE": "United Arab Emirates",
+    "QA": "Qatar",
+    "BH": "Bahrain",
+    "OM": "Oman"
+  },
+  "nav": {
+    "back": "Back",
+    "next": "Next",
+    "skip": "Skip",
+    "finish": "Finish setup",
+    "startOver": "Start over"
+  },
+  "restored": "We kept your answers from last time.",
+  "done": {
+    "toast": "Your business is ready",
+    "trialStarted": "Your {days}-day free trial has started.",
+    "logoFailed": "We couldn't save the logo. You can upload it again in Settings."
+  },
+  "demo": {
+    "title": "Not ready yet?",
+    "body": "Explore a demo business filled with sample orders, customers and reports. It's kept apart from your real data.",
+    "button": "Explore the demo first",
+    "titleProminent": "Try Daftar with sample data",
+    "bodyProminent": "Open a ready-made demo business and see orders, invoices and reports in action. Set up your own business whenever you like."
+  },
+  "limit": {
+    "title": "Your plan includes one business",
+    "body": "To manage more than one business, upgrade to a plan that includes multiple businesses.",
+    "upgrade": "See plans",
+    "back": "Back to my business"
+  },
+  "fieldErrors": {
+    "slugFormat": "Use 3 to 40 English letters, numbers or dashes (no dash at the start or end).",
+    "slugReserved": "This name is reserved. Please choose another one.",
+    "slugTaken": "This link name is taken. Try another one.",
+    "orderPrefixFormat": "Use up to 6 English capital letters or numbers.",
+    "instagramFormat": "Enter a valid Instagram handle.",
+    "tooManySlots": "You can add up to 12 time slots.",
+    "logoTooLarge": "The logo must be 2 MB or smaller.",
+    "logoType": "Upload a JPG, PNG or WebP image."
+  }
+}
