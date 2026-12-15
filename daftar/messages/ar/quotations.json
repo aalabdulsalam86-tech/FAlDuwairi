@@ -1,1 +1,86 @@
-{}
+{
+  "title": "عروض الأسعار",
+  "description": "أرسل عرض سعر لعميلك، يقبله من الرابط وتحوّله لطلب بضغطة",
+  "new": "عرض سعر جديد",
+  "status": {
+    "draft": "مسودة",
+    "sent": "مُرسل",
+    "accepted": "مقبول",
+    "declined": "مرفوض",
+    "expired": "منتهي",
+    "converted": "تحوّل لطلب"
+  },
+  "list": {
+    "searchPlaceholder": "رقم العرض أو اسم العميل",
+    "allStatuses": "كل الحالات",
+    "colNumber": "العرض",
+    "colCustomer": "العميل",
+    "colValidUntil": "صالح حتى",
+    "colTotal": "المبلغ",
+    "emptyTitle": "ما عندك عروض أسعار للحين",
+    "emptyDescription": "جهّز عرض سعر لطلب خاص أو كمية كبيرة، وأرسله للعميل برابط.",
+    "noResults": "ما لقينا عروض بهذا البحث",
+    "noResultsHint": "جرّب كلمة ثانية أو امسح التصفية."
+  },
+  "form": {
+    "newTitle": "عرض سعر جديد",
+    "editTitle": "تعديل عرض السعر",
+    "customer": "العميل",
+    "customerName": "اسم العميل",
+    "customerPhone": "رقم الهاتف",
+    "customerSearch": "ابحث عن عميل محفوظ",
+    "items": "المنتجات",
+    "addItem": "إضافة بند",
+    "catalogue": "من منتجاتك",
+    "cataloguePlaceholder": "اختر منتجاً لإضافته",
+    "itemName": "الوصف",
+    "itemNamePlaceholder": "مثلاً: صينية حلويات مشكلة",
+    "quantity": "الكمية",
+    "unitPrice": "سعر الوحدة",
+    "removeItem": "حذف البند",
+    "discount": "الخصم",
+    "deliveryFee": "رسوم التوصيل",
+    "validUntil": "صالح حتى",
+    "notes": "ملاحظات للعميل",
+    "notesHint": "تظهر في العرض. مثلاً: مدة التجهيز أو العربون المطلوب.",
+    "summary": "الملخص",
+    "subtotal": "المجموع",
+    "total": "الإجمالي",
+    "save": "حفظ العرض",
+    "created": "تم إنشاء العرض {number}"
+  },
+  "detail": {
+    "back": "عروض الأسعار",
+    "createdOn": "أُنشئ {date}",
+    "edit": "تعديل",
+    "markSent": "تحديد كمُرسل",
+    "markedSent": "تم تحديد العرض كمُرسل",
+    "accept": "تسجيل القبول",
+    "decline": "تسجيل الرفض",
+    "acceptTitle": "العميل قبل العرض؟",
+    "acceptDescription": "سجّل القبول إذا وافق العميل عن طريق واتساب أو الهاتف.",
+    "declineTitle": "العميل رفض العرض؟",
+    "declineDescription": "يبقى العرض محفوظاً بحالة «مرفوض».",
+    "decisionSaved": "تم حفظ رد العميل",
+    "decidedByCustomer": "رد العميل من الرابط {date}",
+    "decidedByMerchant": "سُجّل الرد {date}",
+    "convert": "تحويل لطلب",
+    "convertTitle": "تحويل العرض لطلب؟",
+    "convertDescription": "ننشئ طلباً جديداً بنفس المنتجات والمبالغ بحالة «بانتظار التأكيد»، وبعدها تكمل بيانات التوصيل.",
+    "converted": "تم إنشاء الطلب {number}",
+    "viewOrder": "عرض الطلب",
+    "print": "طباعة",
+    "downloadPdf": "تنزيل PDF",
+    "whatsapp": "إرسال واتساب",
+    "expiredHint": "انتهت صلاحية العرض. عدّل التاريخ إذا تبي ترسله مرة ثانية."
+  },
+  "whatsappText": {
+    "share": "هلا {name} 🌷\nهذا عرض السعر رقم {number} من {business}:\n{link}\n\nتقدر تقبله أو ترفضه من نفس الرابط."
+  },
+  "notifications": {
+    "acceptedTitle": "العميل قبل عرض السعر {number}",
+    "declinedTitle": "العميل رفض عرض السعر {number}",
+    "acceptedBody": "حوّل العرض لطلب من صفحة العرض.",
+    "declinedBody": "تقدر تتواصل مع العميل أو تعدّل العرض."
+  }
+}

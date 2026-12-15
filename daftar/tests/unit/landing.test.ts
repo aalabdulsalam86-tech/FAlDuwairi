@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -23,7 +23,7 @@ function seededPlans() {
   const sql = readFileSync(root("supabase/migrations/20261215000002_security_and_seed.sql"), "utf8");
   const block = sql.slice(sql.indexOf("insert into app.plans"), sql.indexOf(";", sql.indexOf("insert into app.plans")));
   const row = /\('(\w+)', '([^']+)', '([^']+)', (\d+), (\d+),\s*'(\{[^']+\})',\s*array\[([^\]]+)\], (\d+)\)/g;
-  return Array.from(block.matchAll(row), (m) => ({
+  const plans = Array.from(block.matchAll(row), (m) => ({
     id: m[1],
     nameAr: m[2],
     nameEn: m[3],
@@ -33,6 +33,16 @@ function seededPlans() {
     features: m[7]!.split(",").map((f) => f.trim().replace(/^'|'$/g, "")),
     sort: Number(m[8]),
   }));
+  // Later migrations add features with `update app.plans set features = array_append(features, 'x') where id in (...)`.
+  const dir = root("supabase/migrations");
+  const append = /update app\.plans set features = array_append\(features, '(\w+)'\) where id in \(([^)]+)\)/g;
+  for (const file of readdirSync(dir).filter((f) => f.endsWith(".sql")).sort()) {
+    for (const m of readFileSync(`${dir}/${file}`, "utf8").matchAll(append)) {
+      const ids = m[2]!.split(",").map((id) => id.trim().replace(/^'|'$/g, ""));
+      for (const plan of plans) if (ids.includes(plan.id ?? "")) plan.features.push(m[1]!);
+    }
+  }
+  return plans;
 }
 
 describe("public plan catalog", () => {

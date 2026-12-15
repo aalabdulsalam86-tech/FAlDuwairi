@@ -15,6 +15,11 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   serverExternalPackages: ["postgres", "playwright-core", "@sparticuz/chromium"],
+  // Invoice/quotation PDFs embed fonts read from disk at runtime; ship them with those functions.
+  outputFileTracingIncludes: {
+    "/api/documents/**": ["./src/server/documents/fonts/**/*"],
+    "/api/reports/**": ["./src/server/documents/fonts/**/*"],
+  },
   experimental: {
     serverActions: { bodySizeLimit: "6mb" },
   },

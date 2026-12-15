@@ -1,1 +1,86 @@
-{}
+{
+  "title": "Quotations",
+  "description": "Send your customer a quote, they accept it from a link, and you turn it into an order in one tap",
+  "new": "New quotation",
+  "status": {
+    "draft": "Draft",
+    "sent": "Sent",
+    "accepted": "Accepted",
+    "declined": "Declined",
+    "expired": "Expired",
+    "converted": "Converted"
+  },
+  "list": {
+    "searchPlaceholder": "Quote number or customer",
+    "allStatuses": "All statuses",
+    "colNumber": "Quote",
+    "colCustomer": "Customer",
+    "colValidUntil": "Valid until",
+    "colTotal": "Amount",
+    "emptyTitle": "No quotations yet",
+    "emptyDescription": "Prepare a quote for a custom order or a large quantity, and send it to the customer as a link.",
+    "noResults": "No quotations match your search",
+    "noResultsHint": "Try another word or clear the filters."
+  },
+  "form": {
+    "newTitle": "New quotation",
+    "editTitle": "Edit quotation",
+    "customer": "Customer",
+    "customerName": "Customer name",
+    "customerPhone": "Phone number",
+    "customerSearch": "Search saved customers",
+    "items": "Items",
+    "addItem": "Add line",
+    "catalogue": "From your products",
+    "cataloguePlaceholder": "Choose a product to add",
+    "itemName": "Description",
+    "itemNamePlaceholder": "e.g. Mixed sweets tray",
+    "quantity": "Qty",
+    "unitPrice": "Unit price",
+    "removeItem": "Remove line",
+    "discount": "Discount",
+    "deliveryFee": "Delivery fee",
+    "validUntil": "Valid until",
+    "notes": "Notes for the customer",
+    "notesHint": "Shown on the quote, e.g. preparation time or deposit needed.",
+    "summary": "Summary",
+    "subtotal": "Subtotal",
+    "total": "Total",
+    "save": "Save quotation",
+    "created": "Quotation {number} created"
+  },
+  "detail": {
+    "back": "Quotations",
+    "createdOn": "Created {date}",
+    "edit": "Edit",
+    "markSent": "Mark as sent",
+    "markedSent": "Quotation marked as sent",
+    "accept": "Record acceptance",
+    "decline": "Record decline",
+    "acceptTitle": "Did the customer accept?",
+    "acceptDescription": "Record the acceptance if the customer agreed on WhatsApp or by phone.",
+    "declineTitle": "Did the customer decline?",
+    "declineDescription": "The quotation stays on record as “Declined”.",
+    "decisionSaved": "Customer's answer saved",
+    "decidedByCustomer": "Customer answered via the link {date}",
+    "decidedByMerchant": "Answer recorded {date}",
+    "convert": "Convert to order",
+    "convertTitle": "Convert this quotation to an order?",
+    "convertDescription": "We create a new order with the same items and amounts as “Awaiting confirmation”; then you add the delivery details.",
+    "converted": "Order {number} created",
+    "viewOrder": "View order",
+    "print": "Print",
+    "downloadPdf": "Download PDF",
+    "whatsapp": "Send on WhatsApp",
+    "expiredHint": "This quotation has expired. Change the date if you want to send it again."
+  },
+  "whatsappText": {
+    "share": "Hi {name} 🌷\nHere is quotation {number} from {business}:\n{link}\n\nYou can accept or decline it from the same link."
+  },
+  "notifications": {
+    "acceptedTitle": "Customer accepted quotation {number}",
+    "declinedTitle": "Customer declined quotation {number}",
+    "acceptedBody": "Convert it to an order from the quotation page.",
+    "declinedBody": "You can contact the customer or revise the quotation."
+  }
+}
