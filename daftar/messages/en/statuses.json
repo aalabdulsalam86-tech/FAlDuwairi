@@ -1,0 +1,99 @@
+{
+  "order": {
+    "draft": "Draft",
+    "pending": "Pending confirmation",
+    "confirmed": "Confirmed",
+    "preparing": "Preparing",
+    "ready": "Ready",
+    "out_for_delivery": "Out for delivery",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "returned": "Returned"
+  },
+  "payment": {
+    "unpaid": "Unpaid",
+    "partially_paid": "Partially paid",
+    "paid": "Paid",
+    "partially_refunded": "Partially refunded",
+    "refunded": "Refunded",
+    "overpaid": "Overpaid"
+  },
+  "method": {
+    "cash": "Cash",
+    "knet": "KNET",
+    "bank_transfer": "Bank transfer",
+    "payment_link": "Payment link",
+    "credit_card": "Credit card",
+    "debit_card": "Debit card",
+    "apple_pay": "Apple Pay",
+    "other": "Other"
+  },
+  "channel": {
+    "instagram": "Instagram",
+    "whatsapp": "WhatsApp",
+    "tiktok": "TikTok",
+    "snapchat": "Snapchat",
+    "website": "Website",
+    "store": "Physical store",
+    "storefront": "Online store",
+    "other": "Other"
+  },
+  "priority": {
+    "normal": "Normal",
+    "high": "High",
+    "urgent": "Urgent"
+  },
+  "fulfillment": {
+    "delivery": "Delivery",
+    "pickup": "Pickup",
+    "none": "No delivery"
+  },
+  "refundReason": {
+    "return": "Product returned",
+    "compensation": "Compensation or later discount",
+    "overpayment": "Overpayment returned",
+    "cancellation": "Order cancelled",
+    "other": "Other reason"
+  },
+  "role": {
+    "owner": "Owner",
+    "manager": "Manager",
+    "sales": "Sales",
+    "preparation": "Preparation",
+    "driver": "Driver",
+    "accountant": "Accountant"
+  },
+  "governorate": {
+    "capital": "Capital",
+    "hawalli": "Hawalli",
+    "farwaniya": "Farwaniya",
+    "ahmadi": "Ahmadi",
+    "jahra": "Jahra",
+    "mubarak_al_kabeer": "Mubarak Al-Kabeer"
+  },
+  "category": {
+    "food": "Food",
+    "desserts": "Desserts",
+    "perfume": "Perfume & bukhoor",
+    "clothing": "Clothing",
+    "flowers": "Flowers & gifts",
+    "services": "Services",
+    "handmade": "Handmade",
+    "ecommerce": "E-commerce",
+    "other": "Other"
+  },
+  "plan": {
+    "free": "Free",
+    "starter": "Starter",
+    "business": "Business",
+    "pro": "Pro"
+  },
+  "subscription": {
+    "trialing": "Trial",
+    "active": "Active",
+    "past_due": "Payment overdue",
+    "canceled": "Cancelled",
+    "expired": "Expired",
+    "none": "No subscription"
+  }
+}

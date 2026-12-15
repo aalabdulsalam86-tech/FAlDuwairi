@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Daftar design tokens. Components use the semantic names (bg-surface, text-muted, border-border…),
+ * never raw hex values, so light and dark mode stay consistent.
+ */
+:root {
+  --background: #f7f9f8;
+  --surface: #ffffff;
+  --surface-2: #f1f5f3;
+  --foreground: #172520;
+  --muted: #64716c;
+  --border: #e3e9e6;
+  --border-strong: #cfd9d4;
+  --primary: #145c4a;
+  --primary-hover: #0d4034;
+  --primary-foreground: #ffffff;
+  --primary-soft: #def4eb;
+  --primary-soft-foreground: #0d4034;
+  --secondary: #d5a453;
+  --secondary-soft: #f8eedb;
+  --secondary-foreground: #5c4210;
+  --success: #16865d;
+  --success-soft: #e2f4ec;
+  --warning: #d98a18;
+  --warning-text: #95590a;
+  --warning-soft: #fbf0dc;
+  --danger: #d64545;
+  --danger-text: #b83232;
+  --danger-soft: #fbe7e7;
+  --info: #3975d5;
+  --info-soft: #e5eefb;
+  --ring: #145c4a;
+  --shadow-color: 23 37 32;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #0d1412;
+  --surface: #141d1a;
+  --surface-2: #1a2521;
+  --foreground: #e6eeea;
+  --muted: #9aa9a3;
+  --border: #25322e;
+  --border-strong: #34443e;
+  --primary: #3fb58f;
+  --primary-hover: #5cc9a4;
+  --primary-foreground: #06231b;
+  --primary-soft: #133a2f;
+  --primary-soft-foreground: #a9e8d1;
+  --secondary: #e0b567;
+  --secondary-soft: #3a2f19;
+  --secondary-foreground: #f3d9a6;
+  --success: #34c28a;
+  --success-soft: #123528;
+  --warning: #f0a53a;
+  --warning-text: #f3b75d;
+  --warning-soft: #3a2a12;
+  --danger: #f06a6a;
+  --danger-text: #f58b8b;
+  --danger-soft: #3d1a1a;
+  --info: #6c9ceb;
+  --info-soft: #172843;
+  --ring: #5cc9a4;
+  --shadow-color: 0 0 0;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-foreground: var(--primary-soft-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-text: var(--warning-text);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-text: var(--danger-text);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-plex-arabic), var(--font-inter), system-ui, sans-serif;
+  --font-latin: var(--font-inter), var(--font-plex-arabic), system-ui, sans-serif;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+
+  --shadow-card: 0 1px 2px rgb(var(--shadow-color) / 0.04), 0 1px 3px rgb(var(--shadow-color) / 0.06);
+  --shadow-raised: 0 4px 16px rgb(var(--shadow-color) / 0.08), 0 1px 3px rgb(var(--shadow-color) / 0.06);
+}
+
+html[lang="en"] {
+  --font-sans: var(--font-inter), var(--font-plex-arabic), system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100dvh;
+  }
+  html[lang="en"] body {
+    font-family: var(--font-inter), var(--font-plex-arabic), system-ui, sans-serif;
+  }
+  html[lang="ar"] body {
+    font-family: var(--font-plex-arabic), var(--font-inter), system-ui, sans-serif;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--primary-soft);
+    color: var(--primary-soft-foreground);
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+}
+
+@layer utilities {
+  /* Money and counts: Latin digits with fixed widths so columns line up. */
+  .num {
+    font-family: var(--font-inter), var(--font-plex-arabic), system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+    letter-spacing: -0.01em;
+    unicode-bidi: isolate;
+  }
+  .ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+}

@@ -23,3 +23,6 @@ npx -y skills add leonxlnx/taste-skill --skill design-taste-frontend --agent cla
 ```
 
 When using it here: keep Tajawal and RTL, keep the existing brand colours (navy and gold on light), and treat its photo-sourcing and contact rules as not applicable (this is a school platform, not a company site).
+
+## daftar/
+`daftar/` is a separate product (a Next.js SaaS app), not part of this static site. It has its own `daftar/CLAUDE.md`; the design rules above do not apply to it. `_config.yml` excludes it from the GitHub Pages build.
