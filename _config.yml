@@ -1,0 +1,5 @@
+# GitHub Pages (Jekyll) settings for madrisati.com.
+# daftar/ is a separate Next.js app (not part of the site); excluding it keeps its Markdown and
+# templates out of the Pages build.
+exclude:
+  - daftar

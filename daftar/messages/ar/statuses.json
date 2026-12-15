@@ -1,0 +1,99 @@
+{
+  "order": {
+    "draft": "مسودة",
+    "pending": "بانتظار التأكيد",
+    "confirmed": "مؤكد",
+    "preparing": "قيد التجهيز",
+    "ready": "جاهز",
+    "out_for_delivery": "بالطريق",
+    "completed": "مكتمل",
+    "cancelled": "ملغي",
+    "returned": "مرتجع"
+  },
+  "payment": {
+    "unpaid": "غير مدفوع",
+    "partially_paid": "مدفوع جزئياً",
+    "paid": "مدفوع",
+    "partially_refunded": "مسترد جزئياً",
+    "refunded": "مسترد",
+    "overpaid": "مدفوع بزيادة"
+  },
+  "method": {
+    "cash": "كاش",
+    "knet": "كي نت",
+    "bank_transfer": "تحويل بنكي",
+    "payment_link": "رابط دفع",
+    "credit_card": "بطاقة ائتمان",
+    "debit_card": "بطاقة سحب",
+    "apple_pay": "Apple Pay",
+    "other": "أخرى"
+  },
+  "channel": {
+    "instagram": "إنستغرام",
+    "whatsapp": "واتساب",
+    "tiktok": "تيك توك",
+    "snapchat": "سناب شات",
+    "website": "الموقع",
+    "store": "المحل",
+    "storefront": "المتجر الإلكتروني",
+    "other": "أخرى"
+  },
+  "priority": {
+    "normal": "عادي",
+    "high": "مهم",
+    "urgent": "مستعجل"
+  },
+  "fulfillment": {
+    "delivery": "توصيل",
+    "pickup": "استلام من المحل",
+    "none": "بدون توصيل"
+  },
+  "refundReason": {
+    "return": "إرجاع منتج",
+    "compensation": "تعويض أو خصم لاحق",
+    "overpayment": "رد مبلغ زائد",
+    "cancellation": "إلغاء الطلب",
+    "other": "سبب آخر"
+  },
+  "role": {
+    "owner": "المالك",
+    "manager": "مدير",
+    "sales": "موظف مبيعات",
+    "preparation": "موظف تجهيز",
+    "driver": "سائق",
+    "accountant": "محاسب"
+  },
+  "governorate": {
+    "capital": "العاصمة",
+    "hawalli": "حولي",
+    "farwaniya": "الفروانية",
+    "ahmadi": "الأحمدي",
+    "jahra": "الجهراء",
+    "mubarak_al_kabeer": "مبارك الكبير"
+  },
+  "category": {
+    "food": "مأكولات",
+    "desserts": "حلويات",
+    "perfume": "عطور وبخور",
+    "clothing": "ملابس",
+    "flowers": "ورد وهدايا",
+    "services": "خدمات",
+    "handmade": "منتجات يدوية",
+    "ecommerce": "تجارة إلكترونية",
+    "other": "أخرى"
+  },
+  "plan": {
+    "free": "المجانية",
+    "starter": "المبتدئ",
+    "business": "الأعمال",
+    "pro": "الاحترافية"
+  },
+  "subscription": {
+    "trialing": "فترة تجريبية",
+    "active": "فعّال",
+    "past_due": "متأخر الدفع",
+    "canceled": "ملغي",
+    "expired": "منتهي",
+    "none": "بدون اشتراك"
+  }
+}
