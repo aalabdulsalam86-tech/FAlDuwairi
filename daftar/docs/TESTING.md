@@ -89,6 +89,9 @@ Only runs that actually happened are listed here.
 | 2026-12-15 | Local container | `npm run test:db` | 5 files, 21 tests passed |
 | 2026-12-15 | Local container (four runs, each after a fresh `next build`) | `npx playwright test --trace off` | 37 passed, 21 skipped, 0 failed, 0 flaky on each run (about 1 minute) |
 | 2026-12-15 | GitHub Actions (commit 355de53) | Lint, types, unit; database | Passed. The e2e job failed with "No tests found" because the specs were not committed yet |
+| 2026-12-15 | GitHub Actions (commit 14ba91d) | All three jobs | Passed: lint and types; unit 26 files, 331 tests; database 5 files, 21 tests; end-to-end 37 passed, 21 skipped (57 s) |
+
+One earlier run failed before any test ran, because Supabase could not bind port 54324 (Mailpit) on the GitHub runner. The same step passed on the runs before and after it.
 
 The 21 skipped tests are intentional:
 - On the mobile project, 20 data journeys are skipped because they run on the desktop project only.
