@@ -17,6 +17,8 @@ const schema = z.object({
   SUPPORT_EMAIL: z.string().email().optional(),
   BILLING_PROVIDER: z.enum(["sandbox", "myfatoorah", "tap"]).default("sandbox"),
   BILLING_WEBHOOK_SECRET: z.string().min(16).optional(),
+  /** Allows the simulated checkout on a production build (staging only). */
+  BILLING_SANDBOX_ALLOWED: z.enum(["true", "false"]).optional(),
   MYFATOORAH_API_KEY: z.string().optional(),
   MYFATOORAH_BASE_URL: z.string().url().default("https://apitest.myfatoorah.com"),
   TAP_SECRET_KEY: z.string().optional(),

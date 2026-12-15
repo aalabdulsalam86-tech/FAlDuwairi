@@ -8,6 +8,7 @@ import { hasFeature } from "@/lib/entitlements";
 import { visibleNav } from "@/components/shell/nav-config";
 import { DesktopQuickAdd, Header, MobileNav, Sidebar, type QuickAction } from "@/components/shell/app-shell-client";
 import { DemoBannerActions } from "@/components/shell/demo-banner-actions";
+import { AnnouncementBanner } from "./_components/announcement-banner";
 
 export const dynamic = "force-dynamic";
 
@@ -87,6 +88,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             </Link>
           </div>
         ) : null}
+        <AnnouncementBanner />
         <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 pb-28 pt-5 sm:px-6 lg:pb-10">
           <div className="mb-4 hidden justify-end lg:flex">
             <DesktopQuickAdd quickActions={quickActions} />
