@@ -2,7 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { redirect } from "next/navigation";
 import { supabaseServer } from "./supabase";
-import { withUser } from "./db";
+import { isUuid, sql, withUser } from "./db";
 import { AppError } from "./errors";
 
 export interface SessionUser {
@@ -22,13 +22,35 @@ export interface Profile {
   lastBusinessId: string | null;
 }
 
-/** Verified user for this request (JWT signature checked by Supabase), or null. */
-export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
+export interface SessionState {
+  user: SessionUser;
+  /** The account has a verified second factor but this session has not passed it yet (aal1): only /login/mfa may proceed. */
+  mfaRequired: boolean;
+}
+
+/**
+ * Verified session for this request (JWT signature checked by Supabase), before the 2FA gate.
+ * Only the sign-in pages use this directly; everything else uses getSessionUser().
+ * Whether a second factor exists is read from Supabase Auth's own table, never from the cookie session
+ * (the cookie's user object is client-controlled). A soft-deleted account counts as signed out.
+ */
+export const getSessionState = cache(async (): Promise<SessionState | null> => {
   const supabase = await supabaseServer();
   const { data, error } = await supabase.auth.getClaims();
-  if (error || !data?.claims?.sub) return null;
+  if (error || !data?.claims?.sub || !isUuid(data.claims.sub)) return null;
   const claims = data.claims as { sub: string; email?: string; aal?: string };
-  return { id: claims.sub, email: claims.email ?? "", aal: claims.aal === "aal2" ? "aal2" : "aal1" };
+  const user: SessionUser = { id: claims.sub, email: claims.email ?? "", aal: claims.aal === "aal2" ? "aal2" : "aal1" };
+  const [row] = await sql()<{ mfa: boolean; deleted: boolean }[]>`
+    select exists (select 1 from auth.mfa_factors f where f.user_id = ${user.id} and f.status = 'verified') as mfa,
+           exists (select 1 from app.profiles p where p.id = ${user.id} and p.deleted_at is not null) as deleted`;
+  if (row?.deleted) return null;
+  return { user, mfaRequired: user.aal !== "aal2" && Boolean(row?.mfa) };
+});
+
+/** Verified, fully signed-in user for this request (2FA passed when the account has it), or null. */
+export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
+  const state = await getSessionState();
+  return state && !state.mfaRequired ? state.user : null;
 });
 
 /** Loads (and on first visit creates) the profile row for the signed-in user. */

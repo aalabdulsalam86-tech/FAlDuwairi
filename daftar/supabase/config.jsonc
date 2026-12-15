@@ -282,13 +282,22 @@
       //   "sender_name": "Admin"
       // },
 
-      // Uncomment to customize email template
-      // "template": {
-      //   "invite": {
-      //     "subject": "You have been invited",
-      //     "content_path": "./supabase/templates/invite.html"
-      //   }
-      // },
+      // Bilingual templates whose links use token_hash with /auth/confirm, so they work in any browser.
+      // Copy the same subjects and HTML into the hosted project (Authentication → Email Templates).
+      "template": {
+        "confirmation": {
+          "subject": "أكّد بريدك في دفتر · Confirm your Daftar email",
+          "content_path": "./supabase/templates/confirmation.html"
+        },
+        "recovery": {
+          "subject": "إعادة تعيين كلمة المرور · Reset your Daftar password",
+          "content_path": "./supabase/templates/recovery.html"
+        },
+        "email_change": {
+          "subject": "تأكيد البريد الجديد · Confirm your new email",
+          "content_path": "./supabase/templates/email_change.html"
+        }
+      },
 
       // Uncomment to customize notification email template
       // "notification": {

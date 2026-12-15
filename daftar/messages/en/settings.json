@@ -1,1 +1,291 @@
-{}
+{
+  "meta": {
+    "title": "Settings"
+  },
+  "title": "Settings",
+  "description": "Your business details, preferences and account.",
+  "nav": {
+    "label": "Settings sections",
+    "business": "Business profile",
+    "delivery": "Orders & delivery",
+    "invoices": "Invoices",
+    "templates": "WhatsApp messages",
+    "profile": "My profile",
+    "security": "Security",
+    "data": "Export data",
+    "danger": "Delete"
+  },
+  "groups": {
+    "business": "Business",
+    "account": "My account"
+  },
+  "unsaved": "You have unsaved changes",
+  "business": {
+    "title": "Business profile",
+    "description": "How your business appears on invoices and messages.",
+    "name": "Business name",
+    "slug": "Short link name",
+    "slugHint": "English letters, numbers and dashes. Links you already shared stop working if you change it.",
+    "category": "Category",
+    "channels": "Where you sell",
+    "phone": "Business phone",
+    "phoneHint": "Your WhatsApp number for customers",
+    "instagram": "Instagram account",
+    "address": "Address",
+    "addressHint": "Shown on invoices",
+    "orderPrefix": "Order number prefix",
+    "orderPrefixHint": "New orders will be numbered like {example}",
+    "region": "Country and currency",
+    "regionNote": "Country, currency and time zone are fixed after setup so your past amounts and dates stay correct.",
+    "country": "Country",
+    "currency": "Currency",
+    "timezone": "Time zone",
+    "saved": "Business details saved",
+    "logo": {
+      "title": "Logo",
+      "description": "Shown on invoices. JPG, PNG or WebP, up to 2 MB.",
+      "alt": "{name} logo",
+      "none": "No logo yet",
+      "upload": "Upload logo",
+      "change": "Change logo",
+      "remove": "Remove",
+      "removeTitle": "Remove the logo?",
+      "removeBody": "Invoices will show your business name without a logo.",
+      "uploaded": "Logo updated",
+      "removed": "Logo removed"
+    }
+  },
+  "delivery": {
+    "title": "Orders & delivery",
+    "description": "Delivery slots, daily capacity, closed days and delivery fees.",
+    "slots": "Delivery time slots",
+    "slotsHint": "For example 10:00-12:00. Shown when you schedule an order.",
+    "slotNew": "New time slot",
+    "slotAdd": "Add slot",
+    "slotRemove": "Remove {slot}",
+    "noSlots": "No time slots yet.",
+    "capacity": "Daily capacity",
+    "maxOrders": "Maximum orders per day",
+    "maxOrdersHint": "We'll warn you when a day is full. Leave empty for no limit.",
+    "closedDays": "Closed days",
+    "closedDaysHint": "We'll warn you before scheduling a delivery on these days.",
+    "stock": "When should stock go down?",
+    "stockConfirmed": "When the order is confirmed",
+    "stockConfirmedHint": "Reserves items early so you don't oversell.",
+    "stockCompleted": "When the order is completed",
+    "stockCompletedHint": "Stock changes only after delivery.",
+    "zones": "Delivery fees",
+    "zonesHint": "A fee for a whole governorate applies to every area in it, unless you add a fee for a specific area.",
+    "governorate": "Governorate",
+    "area": "Area",
+    "allAreas": "All areas",
+    "fee": "Fee",
+    "active": "Active",
+    "addZone": "Add delivery fee",
+    "removeZone": "Remove this delivery fee",
+    "noZones": "No delivery fees yet. Add one for each governorate or area you deliver to.",
+    "zonesOutsideKuwait": "Delivery fees by area are available for businesses in Kuwait. You can enter the fee on each order.",
+    "zoneRow": "Delivery fee {number}",
+    "saved": "Delivery settings saved"
+  },
+  "weekdays": {
+    "0": "Sunday",
+    "1": "Monday",
+    "2": "Tuesday",
+    "3": "Wednesday",
+    "4": "Thursday",
+    "5": "Friday",
+    "6": "Saturday"
+  },
+  "invoices": {
+    "title": "Invoices",
+    "description": "Numbering, language, look and the text printed on every invoice.",
+    "prefix": "Invoice number prefix",
+    "prefixHint": "Up to 6 English capital letters or numbers",
+    "language": "Invoice language",
+    "languages": {
+      "ar": "Arabic",
+      "en": "English",
+      "bilingual": "Arabic and English"
+    },
+    "theme": "Design",
+    "themes": {
+      "classic": "Classic",
+      "minimal": "Minimal",
+      "bold": "Bold"
+    },
+    "themeLocked": "Available on {plan}",
+    "dueDays": "Payment due after (days)",
+    "dueDaysHint": "0 means due on the invoice date.",
+    "showQr": "Show a QR code",
+    "showQrHint": "Customers can scan it to open the invoice online.",
+    "terms": "Terms and conditions",
+    "footer": "Footer note",
+    "footerPlaceholder": "e.g. Thank you for your order!",
+    "paymentInstructions": "Payment instructions",
+    "paymentInstructionsHint": "e.g. bank transfer details. Printed on your invoices.",
+    "saved": "Invoice settings saved"
+  },
+  "templates": {
+    "title": "WhatsApp messages",
+    "description": "Edit the messages you send customers from an order. You review each message in WhatsApp before sending.",
+    "template": "Message",
+    "language": "Language",
+    "languages": {
+      "ar": "Arabic",
+      "en": "English"
+    },
+    "body": "Message text",
+    "insert": "Insert a field",
+    "insertField": "Insert {field}",
+    "preview": "Preview",
+    "previewHint": "With sample details",
+    "unknown": "These fields aren't recognised and will be sent exactly as typed: <code>{list}</code>",
+    "customised": "Edited",
+    "default": "Default",
+    "reset": "Reset to default",
+    "resetTitle": "Reset this message?",
+    "resetBody": "Your edited text will be replaced with Daftar's default message.",
+    "saved": "Message saved",
+    "resetDone": "Message reset to default",
+    "keys": {
+      "order_confirmation": "Order confirmation",
+      "payment_reminder": "Payment reminder",
+      "order_ready": "Order ready",
+      "out_for_delivery": "Out for delivery",
+      "invoice": "Send invoice"
+    },
+    "fields": {
+      "customer_name": "Customer name",
+      "order_number": "Order number",
+      "order_total": "Order total",
+      "paid_amount": "Paid amount",
+      "remaining_amount": "Remaining amount",
+      "delivery_date": "Delivery date",
+      "delivery_time": "Delivery time",
+      "business_name": "Business name",
+      "payment_link": "Payment link",
+      "invoice_link": "Invoice link",
+      "tracking_link": "Tracking link"
+    },
+    "sample": {
+      "customerName": "Sara",
+      "deliveryDate": "Thursday 18 December",
+      "deliveryTime": "4:00 – 6:00 PM"
+    }
+  },
+  "profile": {
+    "title": "My profile",
+    "description": "Your name and how Daftar looks for you.",
+    "fullName": "Full name",
+    "email": "Email",
+    "emailHint": "Used to sign in. Contact support to change it.",
+    "language": "Language",
+    "theme": "Appearance",
+    "themes": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "Same as device"
+    },
+    "saved": "Profile saved",
+    "emailChanged": "Your email address has been updated."
+  },
+  "security": {
+    "title": "Security",
+    "description": "Your password, two-step verification and signed-in devices.",
+    "password": {
+      "title": "Change password",
+      "description": "Other devices will be signed out after you change it.",
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "Confirm new password",
+      "submit": "Change password",
+      "saved": "Password changed. Other devices were signed out.",
+      "social": "You sign in with Google or Apple, so there's no Daftar password to change."
+    },
+    "mfa": {
+      "title": "Two-step verification",
+      "description": "Ask for a code from an authenticator app (like Google Authenticator or Microsoft Authenticator) when you sign in.",
+      "on": "On",
+      "off": "Off",
+      "enable": "Turn on",
+      "scan": "1. Scan this QR code with your authenticator app",
+      "qrAlt": "QR code for your authenticator app",
+      "manual": "Can't scan? Enter this key instead:",
+      "copy": "Copy key",
+      "copied": "Key copied",
+      "code": "2. Enter the 6-digit code from the app",
+      "verify": "Verify and turn on",
+      "cancel": "Cancel",
+      "enabled": "Two-step verification is on",
+      "addedOn": "Added on {date}",
+      "remove": "Turn off",
+      "removeTitle": "Turn off two-step verification?",
+      "removeBody": "Signing in will need only your password. You can turn it on again any time.",
+      "removed": "Two-step verification is off"
+    },
+    "sessions": {
+      "title": "Signed-in devices",
+      "description": "Lost a phone or signed in on a shared computer? Sign out everywhere, including this device.",
+      "signOutAll": "Sign out of all devices",
+      "confirmTitle": "Sign out of all devices?",
+      "confirmBody": "You'll need to sign in again on every device, including this one.",
+      "confirm": "Sign out everywhere"
+    }
+  },
+  "data": {
+    "title": "Export data",
+    "description": "Download your business data as one ZIP file with a CSV (for Excel) and a JSON copy of each list.",
+    "includes": "The file includes:",
+    "items": {
+      "customers": "Customers",
+      "orders": "Orders and order items",
+      "payments": "Payments",
+      "expenses": "Expenses",
+      "products": "Products",
+      "invoices": "Invoices (details, without PDFs)"
+    },
+    "permissionNote": "Only lists your role can see are included.",
+    "notIncluded": "Images and attachments are not included.",
+    "download": "Download ZIP",
+    "done": "Your export has downloaded"
+  },
+  "danger": {
+    "title": "Delete",
+    "description": "Permanent actions. Please read carefully.",
+    "business": {
+      "title": "Delete this business",
+      "description": "{name} will be closed for you and your team.",
+      "deleted": "Removed: the business from your app and your team's, and everyone's access to it.",
+      "kept": "Kept for legal and accounting records: orders, payments and invoices are retained but no longer shown.",
+      "confirmLabel": "Type <code>{slug}</code> to confirm",
+      "button": "Delete business",
+      "dialogTitle": "Delete {name}?",
+      "dialogBody": "Your team will lose access right away. This can't be undone from the app.",
+      "demo": "This is a demo business. Use “Reset demo” from the banner instead.",
+      "done": "Business deleted"
+    },
+    "account": {
+      "title": "Delete my account",
+      "description": "Your account and personal details will be deleted and you'll be signed out.",
+      "deleted": "Deleted: your name, email, sign-in, preferences, notifications and your demo business. You leave every team you're part of.",
+      "kept": "Kept: orders, payments and invoices of businesses you owned are retained (not shown) for legal and accounting records. Your subscription is cancelled at the end of the current period.",
+      "owns": "You own {count, plural, one {1 business} other {# businesses}}:",
+      "members": "{count, plural, =0 {only you} one {1 member} other {# members}}",
+      "ownsHint": "Delete them or transfer ownership first, or delete them together with your account.",
+      "deleteBusinesses": "Also delete my businesses",
+      "otherTeams": "You're also a member of {count, plural, one {1 other business} other {# other businesses}}. You'll be removed from them.",
+      "word": "Type <code>{word}</code> to confirm",
+      "password": "Your password",
+      "socialHint": "For your security, sign out and sign in again with Google or Apple if it's been more than 15 minutes.",
+      "button": "Delete my account",
+      "dialogTitle": "Delete your account?",
+      "dialogBody": "This can't be undone. You'll be signed out on every device."
+    }
+  },
+  "fieldErrors": {
+    "duplicateZone": "There's already a fee for this area",
+    "confirmationMismatch": "The text doesn't match. Type it exactly as shown.",
+    "dueDaysRange": "Enter a number of days from 0 to 365"
+  }
+}

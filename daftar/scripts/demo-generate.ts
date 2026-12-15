@@ -37,6 +37,10 @@ async function main() {
     const { data, error } = await admin.auth.admin.createUser({ email, password, email_confirm: true });
     if (error || !data.user) throw new Error(`Could not create user: ${error?.message}`);
     userId = data.user.id;
+  } else if (password) {
+    // Local convenience: --password also resets the password of an existing local user.
+    const { error } = await admin.auth.admin.updateUserById(userId, { password });
+    if (error) throw new Error(`Could not update password: ${error.message}`);
   }
   const locale = values.locale === "en" ? "en" : "ar";
   await withSystem((tx) => tx`insert into app.profiles (id, email, locale) values (${userId!}, ${email}, ${locale}) on conflict (id) do nothing`);
