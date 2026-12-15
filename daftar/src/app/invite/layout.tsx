@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Wordmark } from "@/components/shell/logo";
 import { LanguageSwitch } from "@/components/shell/language-switch";
+import { ClientMessages } from "@/i18n/client-messages";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +19,9 @@ export default async function InviteLayout({ children }: { children: React.React
         <LanguageSwitch />
       </header>
       <main id="main" className="flex flex-1 justify-center px-4 pb-10 pt-2 sm:items-center sm:pt-0">
-        <div className="w-full max-w-md">{children}</div>
+        <div className="w-full max-w-md">
+          <ClientMessages area="invite">{children}</ClientMessages>
+        </div>
       </main>
     </div>
   );

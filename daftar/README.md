@@ -97,7 +97,7 @@ daftar/
 - Product performance revenue is before order-level discounts; reports use net figures.
 - PDFs need Chromium on the server; if it fails, exports fall back to a print view ("Save as PDF").
 - The privacy policy and terms are drafts that need a lawyer's review; no legal or tax compliance is claimed.
-- Lighthouse scores have not been measured on a production deployment yet.
+- Lighthouse mobile performance is 76–86 (simulated) and 89–96 (DevTools throttling) on a local build, below the target of 90; see docs/TESTING.md. Not measured on a production deployment yet.
 
 ## License
 

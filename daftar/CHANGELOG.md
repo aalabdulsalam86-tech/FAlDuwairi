@@ -33,10 +33,12 @@ All notable changes to Daftar. Dates are in Kuwait time.
 - Marketing site (landing, features, pricing, about, FAQ, contact, privacy and terms drafts), SEO, PWA.
 - Demo business generator ("Rose Desserts") with reset, using an unallocated phone range.
 - Sentry-compatible error reporting hook and `/api/health`.
-- Tests: 323 unit tests, 21 database tests (constraints, RLS, concurrency, retention), and Playwright end-to-end tests
+- Tests: 331 unit tests, 21 database tests (constraints, RLS, concurrency, retention), and Playwright end-to-end tests
   for all 22 journeys from the specification plus axe accessibility checks, on mobile and desktop. See docs/TESTING.md.
 
 ### Changed during the phase
+- Each area of the site sends the browser only the message namespaces it uses (the home page HTML went from 422 KB to
+  270 KB); a unit test checks components against these lists.
 - When the monthly order limit is reached, the order form shows an upgrade prompt and the order page's message offers
   an upgrade button, instead of an error toast alone.
 - Removed `exceljs` (vulnerable dependencies) in favour of a small tested XLSX writer; `npm audit` reports 0 issues.

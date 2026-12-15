@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Wordmark } from "@/components/shell/logo";
 import { LanguageSwitch } from "@/components/shell/language-switch";
+import { ClientMessages } from "@/i18n/client-messages";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +19,9 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
         <LanguageSwitch />
       </header>
       <main id="main" className="flex flex-1 justify-center px-4 pb-10 pt-2 sm:items-center sm:pt-0">
-        <div className="w-full max-w-md">{children}</div>
+        <div className="w-full max-w-md">
+          <ClientMessages area="auth">{children}</ClientMessages>
+        </div>
       </main>
       <footer className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 pb-6 text-xs text-muted">
         <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-foreground hover:underline">
