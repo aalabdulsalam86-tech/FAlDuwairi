@@ -26,15 +26,15 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const nav = visibleNav(ctx.permissions).map((n) => ({ key: n.key, href: n.href, group: n.group, label: t(n.key === "home" ? "dashboard" : n.key) }));
   const groups = { sales: t("groups.sales"), money: t("groups.money"), operations: t("groups.operations"), account: t("groups.account") };
   const p = ctx.permissions;
+  const ent = ctx.entitlements;
   const quickActions: QuickAction[] = [
     ...(p.has("orders.write") ? [{ key: "order" as const, href: "/app/orders/new", label: t("newOrder") }] : []),
     ...(p.has("customers.write") ? [{ key: "customer" as const, href: "/app/customers?new=1", label: t("newCustomer") }] : []),
-    ...(p.has("expenses.write") ? [{ key: "expense" as const, href: "/app/expenses?new=1", label: t("newExpense") }] : []),
-    ...(p.has("payments.write") ? [{ key: "payment" as const, href: "/app/payments?new=1", label: t("newPayment") }] : []),
+    ...(p.has("expenses.write") && hasFeature(ent, "expenses") ? [{ key: "expense" as const, href: "/app/expenses?new=1", label: t("newExpense") }] : []),
+    ...(p.has("payments.write") && hasFeature(ent, "payments") ? [{ key: "payment" as const, href: "/app/payments?new=1", label: t("newPayment") }] : []),
     ...(p.has("products.write") ? [{ key: "product" as const, href: "/app/products?new=1", label: t("newProduct") }] : []),
     ...(p.has("invoices.write") ? [{ key: "invoice" as const, href: "/app/invoices?new=1", label: t("newInvoice") }] : []),
   ];
-  const ent = ctx.entitlements;
   const ownsMultiple = hasFeature(ent, "multi_business");
 
   const shellProps = {
