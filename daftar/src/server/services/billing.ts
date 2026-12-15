@@ -115,8 +115,13 @@ export async function getSubscriptionOverview(ctx: BusinessContext): Promise<Sub
           [ctx.userId],
         )
       : [];
-    const [orders] = await tx<{ value: number }[]>`select coalesce(sum(value), 0)::int as value from app.usage_counters
-      where business_id = ${ctx.business.id} and metric = 'orders' and period = ${month}`;
+    // Demo orders are not counted against a plan (the counter stays at zero), so show what the demo's records hold.
+    const [orders] = ctx.business.isDemo
+      ? await tx<{ value: number }[]>`select count(*)::int as value from app.orders
+          where business_id = ${ctx.business.id} and status <> 'draft' and deleted_at is null
+            and to_char(created_at at time zone ${ctx.business.timezone}, 'YYYY-MM') = ${month}`
+      : await tx<{ value: number }[]>`select coalesce(sum(value), 0)::int as value from app.usage_counters
+          where business_id = ${ctx.business.id} and metric = 'orders' and period = ${month}`;
     const [products] = await tx<{ count: number }[]>`select count(*)::int as count from app.products
       where business_id = ${ctx.business.id} and deleted_at is null`;
     const [users] = await tx<{ count: number }[]>`select count(*)::int as count from app.business_members
