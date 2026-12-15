@@ -6,6 +6,7 @@ import { ArrowRight, ShieldCheck } from "lucide-react";
 import { getProfile, getSessionUser } from "@/server/auth";
 import { Wordmark } from "@/components/shell/logo";
 import { LanguageSwitch } from "@/components/shell/language-switch";
+import { ClientMessages } from "@/i18n/client-messages";
 import { AdminNav, ADMIN_NAV } from "./_components/admin-nav";
 
 export const dynamic = "force-dynamic";
@@ -34,7 +35,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <Wordmark locale={locale} />
           <LanguageSwitch compact />
         </header>
-        <main className="mx-auto max-w-lg px-4 py-8">{children}</main>
+        <main className="mx-auto max-w-lg px-4 py-8">
+          <ClientMessages area="admin">{children}</ClientMessages>
+        </main>
       </div>
     );
   }
@@ -66,7 +69,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <AdminNav labels={labels} label={t("navLabel")} />
         </aside>
         <main id="admin-main" className="min-w-0 flex-1 pb-16">
-          {children}
+          <ClientMessages area="admin">{children}</ClientMessages>
         </main>
       </div>
     </div>

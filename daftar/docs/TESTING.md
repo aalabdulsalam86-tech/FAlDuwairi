@@ -42,7 +42,7 @@ npx playwright test -g "J16" --trace off --project desktop
 | Entitlements and plan limits | `unit/entitlements.test.ts`, `unit/demo-plan.test.ts`, `unit/landing.test.ts` (advertised features match the migrations), `db/orders.test.ts` (Free plan monthly limit) |
 | Billing | `unit/billing.test.ts` (webhook signatures and the 5-minute window, sandbox deliveries, MyFatoorah and Tap refusing payments until verified, prices) and e2e J17 and J22 |
 | Auth | `unit/auth.test.ts`, `unit/onboarding.test.ts`, e2e J1, J2 and the sign-in tests |
-| Arabic and English | `unit/i18n.test.ts`: identical keys and ICU placeholders in both languages. E2e J20 checks the language switch and direction |
+| Arabic and English | `unit/i18n.test.ts`: identical keys and ICU placeholders in both languages. `unit/client-messages.test.ts`: each area's components only use namespaces that area sends to the browser. E2e J20 checks the language switch and direction |
 | RTL and responsive | E2e J20 (`dir` and `lang` on `<html>`) and J21 (bottom navigation on Pixel 7, sidebar on desktop) |
 | Accessibility | `e2e/a11y.spec.ts`: axe-core (WCAG 2.0, 2.1 and 2.2 A/AA rules) on the landing page, sign-in, dashboard and new order form, on both projects |
 | Reports and exports | `unit/reports.test.ts`, `unit/xlsx.test.ts`, e2e J13 and J19 |
@@ -85,9 +85,9 @@ Only runs that actually happened are listed here.
 
 | Date | Where | Command | Result |
 |---|---|---|---|
-| 2026-12-15 | Local container | `npm test` | 25 files, 323 tests passed |
+| 2026-12-15 | Local container | `npm test` | 26 files, 331 tests passed |
 | 2026-12-15 | Local container | `npm run test:db` | 5 files, 21 tests passed |
-| 2026-12-15 | Local container (three runs, after a fresh `next build`) | `npx playwright test --trace off` | 37 passed, 21 skipped, 0 failed, 0 flaky on each run (about 1 minute) |
+| 2026-12-15 | Local container (four runs, each after a fresh `next build`) | `npx playwright test --trace off` | 37 passed, 21 skipped, 0 failed, 0 flaky on each run (about 1 minute) |
 | 2026-12-15 | GitHub Actions (commit 355de53) | Lint, types, unit; database | Passed. The e2e job failed with "No tests found" because the specs were not committed yet |
 
 The 21 skipped tests are intentional:
@@ -96,11 +96,29 @@ The 21 skipped tests are intentional:
 
 The mobile project runs the language switch, mobile navigation, sign-in form and accessibility checks.
 
+## Lighthouse (local production build)
+
+Lighthouse 12.8.2, mobile profile, run 2026-12-15 against `next start` on the test container (not a CDN). The scores are medians of three runs per page. Simulated throttling is the Lighthouse default; it replays everything that loaded before the first paint (fonts and scripts) on a slow 4G model.
+
+| Page | Performance (simulated) | LCP (simulated) | Performance (DevTools throttling) | LCP (DevTools) | TBT (DevTools) | CLS | Accessibility | Best practices | SEO |
+|---|---|---|---|---|---|---|---|---|---|
+| `/` | 76–79 | 4.6–4.8 s | 89 | 2.1 s | ~350 ms | 0.003 | 100 | 100 | 100 |
+| `/login` | 86 | 4.1 s | 90–96 | 1.9–2.6 s | 160–190 ms | 0 | 100 | 96 | 63 (deliberately `noindex`) |
+| `/pricing` | 84–86 | 3.6–4.4 s | not measured | | | 0 | 98 | 100 | 100 |
+
+The performance target (above 90 on mobile) is not met under simulated throttling. Under DevTools throttling, LCP is within 2.5 s, but the home page's blocking time from hydrating the landing page is too high. Already done:
+- Each page sends the browser only the message namespaces its area uses. The home page HTML went from 422 KB to 270 KB, and the login page to 57 KB.
+
+Next steps:
+- Smaller font payload (four weights of IBM Plex Sans Arabic in two subsets, about 244 KB in all).
+- Less client JavaScript on the landing page.
+- Measure on the production domain.
+
 ## Known gaps
 
 - **Exports.** End-to-end tests check CSV only. Excel output is checked by the unit tests and was opened once with openpyxl. PDF output is not checked automatically, because it needs Chromium at run time and falls back to the print view.
 - **Not-found pages.** Pages for another business's records render the not-found page but return HTTP 200, because the app's loading boundary starts streaming before the page decides. No data is sent. J18 asserts the page content, not the status code.
-- **Performance.** Lighthouse is not part of CI. Run it by hand against a production build; see [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md).
+- **Performance.** Lighthouse is not part of CI. See the measurements above, and [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md) for the check on the production domain.
 - **No visual regression tests.** Layout at 320px is checked by hand and by the mobile project's journeys, not by screenshot comparison.
 - **External services.** Live MyFatoorah or Tap payments, Resend email, Sentry delivery and Google or Apple sign-in are not tested. They need real accounts and credentials. Local email goes to Mailpit.
 - **Load.** No load or soak tests yet; see [ROADMAP.md](ROADMAP.md).

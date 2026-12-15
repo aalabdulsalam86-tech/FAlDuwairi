@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
+import { allClientMessagesExcept, APP_EXCLUDED_MESSAGES } from "@/i18n/client-messages";
 import { AlertTriangle, FlaskConical } from "lucide-react";
 import { requireBusiness } from "@/server/context";
 import { tenantTx } from "@/server/context";
@@ -50,7 +52,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     demoEnabled: env().DEMO_ENABLED,
   };
 
+  const clientMessages = await allClientMessagesExcept(APP_EXCLUDED_MESSAGES);
   return (
+    <NextIntlClientProvider messages={clientMessages}>
     <div className="flex min-h-dvh">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2">
         {tc("skipToContent")}
@@ -98,5 +102,6 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       </div>
       <MobileNav nav={nav} groups={groups} quickActions={quickActions} />
     </div>
+    </NextIntlClientProvider>
   );
 }
