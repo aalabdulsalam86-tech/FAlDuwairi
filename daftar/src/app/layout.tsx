@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Arabic, Inter } from "next/font/google";
 import { headers } from "next/headers";
 import { NextIntlClientProvider } from "next-intl";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { dirFor } from "@/i18n/config";
 import { Toaster } from "@/components/shell/toaster";
 import { ServiceWorkerRegistrar } from "@/components/shell/sw-registrar";
@@ -59,13 +59,15 @@ const themeScript = `(function(){try{var t=localStorage.getItem('daftar-theme')|
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = await getLocale();
   const nonce = (await headers()).get("x-nonce") ?? undefined;
+  // The marketing copy (~45 KB) is rendered on the server only; keep it out of every page's client payload.
+  const { landing: _landing, ...clientMessages } = await getMessages();
   return (
     <html lang={locale} dir={dirFor(locale)} className={`${plexArabic.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={clientMessages}>
           {children}
           <Toaster dir={dirFor(locale)} />
           <ServiceWorkerRegistrar />

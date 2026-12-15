@@ -2,5 +2,852 @@
   "meta": {
     "title": "Daftar | Your business, organized.",
     "description": "Daftar keeps your orders, payments, customers and profit in one place. Built for small businesses in Kuwait."
+  },
+  "og": {
+    "alt": "Daftar: Your business, organized."
+  },
+  "nav": {
+    "home": "Daftar home page",
+    "main": "Main navigation",
+    "features": "Features",
+    "pricing": "Pricing",
+    "about": "About",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "demo": "Demo",
+    "login": "Log in",
+    "start": "Start free",
+    "menu": "Menu",
+    "closeMenu": "Close menu"
+  },
+  "footer": {
+    "tagline": "Your business, organized. Orders, customers, payments and profit in one place.",
+    "madeFor": "Made for home businesses in Kuwait",
+    "product": "Product",
+    "company": "Daftar",
+    "legal": "Legal",
+    "settings": "Language and appearance",
+    "rights": "© {year} Daftar"
+  },
+  "hero": {
+    "eyebrow": "For Instagram and WhatsApp sellers in Kuwait",
+    "title": "Your whole business, <hl>in one Daftar</hl>",
+    "subtitle": "Organize your orders, track payments and know your profit, easily, from your phone.",
+    "primary": "Start free",
+    "secondary": "Try the demo",
+    "note": "No bank card · No accounting know-how",
+    "trial": "Includes a {days}-day free trial of the Business plan"
+  },
+  "preview": {
+    "label": "Example · fictional data",
+    "ariaLabel": "Interactive preview of the Daftar app",
+    "business": "Rose Desserts",
+    "tabs": {
+      "orders": "Orders",
+      "payments": "Payments",
+      "profit": "Profit"
+    },
+    "orders": {
+      "filterLabel": "Filter orders",
+      "all": "All",
+      "today": "Today",
+      "unpaid": "Balance due",
+      "empty": "No orders match this filter",
+      "whenToday": "Today",
+      "whenTomorrow": "Tomorrow"
+    },
+    "customers": [
+      "Noura",
+      "Sara",
+      "Khalid",
+      "Maryam",
+      "Dana"
+    ],
+    "products": [
+      "Chocolate cake",
+      "Mini cheesecake box ×2",
+      "Custom birthday cake",
+      "Cookies box ×3",
+      "Chocolate gift box"
+    ],
+    "payments": {
+      "collected": "Collected",
+      "outstanding": "Still owed",
+      "owesTitle": "Who still owes you?",
+      "record": "Record payment",
+      "recordAria": "Record payment from {name}",
+      "allPaid": "All payments are in. Nobody owes you anything.",
+      "reset": "Reset example"
+    },
+    "profit": {
+      "period": "This month",
+      "sales": "Sales",
+      "productCosts": "Product costs",
+      "grossProfit": "Gross profit",
+      "directCosts": "Packaging and delivery",
+      "expenses": "Operating expenses (ads and more)",
+      "operatingProfit": "Operating profit",
+      "margin": "Gross margin {value}",
+      "estimated": "Estimated",
+      "estimatedNote": "One product has no cost recorded, so profit is an estimate.",
+      "addCost": "Add the missing cost",
+      "exactNote": "Every cost is recorded, so the figure is exact.",
+      "undo": "Undo"
+    }
+  },
+  "problems": {
+    "eyebrow": "Sound familiar?",
+    "title": "Selling online is fun. Keeping track isn't.",
+    "items": [
+      {
+        "title": "Orders getting lost between WhatsApp and Instagram?",
+        "body": "The order is in a DM, the address in another chat and the delivery time in your head. One missed order is enough to ruin the day."
+      },
+      {
+        "title": "Forgetting who paid and who still owes you?",
+        "body": "A deposit here, a transfer there, cash on delivery. By the end of the month you're not sure who owes what."
+      },
+      {
+        "title": "Selling a lot but not sure how much you made?",
+        "body": "Sales look great, but after ingredients, packaging, delivery and ads, how much is really left?"
+      }
+    ]
+  },
+  "steps": {
+    "eyebrow": "How it works",
+    "title": "Daftar sorts it out in three steps",
+    "items": [
+      {
+        "title": "Record the order",
+        "body": "Add an order quickly from your phone: customer, items, deposit and delivery time."
+      },
+      {
+        "title": "Track payment and delivery",
+        "body": "See who paid, who still owes, and which orders go out today and where."
+      },
+      {
+        "title": "Know your profit",
+        "body": "Daftar works out profit after costs and expenses, and tells you when a figure is an estimate because a cost is missing."
+      }
+    ]
+  },
+  "features": {
+    "eyebrow": "Features",
+    "title": "Everything you need to run your business",
+    "subtitle": "Simple tools made for selling on Instagram and WhatsApp, not a complicated accounting program.",
+    "more": "See all features",
+    "items": {
+      "orders": {
+        "title": "Orders",
+        "body": "Fast entry on your phone and clear statuses from confirmed to delivered.",
+        "points": [
+          "Deposits, balances and refunds",
+          "Duplicate a previous order in one tap",
+          "Board view by status",
+          "Full Kuwaiti address: governorate, area, block and PACI number"
+        ]
+      },
+      "customers": {
+        "title": "Customers",
+        "body": "A simple profile for every customer with their orders, balance and notes.",
+        "points": [
+          "Segments, tags and notes",
+          "Each customer's balance: paid and still owed",
+          "Import and export your customer list"
+        ]
+      },
+      "payments": {
+        "title": "Payments",
+        "body": "Record every payment yourself: deposit, remaining balance or refund.",
+        "points": [
+          "A ready “who owes me” list",
+          "Cash, KNET, bank transfer or payment link",
+          "Daftar doesn't collect money for you; it keeps a tidy record of your payments"
+        ]
+      },
+      "profit": {
+        "title": "Profit",
+        "body": "See your real profit after product costs and expenses.",
+        "points": [
+          "Gross profit and operating profit",
+          "Direct costs such as packaging and delivery",
+          "Missing costs are marked “estimated”, never counted as zero"
+        ]
+      },
+      "invoices": {
+        "title": "Invoices and quotations",
+        "body": "Invoices and quotations in Arabic and English, ready as PDF.",
+        "points": [
+          "A public link to share with your customer",
+          "Share on WhatsApp",
+          "Your logo on the invoice"
+        ]
+      },
+      "inventory": {
+        "title": "Inventory",
+        "body": "Know how much of each product is left before it runs out.",
+        "points": [
+          "Low stock alerts",
+          "A log of every stock movement",
+          "Stock deducted automatically with orders"
+        ]
+      },
+      "delivery": {
+        "title": "Delivery schedule",
+        "body": "A calendar of what's due today and tomorrow, and where it's going.",
+        "points": [
+          "Delivery times on a calendar",
+          "A maps link for every address",
+          "Drivers see only the deliveries assigned to them"
+        ]
+      },
+      "reports": {
+        "title": "Reports",
+        "body": "Sales, profit and expense reports for any period you choose.",
+        "points": [
+          "Export to CSV, Excel and PDF",
+          "Compare with the previous period",
+          "Sales, profit and expenses by period"
+        ]
+      }
+    },
+    "extras": {
+      "title": "Also included",
+      "items": {
+        "whatsapp": {
+          "title": "WhatsApp templates",
+          "body": "Ready messages for order confirmations and payment reminders. They open in WhatsApp and you press send yourself."
+        },
+        "team": {
+          "title": "Team roles",
+          "body": "Add your team. Each person sees only what their role needs: sales, preparation, delivery or accounting."
+        },
+        "theme": {
+          "title": "Light and dark mode",
+          "body": "Easy on the eyes, day or night."
+        },
+        "language": {
+          "title": "Arabic and English",
+          "body": "The app and your invoices in both languages."
+        }
+      }
+    }
+  },
+  "categories": {
+    "eyebrow": "Who it's for",
+    "title": "Made for every home business",
+    "subtitle": "Whether you sell desserts, perfumes or abayas, Daftar fits the way you work.",
+    "items": {
+      "desserts": "Desserts and cakes",
+      "perfumes": "Perfumes and incense",
+      "abayas": "Abayas and fashion",
+      "flowers": "Flowers and arrangements",
+      "handmade": "Handmade crafts",
+      "gifts": "Gifts and wrapping",
+      "food": "Home cooking",
+      "accessories": "Accessories"
+    }
+  },
+  "demoCta": {
+    "title": "Try Daftar before you start",
+    "body": "Open a demo business full of fictional data for a dessert shop: orders, customers, payments and profit. Try everything freely; it's kept apart from your real data.",
+    "button": "Open the demo",
+    "points": [
+      "Entirely fictional data",
+      "Reset it to the start any time",
+      "Separate from your real business"
+    ]
+  },
+  "pricing": {
+    "eyebrow": "Pricing",
+    "title": "Simple pricing that grows with you",
+    "subtitle": "Start free and change plans whenever you need.",
+    "billing": {
+      "legend": "Billing period",
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "yearlyBadge": "2 months free"
+    },
+    "free": "Free",
+    "noSubscription": "No subscription needed",
+    "perMonth": "/ month",
+    "perYear": "/ year",
+    "yearlyNote": "Pay for 10 months, use 12",
+    "trialBadge": "{days}-day free trial",
+    "plans": {
+      "free": "To get started and try the Daftar way",
+      "starter": "For a growing one-person business",
+      "business": "For a business with a small team",
+      "pro": "For several businesses and a bigger team"
+    },
+    "cta": {
+      "free": "Start free",
+      "trial": "Start the free trial",
+      "paid": "Get started"
+    },
+    "limits": {
+      "orders": "{count} orders a month",
+      "ordersUnlimited": "Unlimited orders",
+      "products": "{count} products",
+      "productsUnlimited": "Unlimited products",
+      "usersOne": "1 user",
+      "users": "{count} users",
+      "businessesOne": "1 business",
+      "businesses": "{count} businesses"
+    },
+    "includes": "Includes:",
+    "everythingIn": "Everything in {plan}, plus:",
+    "features": {
+      "dashboard": "Dashboard with your key numbers",
+      "customers": "Customer management",
+      "invoices": "PDF invoices and quotations",
+      "whatsapp": "WhatsApp message templates",
+      "export": "Export your data",
+      "expenses": "Expense tracking",
+      "profit": "Profit tracking",
+      "payments": "Payment tracking and balances",
+      "calendar": "Delivery calendar",
+      "reports": "Reports",
+      "invoice_branding": "Your logo on invoices",
+      "inventory": "Inventory and low-stock alerts",
+      "advanced_reports": "Advanced reports",
+      "segments": "Customer segments",
+      "invoice_themes": "Extra invoice designs",
+      "recurring_expenses": "Recurring expenses",
+      "csv_import": "Import from CSV",
+      "team": "Team and roles",
+      "priority_support": "Priority support",
+      "custom_permissions": "Custom permissions",
+      "multi_business": "Several businesses on one account",
+      "extended_audit": "Extended activity log"
+    },
+    "compare": {
+      "title": "Compare plans",
+      "caption": "Limits and features of each plan",
+      "feature": "Feature",
+      "limits": "Limits",
+      "featuresGroup": "Features",
+      "orders": "Orders per month",
+      "products": "Products",
+      "users": "Users",
+      "businesses": "Businesses",
+      "unlimited": "Unlimited",
+      "included": "Included",
+      "notIncluded": "Not included"
+    },
+    "seeAll": "See the full comparison",
+    "currencyNote": "Prices are in Kuwaiti dinars.",
+    "fairUse": "“Unlimited” means fair use for a business of normal size.",
+    "trial": {
+      "title": "{days}-day free trial of the Business plan",
+      "body": "Try everything in the Business plan for {days} days without a bank card. If you don't subscribe afterwards, your account simply moves to the Free plan and all your data stays."
+    },
+    "billingFaqTitle": "Billing questions",
+    "billingFaq": [
+      {
+        "q": "If I downgrade, is my data deleted?",
+        "a": "No. Nothing is deleted when you move to a smaller plan or your subscription ends. Your orders and customers stay; the new plan's limits only apply to what you add next, and you can export your data at any time."
+      },
+      {
+        "q": "What happens after the free trial?",
+        "a": "If you don't subscribe, your account moves to the Free plan automatically. We don't ask for a card for the trial, so there's no surprise charge."
+      },
+      {
+        "q": "How does yearly billing work?",
+        "a": "A year costs the same as 10 months, so you get two months free compared with paying monthly."
+      },
+      {
+        "q": "Does one subscription cover all my businesses?",
+        "a": "Your subscription belongs to your account and covers the businesses you own, within your plan's limit. The Pro plan lets you run more than one business."
+      },
+      {
+        "q": "What does “unlimited” mean?",
+        "a": "There's no fixed cap on orders or products, under fair use for a business of normal size."
+      },
+      {
+        "q": "Can I cancel any time?",
+        "a": "Yes. Your plan keeps working until the end of the period you paid for, then your account moves to the Free plan and your data stays."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Questions",
+    "title": "Frequently asked questions",
+    "more": "All questions",
+    "groups": {
+      "general": "General",
+      "orders": "Orders and customers",
+      "money": "Payments and profit",
+      "data": "Data and security",
+      "billing": "Subscription and billing"
+    },
+    "general": [
+      {
+        "q": "What is Daftar?",
+        "a": "Daftar is a web app that helps people selling on Instagram and WhatsApp keep their orders, customers and payments organized and see their profit, from a phone or a computer."
+      },
+      {
+        "q": "Do I need accounting experience?",
+        "a": "No. You record orders and expenses in plain words and Daftar does the maths. If a cost is missing, it tells you the profit is an estimate."
+      },
+      {
+        "q": "Does it work on my phone?",
+        "a": "Yes. Daftar is designed for phones first, and you can add it to your home screen like an app."
+      },
+      {
+        "q": "Does Daftar send WhatsApp messages to my customers?",
+        "a": "It never sends anything on its own. It prepares the message and opens WhatsApp, and you press send."
+      },
+      {
+        "q": "Does Daftar collect payments from my customers?",
+        "a": "No. Daftar is a record of your payments: you log deposits, balances and refunds yourself, and you get paid the way you already do."
+      },
+      {
+        "q": "Can I try it first?",
+        "a": "Yes. Create a free account and open a demo business with fictional data. You can also try the Business plan for free, with no card."
+      },
+      {
+        "q": "Which languages does it support?",
+        "a": "Arabic and English, and you can switch at any time. Invoices can be in both languages."
+      }
+    ],
+    "orders": [
+      {
+        "q": "Can I record a deposit?",
+        "a": "Yes. Add the deposit with the order; Daftar works out the balance and keeps the order on the “who owes me” list until it's fully paid."
+      },
+      {
+        "q": "Does it support Kuwaiti addresses?",
+        "a": "Yes: governorate, area, block, street, avenue, house and PACI number, plus a maps link."
+      },
+      {
+        "q": "How do I track order status?",
+        "a": "Each order has a status such as confirmed, preparing, ready, out for delivery and completed. View them as a list or as a board by status."
+      },
+      {
+        "q": "Can I import my existing customers?",
+        "a": "Yes, from a CSV file on the Business plan and above. You can export them at any time on every plan."
+      }
+    ],
+    "money": [
+      {
+        "q": "How does Daftar calculate profit?",
+        "a": "Gross profit is sales minus product costs. Operating profit is gross profit minus direct costs (like packaging and delivery) and operating expenses (like ads and rent)."
+      },
+      {
+        "q": "Why is my profit marked “estimated”?",
+        "a": "If a product has no cost recorded, we don't count it as zero. We mark the figure as an estimate until you add the cost."
+      },
+      {
+        "q": "Does Daftar replace an accountant?",
+        "a": "No. It helps you understand your numbers day to day, but it doesn't replace an accountant or tax or legal advice when you need it."
+      }
+    ],
+    "data": [
+      {
+        "q": "Is my data safe?",
+        "a": "Each business's data is kept apart from every other business inside the database, connections are encrypted and files are stored privately. The security section on the home page has the details."
+      },
+      {
+        "q": "Can I take my data out?",
+        "a": "Yes. Export your orders, customers and reports at any time as CSV, Excel or PDF."
+      },
+      {
+        "q": "Can I delete my account?",
+        "a": "Yes. You can ask for your business and its data to be deleted. The privacy policy explains how."
+      },
+      {
+        "q": "Who on my team can see what?",
+        "a": "Each member sees what their role allows. For example, a driver sees only the deliveries assigned to them, and product costs are visible only to roles that need them."
+      }
+    ]
+  },
+  "security": {
+    "eyebrow": "Security and privacy",
+    "title": "Your data is protected",
+    "subtitle": "We take your business data and your customers' data seriously.",
+    "items": {
+      "isolation": {
+        "title": "Every business kept apart",
+        "body": "Each business's data is separated with row-level security rules inside the database itself."
+      },
+      "https": {
+        "title": "Encrypted connections",
+        "body": "Everything between your device and Daftar travels over HTTPS."
+      },
+      "files": {
+        "title": "Private files",
+        "body": "Photos and files sit in private storage and open through links that expire."
+      },
+      "roles": {
+        "title": "Roles and permissions",
+        "body": "Each team member sees only what their job needs."
+      },
+      "export": {
+        "title": "Your data is yours",
+        "body": "Export your data whenever you want."
+      }
+    },
+    "privacyLink": "Read the privacy policy"
+  },
+  "support": {
+    "eyebrow": "Support",
+    "title": "Help when you need it",
+    "inAppTitle": "In-app help",
+    "inAppBody": "Short guides for every step, under Help once you're signed in.",
+    "inAppLink": "Open help",
+    "contactTitle": "Contact form",
+    "contactBody": "Send us your question or feedback and we'll reply by the email or phone number you give us.",
+    "contactLink": "Contact us"
+  },
+  "finalCta": {
+    "title": "Get your business organized today",
+    "body": "Sign up free and record your first order today."
+  },
+  "pages": {
+    "features": {
+      "title": "Features",
+      "description": "Orders, customers, payments, profit, invoices, inventory, delivery schedule and reports: everything a home business in Kuwait needs, in one app.",
+      "heading": "All your business tools in one place",
+      "intro": "Daftar is built around how you actually sell: orders that arrive on WhatsApp and Instagram, deposits, deliveries across Kuwait, and the question every seller asks at the end of the month."
+    },
+    "pricing": {
+      "title": "Pricing",
+      "description": "Daftar plans in Kuwaiti dinars: Free, Starter, Business and Pro. Start free with no bank card and try the Business plan for free."
+    },
+    "about": {
+      "title": "About Daftar",
+      "description": "Daftar helps home businesses in Kuwait organize orders, payments, customers and profit, in Arabic first."
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "description": "Answers about Daftar: orders, payments, profit, your data, security and subscriptions."
+    },
+    "contact": {
+      "title": "Contact us",
+      "description": "Questions about Daftar or need a hand? Send us a message."
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "description": "What data Daftar stores, why, who processes it, how long we keep it, and how to export or delete it."
+    },
+    "terms": {
+      "title": "Terms of use",
+      "description": "The terms for using Daftar."
+    },
+    "demo": {
+      "title": "Demo",
+      "description": "Explore Daftar with a fictional dessert shop full of sample orders, customers, payments and profit."
+    },
+    "offline": {
+      "title": "You're offline",
+      "description": "Daftar needs an internet connection."
+    }
+  },
+  "about": {
+    "eyebrow": "About us",
+    "heading": "Daftar is built for home businesses in Kuwait",
+    "intro": "Many successful businesses in Kuwait start at home: desserts, perfumes, abayas, flowers and handmade crafts. Selling happens on Instagram and WhatsApp, and the bookkeeping ends up spread across chats, notebooks and the owner's memory. Daftar brings all of it into one simple place.",
+    "missionTitle": "Our goal",
+    "mission": "That every seller can see at a glance which orders are due, who still owes money and how much they really earned, without jargon or complicated software.",
+    "principlesTitle": "What we believe",
+    "principles": [
+      {
+        "title": "Arabic first",
+        "body": "Daftar is designed in Arabic from the start, not translated, with English for those who need it."
+      },
+      {
+        "title": "Honest numbers",
+        "body": "If a cost is missing, we tell you the profit is an estimate. We don't guess or flatter the numbers."
+      },
+      {
+        "title": "You stay in control",
+        "body": "Daftar never sends messages or collects money on your behalf. You decide, and you press send."
+      },
+      {
+        "title": "Your data is yours",
+        "body": "Export it at any time. It isn't deleted when you move to a smaller plan."
+      },
+      {
+        "title": "Phone first",
+        "body": "Every screen is designed for the phone first, because that's where your business happens."
+      }
+    ],
+    "contactTitle": "Have an idea or feedback?",
+    "contactBody": "We'd love to hear from you."
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "heading": "Contact us",
+    "intro": "Questions about Daftar or need a hand? Write to us and we'll get back to you.",
+    "formTitle": "Send us a message",
+    "name": "Name",
+    "contact": "Email or phone number",
+    "contactHint": "So we can reply to you.",
+    "message": "Your message",
+    "messageHint": "Tell us how we can help.",
+    "honeypot": "Leave this field empty",
+    "submit": "Send message",
+    "sending": "Sending…",
+    "successTitle": "Message received",
+    "successBody": "Thank you. We'll reply as soon as we can.",
+    "sendAnother": "Send another message",
+    "privacyNote": "We only use these details to reply to you.",
+    "privacyLink": "Privacy policy",
+    "errors": {
+      "invalidContact": "Enter a valid email address or phone number",
+      "messageTooShort": "Please write at least {min} characters"
+    },
+    "otherTitle": "Other ways to reach us",
+    "otherInApp": "Already have an account? Open Help inside the app for guides and support.",
+    "otherInAppLink": "Open help",
+    "email": {
+      "subject": "New contact message from {name}",
+      "intro": "A new message was sent through the Daftar contact form.",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "language": "Language",
+      "message": "Message",
+      "reference": "Reference"
+    }
+  },
+  "legal": {
+    "draftTitle": "Draft",
+    "draftNotice": "This text is an early draft and must be reviewed by a qualified lawyer before launch. It is not legal advice.",
+    "updated": "Last updated: {date}",
+    "contents": "Contents",
+    "privacy": [
+      {
+        "title": "Who we are",
+        "body": [
+          "Daftar is an online service that helps small businesses manage orders, customers, payments and profit. The organization responsible for your data is [operator's legal name and address]."
+        ]
+      },
+      {
+        "title": "What data we store",
+        "list": [
+          "Account details: your name, email address, and preferred language and appearance. Your password is handled by our sign-in provider and is never stored by us in readable form.",
+          "Business details: business name, logo and invoice settings.",
+          "Your customers' details that you enter: names, phone numbers, addresses, notes, orders and payments.",
+          "Files you upload, such as order photos and your logo.",
+          "Technical data: sign-in and error logs, and IP addresses used to protect the service from abuse.",
+          "Messages you send through the contact form: your name, how to reach you and your message.",
+          "Subscription details: your plan and payment status. Card details are handled by the payment provider and are not stored by us."
+        ]
+      },
+      {
+        "title": "Why we use it",
+        "list": [
+          "To run the service and show your data to you and your team.",
+          "To send necessary account emails, such as email verification and password resets.",
+          "To answer your messages and support requests.",
+          "To protect the service and prevent abuse and fraud.",
+          "To manage your subscription and billing."
+        ],
+        "after": [
+          "We don't sell your data or your customers' data, and we don't use it for advertising."
+        ]
+      },
+      {
+        "title": "Your customers' data",
+        "body": [
+          "You are responsible for the customer data you enter into Daftar. We process it on your behalf only to provide the service. Make sure you have a legitimate reason to keep it and that your customers know you store their details to fulfil their orders."
+        ]
+      },
+      {
+        "title": "Who we share data with",
+        "body": [
+          "We use service providers to run Daftar. They process data only on our behalf:"
+        ],
+        "list": [
+          "Hosting: [hosting provider]",
+          "Database, file storage and sign-in: [database provider]",
+          "Email: [email provider]",
+          "Subscription payments: [payment provider]"
+        ],
+        "after": [
+          "We may also disclose data when a competent authority lawfully requires it."
+        ]
+      },
+      {
+        "title": "Where data is stored",
+        "body": [
+          "[Country or region where the servers are located]. Data travels over encrypted connections (HTTPS)."
+        ]
+      },
+      {
+        "title": "How we protect data",
+        "list": [
+          "Each business's data is separated with row-level security rules inside the database.",
+          "All connections are encrypted with HTTPS.",
+          "Files are kept in private storage and open through links that expire.",
+          "Team members see only what their role allows."
+        ],
+        "after": [
+          "No system is 100% secure. If a security incident affects your data, we will let you know."
+        ]
+      },
+      {
+        "title": "How long we keep data",
+        "body": [
+          "We keep your data for as long as your account exists. Moving to a smaller plan or letting your subscription end does not delete anything.",
+          "If you ask us to delete your business or account, we delete the data within [number] days, except what the law requires us to keep. Backups are erased automatically within [number] days. Contact form messages are kept for [period]."
+        ]
+      },
+      {
+        "title": "Your choices",
+        "list": [
+          "See and edit your data inside the app.",
+          "Export your data at any time (CSV, Excel or PDF).",
+          "Ask us to delete your account or business.",
+          "Ask us any question about how your data is used."
+        ]
+      },
+      {
+        "title": "Cookies and storage on your device",
+        "body": [
+          "We use only necessary cookies: to keep you signed in, to remember your language and to remember the business you're working in. Your device also stores your appearance choice and order drafts that haven't been saved yet. We don't use advertising cookies."
+        ]
+      },
+      {
+        "title": "Changes to this policy",
+        "body": [
+          "If we make an important change, we'll tell you in the app or by email before it takes effect."
+        ]
+      },
+      {
+        "title": "Contact",
+        "body": [
+          "For any privacy question, email [privacy contact email] or use the contact page."
+        ]
+      }
+    ],
+    "terms": [
+      {
+        "title": "Accepting these terms",
+        "body": [
+          "By using Daftar you agree to these terms. If you use it for a business, you confirm you're allowed to bind that business to them. The service is provided by [operator's legal name]."
+        ]
+      },
+      {
+        "title": "The service",
+        "body": [
+          "Daftar is a tool for organizing orders, customers, payments, expenses and reports. Daftar:"
+        ],
+        "list": [
+          "does not receive or transfer money for you; recorded payments are records you enter yourself;",
+          "does not send WhatsApp messages automatically; it opens the message and you send it;",
+          "does not give accounting, tax or legal advice. Figures and reports are there to help, and you remain responsible for checking them."
+        ]
+      },
+      {
+        "title": "Your account",
+        "list": [
+          "Give accurate information and keep your password secret.",
+          "You are responsible for activity in your account, for your team members and for the permissions you give them.",
+          "You must be at least [legal age] years old."
+        ]
+      },
+      {
+        "title": "Your data and content",
+        "body": [
+          "The data you enter belongs to you. You allow us to store and process it only to provide the service to you. You are responsible for having the right to store your customers' details and to contact them."
+        ]
+      },
+      {
+        "title": "Acceptable use",
+        "list": [
+          "Don't use Daftar for anything unlawful or to sell prohibited products.",
+          "Don't use the templates to send spam to your customers.",
+          "Don't try to access other businesses' data or disrupt the service.",
+          "Don't copy or resell the service without permission."
+        ]
+      },
+      {
+        "title": "Plans and payment",
+        "list": [
+          "Plan prices are shown on the pricing page in Kuwaiti dinars.",
+          "Renewal and cancellation details are shown on the subscription page inside the app before you pay.",
+          "The free trial needs no card. Afterwards, the account moves to the Free plan unless you subscribe.",
+          "If you cancel, your plan keeps working until the end of the period you paid for.",
+          "Moving to a smaller plan or letting a subscription end does not delete your data; only the new plan's limits apply.",
+          "Refunds: [to be defined].",
+          "We may change prices, and will tell you [notice period] before a change applies to your subscription."
+        ]
+      },
+      {
+        "title": "The demo",
+        "body": [
+          "The demo contains entirely fictional data, is kept apart from your business, and may be rebuilt or removed at any time."
+        ]
+      },
+      {
+        "title": "Availability",
+        "body": [
+          "We work to keep Daftar available, but it may sometimes stop for maintenance or for reasons outside our control. We recommend exporting your data regularly."
+        ]
+      },
+      {
+        "title": "Limitation of liability",
+        "body": [
+          "[To be drafted by the lawyer.] The service is provided “as is”, and to the extent the law allows we are not liable for indirect losses or lost profits arising from its use."
+        ]
+      },
+      {
+        "title": "Suspension and termination",
+        "body": [
+          "You can stop using Daftar and ask for your account to be deleted at any time. We may suspend an account that breaks these terms; where possible we will tell you first and let you export your data, unless there is a risk or a serious breach."
+        ]
+      },
+      {
+        "title": "Changes to these terms",
+        "body": [
+          "If we change these terms in an important way, we'll tell you before the change takes effect."
+        ]
+      },
+      {
+        "title": "Governing law",
+        "body": [
+          "[To be set by the lawyer.]"
+        ]
+      },
+      {
+        "title": "Contact",
+        "body": [
+          "Email [support contact email] or use the contact page."
+        ]
+      }
+    ]
+  },
+  "demo": {
+    "eyebrow": "Demo",
+    "heading": "Explore Daftar with sample data",
+    "intro": "The demo is a fictional dessert shop called Rose Desserts, with sample orders, customers, payments and expenses, so you can see Daftar at work.",
+    "points": [
+      "All the data is fictional and belongs to no real person",
+      "Completely separate from your real business",
+      "Reset it to the start at any time",
+      "Needs a free account to open"
+    ],
+    "signedInTitle": "Ready?",
+    "signedInBody": "We'll set up the demo business and take you there. You can switch back to your own business from the bar at the top.",
+    "open": "Open the demo",
+    "opening": "Setting up…",
+    "signedOutTitle": "You'll need a free account",
+    "signedOutBody": "Create a free account or log in, and we'll open the demo for you straight away.",
+    "register": "Create a free account",
+    "login": "I have an account: log in",
+    "unavailable": "The demo isn't available right now. You can still create a free account and start with your own business."
+  },
+  "offline": {
+    "title": "You're offline",
+    "body": "Check your internet connection and try again.",
+    "worksTitle": "What works offline?",
+    "works": "If you were filling in a new order when the connection dropped, the draft stays saved on this device. When you're back online, open the order form again and save it.",
+    "notWorks": "Everything else, like orders, customers and reports, needs a connection so you always see your latest data."
+  },
+  "notFound": {
+    "openApp": "Open the app"
   }
 }
