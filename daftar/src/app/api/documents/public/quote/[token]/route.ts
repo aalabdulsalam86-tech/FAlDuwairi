@@ -4,6 +4,7 @@ import { errorResponse, guardPublic, pdfResponse } from "../../../_lib";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 export async function GET(_request: Request, { params }: { params: Promise<{ token: string }> }): Promise<Response> {
   const { token } = await params;

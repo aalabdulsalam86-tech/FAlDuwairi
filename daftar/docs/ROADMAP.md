@@ -19,7 +19,7 @@ deliveries, dashboard, reports and exports, notifications, storefront, team, set
 - Connect MyFatoorah (KNET, cards, Apple Pay) for Daftar subscriptions with a live merchant account; verify
   recurring/renewal behaviour and webhook signatures against the provider's test environment.
 - Production email domain (SPF, DKIM, DMARC) through Resend; branded auth emails in Arabic and English.
-- Sentry (or compatible) error reporting with PII scrubbing; uptime monitoring for /api/health.
+- Connect a Sentry (or compatible) project to the built-in reporter and verify events arrive; uptime monitoring on /api/health; client-side (browser) error reporting.
 - Legal review of privacy policy and terms (Kuwait); VAT/e-invoicing review if GCC rules apply.
 - Load test with 1M orders; tune indexes; enable PITR.
 - External penetration test.
