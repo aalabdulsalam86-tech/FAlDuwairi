@@ -183,3 +183,21 @@ export function assertFeature(ctx: BusinessContext, feature: Feature): void {
 export function tenantTx<T>(ctx: BusinessContext, fn: (tx: Tx) => Promise<T>): Promise<T> {
   return withUser(ctx.userId, fn);
 }
+
+/** Context for a known user and business without request cookies (scripts, tests, background jobs). */
+export async function contextFor(userId: string, businessId: string): Promise<BusinessContext | null> {
+  if (!isUuid(userId) || !isUuid(businessId)) return null;
+  return withUser(userId, async (tx) => {
+    const [profile] = await tx<Profile[]>`
+      select id, email, full_name, locale, theme, is_platform_admin, last_business_id from app.profiles where id = ${userId}`;
+    if (!profile) return null;
+    const ctx = await loadContext(tx, userId, businessId, profile);
+    if (!ctx) return null;
+    const memberships = await tx<MembershipRow[]>`
+      select b.id, b.name, b.is_demo, m.role
+      from app.business_members m join app.businesses b on b.id = m.business_id
+      where m.user_id = ${userId} and m.status = 'active' and b.deleted_at is null
+      order by b.is_demo, b.created_at`;
+    return { ...ctx, memberships };
+  });
+}

@@ -6,7 +6,9 @@ import { isIsoDate } from "@/lib/finance/period";
 /** Money typed by the user ("12.750") → integer minor units. Empty → null. */
 export function moneyField(currency: string, opts: { required?: boolean; positive?: boolean } = {}) {
   return z
-    .union([z.string(), z.number(), z.null(), z.undefined()])
+    .union([z.string(), z.number(), z.null()])
+    // .optional() before the transform keeps the key optional in objects (Zod 4 treats transformed keys as required).
+    .optional()
     .transform((v, ctx) => {
       if (v === null || v === undefined || (typeof v === "string" && v.trim() === "")) {
         if (opts.required) ctx.addIssue({ code: "custom", message: "requiredField" });
