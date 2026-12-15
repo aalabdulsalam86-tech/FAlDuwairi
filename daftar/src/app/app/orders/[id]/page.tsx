@@ -138,6 +138,7 @@ export default async function OrderDetailPage({
           targets={statusTargets(ctx, order.status, order.driverId)}
           canWriteOrders={can(ctx, "orders.write")}
           canReportFailure={can(ctx, "orders.write") || (can(ctx, "deliveries.update") && order.driverId === ctx.userId)}
+          canManageBilling={can(ctx, "billing.manage")}
         />
         {messages.length > 0 ? <WhatsAppMenu orderId={order.id} phone={order.customerPhone} messages={messages} /> : null}
         {/* [documents] */}

@@ -17,7 +17,7 @@ All notable changes to Daftar. Dates are in Kuwait time.
   bilingual email templates, rate limits.
 - Onboarding: 7 steps, 14-day Business trial without a card.
 - Orders: create in one screen with live totals and offline draft, lifecycle with permission-aware transitions,
-  numbering (`DF-2026-0001`, prefix configurable), list/board/calendar views, filters, duplicate, edit lock,
+  numbering (`DF-2026-0001`, prefix configurable), list/board/calendar views (calendar by month and week), filters, duplicate, edit lock,
   delivery failure, cancellation and returns with stock restoration, WhatsApp templates.
 - Customers: phone-first CRM, Kuwait addresses, tags, notes, segments, merge, CSV import/export.
 - Products and inventory: variants, private images, margin/markup calculator, stock ledger, low-stock alerts.
@@ -33,8 +33,12 @@ All notable changes to Daftar. Dates are in Kuwait time.
 - Marketing site (landing, features, pricing, about, FAQ, contact, privacy and terms drafts), SEO, PWA.
 - Demo business generator ("Rose Desserts") with reset, using an unallocated phone range.
 - Sentry-compatible error reporting hook and `/api/health`.
+- Tests: 323 unit tests, 21 database tests (constraints, RLS, concurrency, retention), and Playwright end-to-end tests
+  for all 22 journeys from the specification plus axe accessibility checks, on mobile and desktop. See docs/TESTING.md.
 
 ### Changed during the phase
+- When the monthly order limit is reached, the order form shows an upgrade prompt and the order page's message offers
+  an upgrade button, instead of an error toast alone.
 - Removed `exceljs` (vulnerable dependencies) in favour of a small tested XLSX writer; `npm audit` reports 0 issues.
 - Pro plan no longer lists custom permissions and the extended activity log (not built yet).
 - Storefront became a Business/Pro plan feature.
