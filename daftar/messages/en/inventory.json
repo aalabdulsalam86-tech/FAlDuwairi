@@ -1,1 +1,112 @@
-{}
+{
+  "title": "Inventory",
+  "locked": "Stock tracking and movements are part of the Business plan.",
+  "off": {
+    "title": "Stock tracking is off",
+    "description": "Turn it on to see how much of each product is left, with orders updating quantities for you.",
+    "point1": "Choose which products to track from each product's page.",
+    "point2": "Confirmed orders take stock; cancelled orders give it back.",
+    "point3": "Record purchases, damage and stock counts yourself. Every change is kept.",
+    "askOwner": "Ask the business owner to turn on stock tracking."
+  },
+  "deductsOnConfirmed": "Stock goes down when an order is confirmed.",
+  "deductsOnCompleted": "Stock goes down when an order is completed.",
+  "tabs": {
+    "stock": "Stock levels",
+    "movements": "Movements"
+  },
+  "settings": {
+    "title": "Stock settings",
+    "description": "These apply to every product in this business.",
+    "enable": "Track stock",
+    "deductOn": "When does stock go down?",
+    "deduct": {
+      "confirmed": "When the order is confirmed",
+      "completed": "When the order is completed"
+    },
+    "deductHint": {
+      "confirmed": "Best for most shops: stock is held as soon as you confirm the order.",
+      "completed": "Stock only goes down once the customer has the order."
+    },
+    "fromNowOn": "Changes apply to orders from now on.",
+    "turnOn": "Turn on tracking",
+    "save": "Save settings",
+    "enabledToast": "Stock tracking is on",
+    "disabledToast": "Stock tracking is off"
+  },
+  "adjust": {
+    "button": "Adjust stock",
+    "buttonFor": "Adjust stock for {name}",
+    "title": "Adjust stock",
+    "description": "Record new purchases or damage, or correct the quantity after a count.",
+    "product": "Product",
+    "option": "Option",
+    "noOption": "Product without option",
+    "reason": "Reason",
+    "reasonHint": {
+      "purchase": "New stock arrived: adds to the quantity.",
+      "adjustment": "Correction after a count: up or down.",
+      "damaged": "Damaged or expired: takes from the quantity."
+    },
+    "direction": "Correction type",
+    "add": "Add",
+    "remove": "Remove",
+    "quantity": "Quantity",
+    "quantityHint": "Whole units only.",
+    "current": "On hand now:",
+    "after": "After this change:",
+    "notePlaceholder": "e.g. Supplier invoice 125",
+    "saved": "Saved. Quantity is now {stock}"
+  },
+  "reasons": {
+    "initial": "Opening stock",
+    "purchase": "Purchase",
+    "adjustment": "Stock count",
+    "damaged": "Damaged",
+    "order_deduct": "Order",
+    "order_restore": "Order cancelled",
+    "return": "Return"
+  },
+  "level": {
+    "label": "Stock level",
+    "all": "All levels",
+    "lowOrOut": "Low or out",
+    "low": "Low",
+    "out": "Out"
+  },
+  "summary": {
+    "items": "Tracked items",
+    "low": "Low stock",
+    "out": "Out of stock",
+    "value": "Stock value at cost",
+    "valueIncomplete": "Some items have no recorded cost, so the value is estimated."
+  },
+  "searchPlaceholder": "Search products or options…",
+  "noResults": "No results",
+  "noResultsHint": "Try another word or clear the filters.",
+  "emptyTitle": "No tracked products",
+  "emptyDescription": "Turn on “Track stock quantity” on a product and it will show up here.",
+  "goToProducts": "Go to products",
+  "archived": "Archived",
+  "table": {
+    "product": "Product",
+    "option": "Option",
+    "stock": "Quantity",
+    "threshold": "Alert at",
+    "unitCost": "Unit cost",
+    "value": "Value"
+  },
+  "movements": {
+    "empty": "No movements yet",
+    "emptyHint": "Every change in quantity, from an order or a manual adjustment, shows up here.",
+    "product": "Product",
+    "allProducts": "All products",
+    "reason": "Reason",
+    "allReasons": "All reasons",
+    "order": "Order {number}",
+    "orderHidden": "Order"
+  },
+  "errors": {
+    "exceedsStock": "That's more than you have in stock."
+  }
+}

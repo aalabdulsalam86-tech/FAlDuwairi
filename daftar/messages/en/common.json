@@ -101,5 +101,7 @@
   "notFoundBody": "The link may be wrong or the page was removed.",
   "goHome": "Go home",
   "minutes": "{count} min",
-  "items": "{count, plural, one {1 item} other {# items}}"
+  "items": "{count, plural, one {1 item} other {# items}}",
+  "planLimitReached": "You've reached your plan's limit",
+  "upgradeGeneric": "Upgrade your plan to raise this limit."
 }
