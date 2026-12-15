@@ -72,9 +72,31 @@ export async function deleteUser(userId: string): Promise<void> {
     await tx`select set_config('app.allow_purge', 'on', true)`;
     await tx`update app.profiles set last_business_id = null where id = ${userId}`;
     await tx`delete from app.businesses where owner_id = ${userId}`;
+    // Subscription billing (System A) rows reference the owner and the subscription without cascades.
+    await tx`delete from app.webhook_events where payload -> 'data' ->> 'reference' in
+      (select provider_reference from app.billing_checkouts where owner_id = ${userId})`;
+    await tx`delete from app.billing_transactions where owner_id = ${userId}`;
+    await tx`delete from app.subscription_invoices where owner_id = ${userId}`;
+    await tx`delete from app.billing_checkouts where owner_id = ${userId}`;
+    await tx`delete from app.coupon_redemptions where owner_id = ${userId}`;
+    await tx`delete from app.notifications where user_id = ${userId}`;
     await tx`delete from app.subscriptions where owner_id = ${userId}`;
     await tx`delete from app.business_members where user_id = ${userId}`;
     await tx`delete from app.profiles where id = ${userId}`;
   });
   await adminFetch(`/admin/users/${userId}`, { method: "DELETE" });
+}
+
+/** Auth user id for an address (for users created through the sign-up UI). */
+export async function userIdByEmail(email: string): Promise<string | null> {
+  const [row] = await db()<{ id: string }[]>`select id from auth.users where email = ${email.toLowerCase()}`;
+  return row?.id ?? null;
+}
+
+/** Deletes leftovers of earlier aborted runs: e2e users (reserved test domain) created more than `hours` ago. */
+export async function purgeStaleE2EUsers(hours = 2): Promise<number> {
+  const rows = await db()<{ id: string }[]>`
+    select id from auth.users where email like '%@e2e.daftar.local' and created_at < now() - make_interval(hours => ${hours})`;
+  for (const r of rows) await deleteUser(r.id);
+  return rows.length;
 }

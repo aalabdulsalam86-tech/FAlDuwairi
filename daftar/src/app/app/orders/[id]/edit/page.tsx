@@ -51,6 +51,7 @@ export default async function EditOrderPage({ params }: { params: Promise<{ id: 
         canSeeCosts={canSeeCosts(ctx)}
         canRecordPayment={can(ctx, "payments.write")}
         canCreateCustomers={can(ctx, "customers.write")}
+        canManageBilling={can(ctx, "billing.manage")}
         initialCustomer={order.customerId ? { id: order.customerId, name: order.customerName ?? "", phone: order.customerPhone } : null}
       />
     </div>

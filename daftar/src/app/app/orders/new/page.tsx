@@ -69,6 +69,7 @@ export default async function NewOrderPage({ searchParams }: { searchParams: Pro
         canSeeCosts={canSeeCosts(ctx)}
         canRecordPayment={can(ctx, "payments.write")}
         canCreateCustomers={can(ctx, "customers.write")}
+        canManageBilling={can(ctx, "billing.manage")}
         initialCustomer={initialCustomer}
       />
     </div>

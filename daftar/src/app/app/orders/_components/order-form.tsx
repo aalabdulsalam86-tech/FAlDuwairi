@@ -11,6 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox, Field, Input, Label, NativeSelect, Textarea } from "@/components/ui/input";
 import { MoneyInput } from "@/components/app/money-input";
 import { Money } from "@/components/app/money";
+import { UpgradePrompt } from "@/components/app/upgrade-prompt";
 import { cn } from "@/lib/utils";
 import { calculateOrderAmounts, FinanceError, PAYMENT_METHODS } from "@/lib/finance";
 import { parseMoney, toDecimalString } from "@/lib/money";
@@ -34,6 +35,8 @@ interface Props {
   canSeeCosts: boolean;
   canRecordPayment: boolean;
   canCreateCustomers: boolean;
+  /** Shows the upgrade button when the monthly order limit is reached. */
+  canManageBilling?: boolean;
   initialCustomer: { id: string; name: string; phone: string | null } | null;
 }
 
@@ -58,6 +61,7 @@ export function OrderForm(props: Props) {
   const values = useWatch({ control }) as OrderFormValues;
   const [serverErrors, setServerErrors] = useState<Record<string, string>>({});
   const [restorable, setRestorable] = useState<OrderFormValues | null>(null);
+  const [limitHit, setLimitHit] = useState(false);
   const [open, setOpen] = useState({ delivery: props.initial.fulfillment !== "none", payment: false, more: false, gift: Boolean(props.initial.giftMessage || props.initial.recipientName) });
   const submitting = useRef(false);
 
@@ -133,6 +137,7 @@ export function OrderForm(props: Props) {
           const res = props.mode === "create" ? await createOrderAction(raw) : await updateOrderAction(props.orderId!, raw);
           if (!res.ok) {
             if (res.fieldErrors) setServerErrors(res.fieldErrors);
+            if (res.error === "plan_limit") setLimitHit(true);
             toast.error(te(res.error));
             return;
           }
@@ -194,6 +199,12 @@ export function OrderForm(props: Props) {
           >
             {t("discard")}
           </Button>
+        </div>
+      ) : null}
+
+      {limitHit ? (
+        <div className="mb-4">
+          <UpgradePrompt href="/app/subscription?limit=orders" canManageBilling={props.canManageBilling ?? false} />
         </div>
       ) : null}
 
