@@ -1,1 +1,228 @@
-{}
+{
+  "title": "Reports",
+  "description": "Clear numbers you can export and share with your accountant.",
+  "kinds": {
+    "sales": "Sales",
+    "financial": "Finance"
+  },
+  "open": "Open report",
+  "locked": "Needs an upgrade",
+  "back": "All reports",
+  "groupBy": "Group by",
+  "exportLabel": "Export",
+  "downloadAs": "Download {format}",
+  "formats": {
+    "csv": "CSV",
+    "xlsx": "Excel",
+    "pdf": "PDF"
+  },
+  "print": "Print",
+  "printHint": "To save as PDF, choose “Save as PDF” in the print dialog.",
+  "generatedAt": "Generated {date}",
+  "summaryTitle": "Summary",
+  "notesTitle": "How it's calculated",
+  "moreRows": "Showing the first {count} rows. Export the report to see them all.",
+  "estimatedRow": "Estimated",
+  "estimatedNote": "Estimated: some product costs are missing",
+  "periodRange": "{from} – {to}",
+  "asOf": "As of {date}",
+  "list": {
+    "sales": {
+      "title": "Sales summary",
+      "description": "Net sales, orders and average order by day, week or month"
+    },
+    "profit_loss": {
+      "title": "Profit and loss",
+      "description": "From net sales down to operating profit"
+    },
+    "expenses": {
+      "title": "Expenses by category",
+      "description": "Operating expenses and stock purchases, kept separate"
+    },
+    "payments": {
+      "title": "Payments and collections",
+      "description": "Money received by method, refunds by reason"
+    },
+    "outstanding": {
+      "title": "Outstanding balances",
+      "description": "Who still owes you, grouped by age"
+    },
+    "products": {
+      "title": "Product performance",
+      "description": "Units, revenue, profit and margin per product"
+    },
+    "customers": {
+      "title": "Customer report",
+      "description": "Top customers, new and returning"
+    },
+    "inventory": {
+      "title": "Inventory valuation",
+      "description": "Stock on hand multiplied by cost"
+    },
+    "channels": {
+      "title": "Orders by channel and area",
+      "description": "Where your orders come from"
+    }
+  },
+  "groups": {
+    "day": "By day",
+    "week": "By week",
+    "month": "By month"
+  },
+  "columns": {
+    "date": "Date",
+    "day": "Day",
+    "weekOf": "Week of",
+    "month": "Month",
+    "name": "Name",
+    "orders": "Orders",
+    "itemSales": "Item sales",
+    "discounts": "Discounts",
+    "deliveryCharges": "Delivery charges",
+    "allowances": "Allowances",
+    "netSales": "Net sales",
+    "averageOrder": "Average order",
+    "taxCollected": "Tax collected",
+    "line": "Item",
+    "amount": "Amount",
+    "shareOfSales": "Share of net sales",
+    "value": "Value",
+    "category": "Category",
+    "entries": "Entries",
+    "share": "Share",
+    "method": "Method",
+    "payments": "Payments",
+    "collected": "Collected",
+    "refunds": "Refunds",
+    "refunded": "Refunded",
+    "net": "Net",
+    "reason": "Reason",
+    "reducesSales": "Reduces sales",
+    "bucket": "Age",
+    "order": "Order",
+    "customer": "Customer",
+    "status": "Status",
+    "since": "Since",
+    "ageDays": "Days",
+    "orderTotal": "Order total",
+    "paid": "Paid",
+    "outstanding": "Outstanding",
+    "product": "Product",
+    "units": "Units",
+    "cost": "Cost",
+    "grossProfit": "Gross profit",
+    "margin": "Margin",
+    "missingCostUnits": "Units without cost",
+    "segment": "Segment",
+    "customers": "Customers",
+    "phone": "Phone",
+    "lastOrder": "Last order",
+    "type": "Type",
+    "variant": "Variant",
+    "stock": "Stock",
+    "unitCost": "Unit cost",
+    "stockValue": "Stock value",
+    "note": "Note",
+    "channel": "Channel",
+    "governorate": "Governorate",
+    "shareOfOrders": "Share of orders"
+  },
+  "total": "Total",
+  "yes": "Yes",
+  "no": "No",
+  "empty": "Nothing to show for this period.",
+  "walkIn": "Walk-in customer",
+  "notes": {
+    "completedBasis": "Sales count completed orders on the date they were completed (business time zone). Cancelled and returned orders are not included.",
+    "netSalesFormula": "Net sales = item sales − discounts + delivery charges − allowances.",
+    "taxExcluded": "Tax collected is shown separately and is not part of net sales.",
+    "pnlFormula": "Gross profit = net sales − cost of goods. Contribution = gross profit − order costs (packaging, courier, payment fees). Operating profit = contribution − operating expenses.",
+    "stockExcluded": "Stock purchases are cash spent on inventory, not an expense in profit. Their cost counts when the items sell.",
+    "estimatedCosts": "{count, plural, one {# order includes} other {# orders include}} products without a cost, so cost of goods is incomplete and profit is estimated.",
+    "paymentsBasis": "Payments and refunds count on the date they were received or paid out. Only successful records are included.",
+    "allowances": "Refunds for returned products or compensation reduce net sales. Refunds of overpayments or cancelled orders don't.",
+    "agingBasis": "Age counts the days since the order was completed, or else since its delivery or order date.",
+    "itemSales": "Item sales are line totals before order-level discounts and delivery charges.",
+    "productCosts": "Cost uses the unit cost saved on each order line when it was sold. Rows marked estimated have units without a cost.",
+    "newCustomer": "New customers completed their first order in this period. Returning customers had ordered before.",
+    "inventoryBasis": "Stock value = current stock × unit cost. Negative stock counts as zero.",
+    "inventoryUnknown": "{count, plural, one {# item has} other {# items have}} stock but no cost, so the total value is estimated.",
+    "governorateBasis": "The governorate comes from the delivery address. Pickup orders and orders without an address are grouped separately."
+  },
+  "pnl": {
+    "statement": "Profit and loss statement",
+    "memo": "For reference",
+    "netSales": "Net sales",
+    "cogs": "Cost of goods sold",
+    "grossProfit": "Gross profit",
+    "packaging": "Packaging",
+    "courier": "Courier costs",
+    "processing": "Payment fees",
+    "otherDirect": "Other order costs",
+    "contribution": "Contribution after order costs",
+    "operatingExpenses": "Total operating expenses",
+    "operatingProfit": "Operating profit",
+    "grossMargin": "Gross margin",
+    "completedOrders": "Completed orders",
+    "estimatedOrders": "Orders with estimated cost",
+    "stockPurchases": "Stock purchases (not in profit)"
+  },
+  "expenses": {
+    "operating": "Operating expenses",
+    "stock": "Stock purchases",
+    "operatingTotal": "Operating expenses",
+    "stockTotal": "Stock purchases",
+    "allSpending": "All spending"
+  },
+  "payments": {
+    "collected": "Collected",
+    "refunded": "Refunded",
+    "netCollected": "Net collected",
+    "byMethod": "By payment method",
+    "refundsByReason": "Refunds by reason",
+    "noRefunds": "No refunds in this period."
+  },
+  "outstanding": {
+    "total": "Total outstanding",
+    "over30": "Older than 30 days",
+    "owedToCustomers": "Owed to customers (overpaid)",
+    "aging": "By age",
+    "orders": "Unpaid orders",
+    "none": "No outstanding balances. Everything is paid."
+  },
+  "aging": {
+    "0_7": "0–7 days",
+    "8_30": "8–30 days",
+    "31_60": "31–60 days",
+    "60_plus": "Over 60 days"
+  },
+  "products": {
+    "performance": "Product performance"
+  },
+  "customers": {
+    "active": "Customers who ordered",
+    "new": "New",
+    "returning": "Returning",
+    "walkIn": "Walk-in (no customer)",
+    "newVsReturning": "New and returning",
+    "top": "Top customers"
+  },
+  "inventory": {
+    "valuation": "Stock valuation",
+    "value": "Stock value",
+    "units": "Units in stock",
+    "unknownCost": "Items without cost",
+    "negative": "Negative stock",
+    "costMissing": "Cost not set",
+    "none": "No products track stock yet."
+  },
+  "channels": {
+    "byChannel": "By channel",
+    "byGovernorate": "By governorate",
+    "unset": "Not set",
+    "noGovernorate": "Pickup or no address"
+  },
+  "errors": {
+    "pdfUnavailable": "PDF export isn't available right now, so we opened the print view instead."
+  }
+}

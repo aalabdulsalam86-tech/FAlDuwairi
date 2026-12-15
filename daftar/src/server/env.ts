@@ -10,6 +10,7 @@ const schema = z.object({
   NEXT_PUBLIC_APP_URL: z.string().url().default("http://localhost:3000"),
   STORAGE_BUCKET: z.string().default("daftar-private"),
   CRON_SECRET: z.string().min(16).optional(),
+  PUBLIC_LINK_SECRET: z.string().min(32).optional(),
   EMAIL_PROVIDER: z.enum(["console", "resend"]).default("console"),
   RESEND_API_KEY: z.string().optional(),
   EMAIL_FROM: z.string().default("Daftar <no-reply@example.com>"),

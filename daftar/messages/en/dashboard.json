@@ -1,1 +1,153 @@
-{}
+{
+  "title": "Home",
+  "periodRange": "{from} – {to}",
+  "comparedWith": "Compared with {from} – {to}",
+  "basis": "Sales and profit count completed orders by their completion date. Outstanding balances are as of now.",
+  "periods": {
+    "today": "Today",
+    "this_week": "This week",
+    "this_month": "This month",
+    "last_month": "Last month",
+    "last30": "Last 30 days",
+    "last90": "Last 90 days",
+    "custom": "Custom range"
+  },
+  "picker": {
+    "period": "Period",
+    "from": "From",
+    "to": "To",
+    "apply": "Apply"
+  },
+  "cards": {
+    "title": "Key figures",
+    "netSales": "Net sales",
+    "completedOrders": "Completed orders",
+    "averageOrder": "Average order value",
+    "grossProfit": "Gross profit",
+    "operatingProfit": "Operating profit",
+    "cashCollected": "Cash collected",
+    "outstanding": "Outstanding balances",
+    "newCustomers": "New customers",
+    "change": "{change} vs previous period",
+    "noChange": "Same as previous period",
+    "noComparison": "No data to compare",
+    "previous": "Previous period: {value}",
+    "estimatedNote": "{count, plural, one {# order has} other {# orders have}} products without a cost",
+    "afterExpenses": "After {amount} of operating expenses",
+    "outstandingNote": "{count, plural, =0 {No unpaid orders} one {Across # order} other {Across # orders}}, as of now"
+  },
+  "tasks": {
+    "title": "Today's tasks",
+    "needs_confirmation": "Need confirmation",
+    "to_prepare": "To prepare",
+    "due_today": "Deliver today",
+    "due_tomorrow": "Deliver tomorrow",
+    "overdue": "Overdue",
+    "unpaid": "Unpaid",
+    "lowStock": "Low stock"
+  },
+  "quickActions": {
+    "title": "Quick actions",
+    "newOrder": "New order",
+    "recordPayment": "Record payment",
+    "addExpense": "Add expense"
+  },
+  "insights": {
+    "title": "Insights",
+    "description": "Plain observations from your numbers for this period",
+    "open": "Take a look",
+    "sales_up": "Net sales are up {change} on the previous period: {current} compared with {previous}.",
+    "sales_down": "Net sales are down {change} on the previous period: {current} compared with {previous}.",
+    "old_outstanding": "{count, plural, one {# order has} other {# orders have}} been unpaid for more than {days} days, totalling {amount}.",
+    "missing_costs": "{count, plural, one {# completed order} other {# completed orders}} out of {total} include products without a cost, so profit is estimated.",
+    "products_without_cost": "{count, plural, one {# active product has} other {# active products have}} no cost yet. Add costs to see accurate profit.",
+    "low_stock": "{count, plural, one {# product is} other {# products are}} running low: {names}.",
+    "top_product": "{name} brought in {share} of item sales ({revenue}).",
+    "channel_mix": "{channel} brought {share} of completed orders ({count} of {total}).",
+    "inactive_repeat": "{count, plural, one {# repeat customer hasn't} other {# repeat customers haven't}} ordered in over {days} days. A friendly message could bring them back."
+  },
+  "charts": {
+    "showTable": "Show table",
+    "hideTable": "Show chart",
+    "noData": "No completed orders in this period yet.",
+    "noPayments": "No payments received in this period.",
+    "weekOf": "Week of {date}",
+    "trend": {
+      "title": "Sales and gross profit",
+      "titleSales": "Net sales",
+      "byDay": "By day",
+      "byWeek": "By week (weeks start on Sunday)",
+      "summary": "Net sales in this period: {total}. Highest {granularity, select, week {week} other {day}}: {best}, with {bestValue}."
+    },
+    "channels": {
+      "title": "Orders by channel",
+      "description": "Completed orders in this period",
+      "summary": "{channel} brought the most completed orders: {count} of {total}.",
+      "unset": "Not set"
+    },
+    "products": {
+      "title": "Top 5 products by revenue",
+      "description": "Item sales before order-level discounts",
+      "summary": "{name} leads with {revenue}, {share} of item sales."
+    },
+    "methods": {
+      "title": "Payment methods",
+      "description": "Payments received in this period",
+      "summary": "Most money came by {method}: {amount}, {share} of payments."
+    },
+    "columns": {
+      "period": "Period",
+      "netSales": "Net sales",
+      "grossProfit": "Gross profit",
+      "orders": "Orders",
+      "channel": "Channel",
+      "product": "Product",
+      "revenue": "Revenue",
+      "units": "Units",
+      "method": "Method",
+      "amount": "Amount",
+      "payments": "Payments",
+      "share": "Share"
+    },
+    "series": {
+      "netSales": "Net sales",
+      "grossProfit": "Gross profit",
+      "orders": "Completed orders",
+      "revenue": "Revenue",
+      "amount": "Amount received"
+    }
+  },
+  "lowStock": {
+    "title": "Running low",
+    "left": "{stock} left",
+    "threshold": "Alert at {threshold}",
+    "viewAll": "Open inventory"
+  },
+  "empty": {
+    "title": "Welcome to Daftar",
+    "description": "Your dashboard fills up as soon as you record your first orders. Start here:",
+    "stepProduct": "Add your first product",
+    "stepProductHint": "Name, price and cost, so profit is worked out for you.",
+    "stepOrder": "Record your first order",
+    "stepOrderHint": "Instagram, WhatsApp or walk-in, all in one place.",
+    "demo": "Explore the demo business",
+    "demoHint": "Try Daftar with fictional data first. Your real records stay untouched."
+  },
+  "noAccess": "Your role doesn't include business figures. Use the menu to open what you need.",
+  "assigned": {
+    "title": "My work",
+    "description": "Orders assigned to you that are due today or tomorrow",
+    "overdue": "Late",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "none": "Nothing for this day.",
+    "allClear": "No open orders are assigned to you right now.",
+    "count": "{count, plural, =0 {No orders} one {# order} other {# orders}}",
+    "prepare": "Prepare",
+    "deliver": "Deliver",
+    "pickup": "Pickup",
+    "collect": "Collect {amount}",
+    "slot": "Time: {slot}",
+    "open": "Open order {number}"
+  }
+}

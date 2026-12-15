@@ -14,6 +14,7 @@ export type NavIcon =
   | "calendar"
   | "deliveries"
   | "reports"
+  | "storefront"
   | "notifications"
   | "team"
   | "subscription"
@@ -36,6 +37,7 @@ export const NAV_ITEMS: NavItemConfig[] = [
   { key: "customers", href: "/app/customers", group: "sales", anyOf: ["customers.read"] },
   { key: "products", href: "/app/products", group: "sales", anyOf: ["products.read"] },
   { key: "quotations", href: "/app/quotations", group: "sales", anyOf: ["invoices.read"] },
+  { key: "storefront", href: "/app/storefront", group: "sales", anyOf: ["business.manage"] },
   { key: "payments", href: "/app/payments", group: "money", anyOf: ["payments.read"] },
   { key: "expenses", href: "/app/expenses", group: "money", anyOf: ["expenses.read"] },
   { key: "invoices", href: "/app/invoices", group: "money", anyOf: ["invoices.read"] },

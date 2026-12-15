@@ -22,6 +22,7 @@ const set = {
   SUPABASE_SERVICE_ROLE_KEY: vals.SERVICE_ROLE_KEY,
   CRON_SECRET: randomBytes(16).toString("hex"),
   BILLING_WEBHOOK_SECRET: randomBytes(16).toString("hex"),
+  PUBLIC_LINK_SECRET: randomBytes(32).toString("hex"),
   ...(process.env.PDF_CHROMIUM_PATH ? { PDF_CHROMIUM_PATH: process.env.PDF_CHROMIUM_PATH } : {}),
 };
 let text = readFileSync(".env.example", "utf8");

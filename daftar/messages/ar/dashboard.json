@@ -1,1 +1,153 @@
-{}
+{
+  "title": "الرئيسية",
+  "periodRange": "{from} – {to}",
+  "comparedWith": "مقارنة مع {from} – {to}",
+  "basis": "المبيعات والأرباح تُحسب من الطلبات المكتملة حسب تاريخ اكتمالها. المبالغ المستحقة حسب الوضع الحالي.",
+  "periods": {
+    "today": "اليوم",
+    "this_week": "هذا الأسبوع",
+    "this_month": "هذا الشهر",
+    "last_month": "الشهر الماضي",
+    "last30": "آخر 30 يوم",
+    "last90": "آخر 90 يوم",
+    "custom": "فترة مخصصة"
+  },
+  "picker": {
+    "period": "الفترة",
+    "from": "من",
+    "to": "إلى",
+    "apply": "تطبيق"
+  },
+  "cards": {
+    "title": "الأرقام الرئيسية",
+    "netSales": "صافي المبيعات",
+    "completedOrders": "الطلبات المكتملة",
+    "averageOrder": "متوسط قيمة الطلب",
+    "grossProfit": "إجمالي الربح",
+    "operatingProfit": "الربح التشغيلي",
+    "cashCollected": "المبالغ المحصّلة",
+    "outstanding": "المبالغ المستحقة",
+    "newCustomers": "عملاء جدد",
+    "change": "{change} عن الفترة السابقة",
+    "noChange": "نفس الفترة السابقة",
+    "noComparison": "لا توجد بيانات للمقارنة",
+    "previous": "الفترة السابقة: {value}",
+    "estimatedNote": "{count, plural, one {طلب واحد فيه} two {طلبين فيهم} few {# طلبات فيها} many {# طلب فيها} other {# طلب فيها}} منتجات بدون تكلفة",
+    "afterExpenses": "بعد خصم {amount} مصاريف تشغيلية",
+    "outstandingNote": "{count, plural, =0 {ما في طلبات غير مدفوعة} one {على طلب واحد} two {على طلبين} few {على # طلبات} many {على # طلب} other {على # طلب}}، حسب الوضع الحالي"
+  },
+  "tasks": {
+    "title": "مهام اليوم",
+    "needs_confirmation": "بانتظار التأكيد",
+    "to_prepare": "للتجهيز",
+    "due_today": "توصيل اليوم",
+    "due_tomorrow": "توصيل باجر",
+    "overdue": "متأخرة",
+    "unpaid": "عليها مبالغ",
+    "lowStock": "مخزون قليل"
+  },
+  "quickActions": {
+    "title": "إجراءات سريعة",
+    "newOrder": "طلب جديد",
+    "recordPayment": "تسجيل دفعة",
+    "addExpense": "إضافة مصروف"
+  },
+  "insights": {
+    "title": "ملاحظات",
+    "description": "ملاحظات واضحة من أرقامك لهذه الفترة",
+    "open": "شوف التفاصيل",
+    "sales_up": "صافي المبيعات زاد {change} عن الفترة السابقة: {current} مقابل {previous}.",
+    "sales_down": "صافي المبيعات نقص {change} عن الفترة السابقة: {current} مقابل {previous}.",
+    "old_outstanding": "{count, plural, one {طلب واحد} two {طلبين} few {# طلبات} many {# طلب} other {# طلب}} غير مدفوعة من أكثر من {days} أيام، بمجموع {amount}.",
+    "missing_costs": "{count, plural, one {طلب مكتمل واحد} two {طلبين مكتملين} few {# طلبات مكتملة} many {# طلب مكتمل} other {# طلب مكتمل}} من أصل {total} فيها منتجات بدون تكلفة، فالربح تقديري.",
+    "products_without_cost": "{count, plural, one {منتج نشط واحد} two {منتجين نشطين} few {# منتجات نشطة} many {# منتج نشط} other {# منتج نشط}} بدون تكلفة. أضف التكاليف عشان يطلع الربح دقيق.",
+    "low_stock": "{count, plural, one {منتج واحد قارب يخلص} two {منتجين قاربوا يخلصون} few {# منتجات قاربت تخلص} many {# منتج قارب يخلص} other {# منتج قارب يخلص}}: {names}.",
+    "top_product": "{name} جاب {share} من مبيعات المنتجات ({revenue}).",
+    "channel_mix": "{channel} جاب {share} من الطلبات المكتملة ({count} من {total}).",
+    "inactive_repeat": "{count, plural, one {عميل دائم واحد ما طلب} two {عميلين دائمين ما طلبوا} few {# عملاء دائمين ما طلبوا} many {# عميل دائم ما طلبوا} other {# عميل دائم ما طلبوا}} من أكثر من {days} يوم. رسالة لطيفة ممكن ترجعهم."
+  },
+  "charts": {
+    "showTable": "عرض كجدول",
+    "hideTable": "عرض الرسم",
+    "noData": "ما في طلبات مكتملة في هذه الفترة.",
+    "noPayments": "ما في دفعات مستلمة في هذه الفترة.",
+    "weekOf": "أسبوع {date}",
+    "trend": {
+      "title": "المبيعات وإجمالي الربح",
+      "titleSales": "صافي المبيعات",
+      "byDay": "حسب اليوم",
+      "byWeek": "حسب الأسبوع (يبدأ الأسبوع يوم الأحد)",
+      "summary": "صافي المبيعات في هذه الفترة: {total}. {granularity, select, week {أعلى أسبوع} other {أعلى يوم}}: {best} بقيمة {bestValue}."
+    },
+    "channels": {
+      "title": "الطلبات حسب القناة",
+      "description": "الطلبات المكتملة في هذه الفترة",
+      "summary": "{channel} جاب أكثر طلبات مكتملة: {count} من {total}.",
+      "unset": "غير محددة"
+    },
+    "products": {
+      "title": "أعلى 5 منتجات حسب الإيراد",
+      "description": "مبيعات المنتجات قبل خصومات الطلب",
+      "summary": "{name} في المقدمة بـ {revenue}، يعني {share} من مبيعات المنتجات."
+    },
+    "methods": {
+      "title": "طرق الدفع",
+      "description": "الدفعات المستلمة في هذه الفترة",
+      "summary": "أكثر مبلغ وصل عن طريق {method}: {amount}، يعني {share} من الدفعات."
+    },
+    "columns": {
+      "period": "الفترة",
+      "netSales": "صافي المبيعات",
+      "grossProfit": "إجمالي الربح",
+      "orders": "الطلبات",
+      "channel": "القناة",
+      "product": "المنتج",
+      "revenue": "الإيراد",
+      "units": "الكمية",
+      "method": "طريقة الدفع",
+      "amount": "المبلغ",
+      "payments": "الدفعات",
+      "share": "النسبة"
+    },
+    "series": {
+      "netSales": "صافي المبيعات",
+      "grossProfit": "إجمالي الربح",
+      "orders": "الطلبات المكتملة",
+      "revenue": "الإيراد",
+      "amount": "المبلغ المستلم"
+    }
+  },
+  "lowStock": {
+    "title": "قارب يخلص",
+    "left": "باقي {stock}",
+    "threshold": "التنبيه عند {threshold}",
+    "viewAll": "فتح المخزون"
+  },
+  "empty": {
+    "title": "هلا فيك في دفتر",
+    "description": "لوحة التحكم تمتلي أول ما تسجل طلباتك. ابدأ من هني:",
+    "stepProduct": "أضف أول منتج",
+    "stepProductHint": "الاسم والسعر والتكلفة، عشان نحسب لك الربح.",
+    "stepOrder": "سجّل أول طلب",
+    "stepOrderHint": "من إنستغرام أو واتساب أو المحل، كله في مكان واحد.",
+    "demo": "جرّب النشاط التجريبي",
+    "demoHint": "جرّب دفتر ببيانات وهمية أول. سجلاتك الحقيقية ما تتأثر."
+  },
+  "noAccess": "صلاحياتك ما تشمل أرقام النشاط. استخدم القائمة عشان تفتح اللي تحتاجه.",
+  "assigned": {
+    "title": "شغلي",
+    "description": "الطلبات المسندة لك واللي موعدها اليوم أو باجر",
+    "overdue": "متأخرة",
+    "today": "اليوم",
+    "tomorrow": "باجر",
+    "none": "ما في شي لهذا اليوم.",
+    "allClear": "ما في طلبات مفتوحة مسندة لك حالياً.",
+    "count": "{count, plural, =0 {ما في طلبات} one {طلب واحد} two {طلبين} few {# طلبات} many {# طلب} other {# طلب}}",
+    "prepare": "تجهيز",
+    "deliver": "توصيل",
+    "pickup": "استلام",
+    "collect": "حصّل {amount}",
+    "slot": "الوقت: {slot}",
+    "open": "فتح الطلب {number}"
+  }
+}

@@ -19,6 +19,9 @@ import { EDITABLE_STATUSES } from "@/lib/validation/order";
 import { OrderActions } from "./_components/order-actions";
 import { PaymentPanel } from "./_components/payment-panel";
 import { WhatsAppMenu, type PreparedMessage } from "./_components/whatsapp-menu";
+// [documents] invoice + tracking link buttons (owned by the invoices module)
+import { getOrderShareLinks } from "@/server/services/public-pages";
+import { OrderDocuments } from "@/app/app/invoices/_components/order-documents";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const t = await getTranslations("orders");
@@ -48,6 +51,8 @@ export default async function OrderDetailPage({
   const editable = (EDITABLE_STATUSES as readonly string[]).includes(order.status);
   const address = order.fulfillment === "delivery" ? order.deliveryAddress : null;
   const maps = mapsLink(address, locale);
+  // [documents] existing customer links (never created here) for the WhatsApp templates and buttons
+  const shareLinks = await getOrderShareLinks(ctx, order.id);
 
   // WhatsApp messages, prepared in the customer's language with this order's figures.
   let messages: PreparedMessage[] = [];
@@ -65,8 +70,8 @@ export default async function OrderDetailPage({
       delivery_time: order.deliverySlot ?? (order.deliveryDate ? formatDate(order.deliveryDate, lang, { style: "weekday" }) : null),
       business_name: ctx.business.name,
       payment_link: order.paymentLink,
-      invoice_link: null,
-      tracking_link: null,
+      invoice_link: shareLinks.invoiceLink, // [documents]
+      tracking_link: shareLinks.trackingLink, // [documents]
     };
     const keys = TEMPLATE_KEYS.filter((k) => {
       if (k === "invoice") return false; // sent from the invoice page, which has the public link
@@ -135,6 +140,8 @@ export default async function OrderDetailPage({
           canReportFailure={can(ctx, "orders.write") || (can(ctx, "deliveries.update") && order.driverId === ctx.userId)}
         />
         {messages.length > 0 ? <WhatsAppMenu orderId={order.id} phone={order.customerPhone} messages={messages} /> : null}
+        {/* [documents] */}
+        <OrderDocuments ctx={ctx} order={order} invoiceId={shareLinks.invoiceId} />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">

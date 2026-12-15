@@ -1,1 +1,80 @@
-{}
+{
+  "title": "Notifications",
+  "description": "Reminders about orders, payments, stock and your subscription.",
+  "unreadCount": "{count, plural, =0 {No unread notifications} one {1 unread} other {# unread}}",
+  "filterAll": "All",
+  "filterUnread": "Unread",
+  "filterLabel": "Show",
+  "markRead": "Mark as read",
+  "markAllRead": "Mark all as read",
+  "markedAllRead": "All notifications marked as read",
+  "open": "Open",
+  "unread": "Unread",
+  "emptyTitle": "You're all caught up",
+  "emptyDescription": "New reminders about orders, payments and stock will appear here.",
+  "emptyUnreadTitle": "No unread notifications",
+  "walkIn": "a walk-in customer",
+  "types": {
+    "due_tomorrow": "Orders due tomorrow",
+    "overdue": "Overdue orders",
+    "unpaid": "Unpaid completed orders",
+    "low_stock": "Low stock",
+    "subscription": "Daftar subscription"
+  },
+  "typeHints": {
+    "due_tomorrow": "A reminder the day before delivery.",
+    "overdue": "Once a day while an order is past its delivery date.",
+    "unpaid": "When a completed order is still unpaid after 3 days.",
+    "low_stock": "At most once a week per product.",
+    "subscription": "Before your trial or plan ends."
+  },
+  "preferences": {
+    "title": "Notification settings",
+    "description": "Choose what reaches you. Email copies are sent outside your quiet hours.",
+    "inApp": "In the app",
+    "email": "Email",
+    "emailNeedsInApp": "Turn on in-app notifications first to get email copies.",
+    "toggleLabel": "{channel}: {type}",
+    "save": "Save settings",
+    "saved": "Notification settings saved",
+    "none": "There are no notification types for your role."
+  },
+  "templates": {
+    "due_tomorrow": {
+      "title": "{count, plural, one {1 order} other {# orders}} due tomorrow",
+      "body": "Delivery on {date}. Check what still needs preparing."
+    },
+    "due_tomorrow_assigned": {
+      "title": "You have {count, plural, one {1 order} other {# orders}} for tomorrow",
+      "body": "Your work for {date} is on your home page."
+    },
+    "overdue": {
+      "title": "{count, plural, one {1 order is} other {# orders are}} overdue",
+      "body": "The delivery date has passed and the order isn't completed yet."
+    },
+    "unpaid": {
+      "title": "Order {number} is still unpaid",
+      "body": "{customer} owes {amount}. Completed {days, plural, one {1 day} other {# days}} ago."
+    },
+    "low_stock": {
+      "title": "Low stock: {name}",
+      "body": "{stock} left (alert at {threshold})."
+    },
+    "trial_ending": {
+      "title": "Your free trial ends in {days, plural, one {1 day} other {# days}}",
+      "body": "It ends on {date}. Choose a plan to keep every feature."
+    },
+    "subscription_expiring": {
+      "title": "Your subscription ends in {days, plural, one {1 day} other {# days}}",
+      "body": "It ends on {date}. Renew to keep your plan's features."
+    },
+    "grace_ending": {
+      "title": "Your subscription payment is overdue",
+      "body": "Update your payment by {date} to keep your plan."
+    }
+  },
+  "email": {
+    "open": "Open in Daftar",
+    "footer": "You get this email because you turned on email notifications in Daftar. You can turn them off in Notifications."
+  }
+}
