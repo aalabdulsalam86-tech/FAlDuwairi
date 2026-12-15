@@ -78,7 +78,7 @@ export const config = {
   matcher: [
     {
       source:
-        "/((?!_next/static|_next/image|api/webhooks|api/cron|icons/|sw.js|manifest.webmanifest|robots.txt|sitemap.xml|favicon|.*\\.(?:svg|png|jpg|jpeg|webp|ico|woff2?)$).*)",
+        "/((?!_next/static|_next/image|api/webhooks|api/cron|api/health|icons/|sw.js|manifest.webmanifest|robots.txt|sitemap.xml|favicon|.*\\.(?:svg|png|jpg|jpeg|webp|ico|woff2?)$).*)",
       missing: [
         { type: "header", key: "next-router-prefetch" },
         { type: "header", key: "purpose", value: "prefetch" },

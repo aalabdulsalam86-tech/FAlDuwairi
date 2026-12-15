@@ -1,5 +1,6 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { env } from "@/server/env";
+import { recordCronRun } from "@/server/cron-runs";
 import { runNotificationsCron } from "@/server/services/notifications";
 
 export const dynamic = "force-dynamic";
@@ -24,6 +25,6 @@ export async function GET(request: Request) {
   const token = header.startsWith("Bearer ") ? header.slice("Bearer ".length) : "";
   if (!token || !sameSecret(token, secret)) return Response.json({ error: "unauthorized" }, { status: 401 });
 
-  const result = await runNotificationsCron();
+  const result = await recordCronRun("notifications", () => runNotificationsCron());
   return Response.json({ ok: true, ...result }, { headers: { "Cache-Control": "no-store" } });
 }

@@ -31,7 +31,7 @@ Sign up at http://localhost:3000/register, open the confirmation email in Mailpi
 
 ## Demo business
 
-- In the app: "Open demo" on the dashboard (or /demo) creates the fictional business "روز للحلويات / Rose Desserts"
+- In the app: "Open demo" (dashboard, onboarding, account menu or /demo) creates the fictional business "روز للحلويات / Rose Desserts"
   for the signed-in user (60 customers, 250 orders over 90 days). "Reset demo" rebuilds it. It never touches the
   user's real business. Disable with `DEMO_ENABLED=false`.
 - From the command line (local database only):

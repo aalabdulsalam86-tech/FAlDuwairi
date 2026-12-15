@@ -31,8 +31,10 @@ Preparation staff and drivers see only orders assigned to them.
 
 Supabase Auth: email + password (minimum 8 characters with letters and digits), email confirmation, password reset,
 optional Google/Apple OAuth (enabled only when configured), and TOTP two-factor authentication. Platform admin pages
-require an active admin grant **and** an `aal2` session (2FA verified in this session). Sessions are HTTP-only cookies
-refreshed by `src/proxy.ts`. Signing out ends the session; "sign out everywhere" revokes all refresh tokens.
+require the platform-admin flag **and** an `aal2` session (2FA verified in this session). Sessions are HTTP-only cookies
+refreshed by `src/proxy.ts`. Signing out ends the session; "sign out everywhere" revokes all refresh tokens (an access
+token already issued to another device stays valid until it expires, at most one hour). A session that has not passed
+the second factor, or that belongs to a deleted account, is treated as signed out by every page, action and route.
 
 ## Payments
 
@@ -70,8 +72,9 @@ expire and be revoked; resolving a token returns only the one document it was is
   signatures or secrets.
 - Input validated with Zod on the server (the same schemas as the client); SQL uses parameterised tagged templates.
   Dynamic SQL fragments are built only from whitelists (sort keys, columns), never from user text.
-- Rate limits (Postgres-backed, `app.rate_limit_hit`) on sign-in helpers, demo creation, contact/support forms,
-  public link views and exports.
+- Rate limits (Postgres-backed, `app.rate_limit_hit`) on sign-in, sign-up, password reset and 2FA (per IP and per
+  email hash), demo creation, invitations, checkout and coupons, contact and support forms, uploads, public link views,
+  PDF generation and exports.
 - Uploads: private bucket, size and MIME allow-list, files served through short-lived signed URLs.
 - PDF rendering: headless Chromium with JavaScript disabled and every network request blocked except `data:` URLs.
 
@@ -79,7 +82,10 @@ expire and be revoked; resolving a token returns only the one document it was is
 
 - `audit_logs` (append-only) records sign-in-relevant and money-relevant actions: order status changes, payments,
   voids, refunds, deletions, role changes, subscription changes, exports, admin access.
-- Platform admins reach a business's data only through an explicit, time-limited access grant that is audit-logged.
+- Platform admins (flag on the profile plus a 2FA-verified session) see platform metadata only: accounts, businesses,
+  plans, billing, support tickets and aggregate counts. The admin console does not show merchants' customers, orders or
+  payments. Every admin change requires a reason and is audit-logged with the admin's id. (A time-limited support
+  access grant table exists for a future "view as" feature; it is not used yet.)
 - Users can export their data (JSON + CSV) and delete their account; business data is soft-deleted, then purged
   after the retention window (see BACKUP_RESTORE.md). Subscription expiry never deletes data.
 - Demo businesses are flagged `is_demo`, use unallocated phone numbers, and are excluded from platform metrics.
