@@ -1,1 +1,150 @@
-{}
+{
+  "title": "Help",
+  "description": "Answers to common questions, and a direct line to the Daftar team.",
+  "faq": {
+    "title": "Common questions",
+    "orders": {
+      "title": "Orders",
+      "create": {
+        "q": "How do I add an order?",
+        "a": "Open Orders and tap \"New order\". Type the customer's name and phone (a new number adds the customer for you), add the items with their prices, and choose the delivery date. Save, and the order appears in your list and on the delivery calendar."
+      },
+      "statuses": {
+        "q": "What do the order statuses mean?",
+        "a": "An order moves from Awaiting confirmation to Confirmed, Preparing, Ready, Out for delivery and finally Completed. It can also be Cancelled or Returned. Change the status from the order page whenever it moves forward."
+      },
+      "drafts": {
+        "q": "Do drafts count towards my monthly order limit?",
+        "a": "No. A draft only counts once you move it out of draft, for example by confirming it. Cancelling an order later doesn't give the count back."
+      }
+    },
+    "payments": {
+      "title": "Payments",
+      "difference": {
+        "q": "What's the difference between a payment and Daftar's subscription?",
+        "a": "Payments are money your customers paid you, which you record yourself in Daftar (cash, KNET link, bank transfer…). Daftar never takes this money. Your Daftar subscription is a separate charge for using the app."
+      },
+      "mistake": {
+        "q": "I recorded a payment by mistake. What do I do?",
+        "a": "Open the payment and void it. It stays in the history marked as voided, and the order's paid and outstanding amounts are recalculated straight away."
+      },
+      "outstanding": {
+        "q": "How do I see who still owes me?",
+        "a": "The Customers list shows what each customer owes, and you can sort it by highest balance. On an order, the outstanding amount is the total minus what was paid."
+      }
+    },
+    "profit": {
+      "title": "Profit",
+      "estimated": {
+        "q": "Why does my profit say \"estimated\"?",
+        "a": "Some sold items have no cost recorded. Daftar doesn't assume the cost is zero; it marks the profit as estimated until you add the missing costs."
+      },
+      "costs": {
+        "q": "Where do I enter costs?",
+        "a": "Add a unit cost to each product on its page. If you don't know it, leave it empty. Running costs like delivery, packaging or ads go under Expenses."
+      }
+    },
+    "inventory": {
+      "title": "Inventory",
+      "enable": {
+        "q": "How do I turn on stock tracking?",
+        "a": "Open Inventory and turn on stock tracking in its settings, then set the quantity for each product. Inventory is part of the Business plan and above."
+      },
+      "deduct": {
+        "q": "When is stock taken off?",
+        "a": "When an order is confirmed or when it's completed, whichever you choose in the inventory settings. Cancelling or returning the order puts the stock back."
+      }
+    },
+    "whatsapp": {
+      "title": "WhatsApp",
+      "how": {
+        "q": "How do WhatsApp messages work?",
+        "a": "Daftar prepares the message from your template and opens WhatsApp with it ready to send. You press send from your own WhatsApp; Daftar doesn't send messages on your behalf."
+      },
+      "delivered": {
+        "q": "Does Daftar know whether the customer got the message?",
+        "a": "No. Daftar only records that the WhatsApp link was opened. It can't see whether the message was sent or read."
+      }
+    },
+    "plans": {
+      "title": "Plans and billing",
+      "trial": {
+        "q": "How does the free trial work?",
+        "a": "New accounts get 14 days of the Business plan free, with no card needed. If you subscribe during the trial, the remaining trial days are kept."
+      },
+      "after": {
+        "q": "What happens when the trial or my subscription ends?",
+        "a": "You move to the Free plan. Nothing is deleted: you keep all your orders, customers and records, and only the limits and paid features change."
+      },
+      "downgrade": {
+        "q": "Can I move to a smaller plan?",
+        "a": "Yes, from the Subscription page. The change happens at the end of the period you've paid for, and before you confirm we show anything that would be over the new plan's limits."
+      },
+      "billing": {
+        "q": "How do I pay and get an invoice?",
+        "a": "The account owner subscribes from the Subscription page and pays on the payment page. Your plan changes only after the payment is confirmed, and every payment gets an invoice you can view and print from the billing history."
+      }
+    },
+    "data": {
+      "title": "Your data",
+      "export": {
+        "q": "Can I download my data?",
+        "a": "Yes. From Settings you can download all your business data as a ZIP file (CSV and JSON). Customers and reports can also be exported from their own pages."
+      },
+      "kept": {
+        "q": "Is my data kept if I stop paying?",
+        "a": "Yes. Your data stays as it is on the Free plan. You can upgrade again later and carry on where you left off."
+      }
+    },
+    "privacy": {
+      "title": "Privacy and security",
+      "who": {
+        "q": "Who can see my business data?",
+        "a": "Only you and the team members you invite. Each business's data is kept separate from every other business."
+      },
+      "staff": {
+        "q": "What can my team members do?",
+        "a": "It depends on the role you give them. For example, you can let someone handle orders without seeing profit or costs. Manage this from the Team page."
+      },
+      "cards": {
+        "q": "Does Daftar store card details?",
+        "a": "No. Subscription payments are made on the payment provider's page, and Daftar never sees or stores card numbers."
+      }
+    }
+  },
+  "contact": {
+    "title": "Contact us",
+    "description": "Tell us what's going on and we'll reply here.",
+    "subject": "Subject",
+    "message": "Message",
+    "messageHint": "Write the steps you took and what you expected to happen.",
+    "privacyNote": "Your message is sent with your business name so the team can help. Don't include passwords or card details.",
+    "send": "Send",
+    "sent": "Message sent. We'll reply here.",
+    "subjectShort": "Write a slightly longer subject.",
+    "bodyShort": "Write a bit more so we can help (at least 10 characters)."
+  },
+  "tickets": {
+    "title": "Your messages",
+    "empty": "No messages yet",
+    "emptyHint": "Messages you send us appear here with our replies.",
+    "messages": "{count, plural, one {1 message} other {# messages}}",
+    "status": {
+      "open": "Open",
+      "pending": "Team replied",
+      "closed": "Closed"
+    },
+    "detailTitle": "Support message",
+    "back": "Back to help",
+    "staff": "Daftar team",
+    "you": "You",
+    "replyLabel": "Your reply",
+    "reopenLabel": "Write to reopen this conversation",
+    "send": "Send",
+    "close": "Close conversation",
+    "closeTitle": "Close this conversation?",
+    "closeBody": "You can reopen it any time by sending a new reply.",
+    "closed": "Conversation closed",
+    "replySent": "Reply sent"
+  }
+}

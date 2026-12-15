@@ -1,5 +1,5 @@
 import "server-only";
-import ExcelJS from "exceljs";
+import { buildXlsx, type XlsxCell, type XlsxSheet, type XlsxValue } from "@/lib/xlsx";
 import type { Tx } from "@/server/db";
 import { AppError } from "@/server/errors";
 import { can, tenantTx, type BusinessContext, type Permission } from "@/server/context";
@@ -319,15 +319,7 @@ export function formatCell(value: CellValue, type: CellType, currency: string, l
   }
 }
 
-function sheetName(title: string, used: Set<string>): string {
-  const base = title.replace(/[[\]:*?/\\]/g, " ").trim().slice(0, 28) || "Sheet";
-  let name = base;
-  for (let i = 2; used.has(name); i++) name = `${base.slice(0, 26)} ${i}`;
-  used.add(name);
-  return name;
-}
-
-function excelValue(value: CellValue, type: CellType, currency: string): ExcelJS.CellValue {
+function excelValue(value: CellValue, type: CellType, currency: string): XlsxValue {
   if (value === null || value === undefined || value === "") return null;
   switch (effectiveType(value, type)) {
     case "money":
@@ -349,9 +341,6 @@ function excelValue(value: CellValue, type: CellType, currency: string): ExcelJS
 
 /** Excel workbook: one sheet per section, numbers stored as numbers with the currency's decimals. */
 export async function reportToXlsx(doc: ReportDocument): Promise<Buffer> {
-  const wb = new ExcelJS.Workbook();
-  wb.creator = "Daftar";
-  wb.created = doc.generatedAt;
   const decimals = currencyInfo(doc.currency).decimals;
   const moneyFmt = decimals > 0 ? `#,##0.${"0".repeat(decimals)}` : "#,##0";
   const formats: Record<CellType, string | undefined> = {
@@ -362,37 +351,38 @@ export async function reportToXlsx(doc: ReportDocument): Promise<Buffer> {
     month: "yyyy-mm",
     text: undefined,
   };
-  const used = new Set<string>();
   const rtl = doc.locale === "ar";
-  doc.sections.forEach((section, index) => {
-    const ws = wb.addWorksheet(sheetName(section.title, used), { views: [{ rightToLeft: rtl, state: "frozen", ySplit: 4 }] });
-    ws.addRow([`${doc.title} · ${section.title}`]).font = { bold: true, size: 13 };
-    ws.addRow([`${doc.businessName} · ${doc.periodLabel}${doc.estimated ? ` · ${doc.estimatedLabel}` : ""}`]);
-    ws.addRow([]);
-    const header = ws.addRow(section.columns.map((c) => c.label));
-    header.font = { bold: true };
-    header.eachCell((cell) => {
-      cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFEFF4F2" } };
-      cell.border = { bottom: { style: "thin", color: { argb: "FFCFD9D4" } } };
-    });
+  const sheets: XlsxSheet[] = doc.sections.map((section, index) => {
+    const rows: XlsxCell[][] = [
+      [{ value: `${doc.title} · ${section.title}`, style: { bold: true, size: 13 } }],
+      [{ value: `${doc.businessName} · ${doc.periodLabel}${doc.estimated ? ` · ${doc.estimatedLabel}` : ""}` }],
+      [],
+      section.columns.map((c) => ({ value: c.label, style: { bold: true, fill: "FFEFF4F2", borderBottom: "FFCFD9D4" } })),
+    ];
     for (const row of [...section.rows, ...(section.total ? [section.total] : [])]) {
-      const r = ws.addRow(section.columns.map((c) => excelValue(row.cells[c.key] ?? null, c.type, doc.currency)));
-      if (row.kind) r.font = { bold: true };
-      if (row.kind === "total") r.eachCell((cell) => (cell.border = { top: { style: "thin" } }));
+      rows.push(
+        section.columns.map((c) => {
+          const value = excelValue(row.cells[c.key] ?? null, c.type, doc.currency);
+          // A label in a numeric/date column (e.g. "Total") stays plain text.
+          const numFmt = typeof value === "number" || value instanceof Date ? formats[c.type] : undefined;
+          return { value, style: { numFmt, bold: row.kind ? true : undefined, borderTop: row.kind === "total" ? true : undefined } };
+        }),
+      );
     }
-    section.columns.forEach((c, i) => {
-      const col = ws.getColumn(i + 1);
-      col.width = c.type === "text" ? 30 : 16;
-      const fmt = formats[c.type];
-      if (fmt) col.numFmt = fmt;
-    });
     if (index === 0 && doc.notes.length) {
-      ws.addRow([]);
-      for (const n of doc.notes) ws.addRow([n]).font = { italic: true, color: { argb: "FF64716C" } };
+      rows.push([]);
+      for (const n of doc.notes) rows.push([{ value: n, style: { italic: true, color: "FF64716C" } }]);
     }
+    return {
+      name: section.title,
+      rows,
+      columnWidths: section.columns.map((c) => (c.type === "text" ? 30 : 16)),
+      rightToLeft: rtl,
+      frozenRows: 4,
+    };
   });
-  if (doc.sections.length === 0) wb.addWorksheet("Report").addRow([doc.title]);
-  return Buffer.from(await wb.xlsx.writeBuffer());
+  if (sheets.length === 0) sheets.push({ name: "Report", rows: [[{ value: doc.title }]], rightToLeft: rtl });
+  return Buffer.from(buildXlsx(sheets));
 }
 
 function esc(value: string): string {

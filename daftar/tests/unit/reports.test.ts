@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import ExcelJS from "exceljs";
+import { strFromU8, unzipSync } from "fflate";
+import { excelSerial } from "@/lib/xlsx";
 import { calculateOrderAmounts, calculateOrderProfit, summarizePayments } from "@/lib/finance";
 import { parseMoney } from "@/lib/money";
 import {
@@ -168,17 +169,21 @@ describe("report exports", () => {
   });
 
   it("Excel keeps numbers as numbers with three decimals and an RTL sheet for Arabic", async () => {
-    const wb = new ExcelJS.Workbook();
-    await wb.xlsx.load((await reportToXlsx(doc)) as unknown as ArrayBuffer);
-    const ws = wb.worksheets[0]!;
-    expect(ws.views[0]?.rightToLeft).toBe(true);
-    const row = ws.getRow(5);
-    expect(row.getCell(2).value).toBe(1);
-    expect(row.getCell(3).value).toBe(30);
-    expect(ws.getColumn(3).numFmt).toBe("#,##0.000");
-    expect(row.getCell(4).value).toBe(0.625);
-    expect(row.getCell(1).value).toBeInstanceOf(Date);
-    expect(ws.getRow(6).getCell(1).value).toBe("الإجمالي");
+    const files = unzipSync(new Uint8Array(await reportToXlsx(doc)));
+    const sheet = strFromU8(files["xl/worksheets/sheet1.xml"]!);
+    const styles = strFromU8(files["xl/styles.xml"]!);
+    expect(sheet).toContain('rightToLeft="1"');
+    expect(sheet).toContain('state="frozen"');
+    // Row 5: date serial, 1 order, 30.000 KD, 62.5 %.
+    const row5 = sheet.match(/<row r="5">(.*?)<\/row>/)![1]!;
+    expect(row5).toContain(`<v>${excelSerial(new Date(Date.UTC(2026, 11, 1)))}</v>`);
+    expect(row5).toMatch(/<c r="B5"[^>]*><v>1<\/v>/);
+    expect(row5).toMatch(/<c r="C5"[^>]*><v>30<\/v>/);
+    expect(row5).toMatch(/<c r="D5"[^>]*><v>0.625<\/v>/);
+    expect(styles).toContain('formatCode="#,##0.000"');
+    expect(styles).toContain('formatCode="yyyy-mm-dd"');
+    // The totals label in the date column stays text.
+    expect(sheet.match(/<row r="6">(.*?)<\/row>/)![1]).toContain("الإجمالي");
   });
 
   it("HTML is escaped and right-to-left for Arabic", () => {
