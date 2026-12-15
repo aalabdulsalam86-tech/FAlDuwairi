@@ -89,9 +89,7 @@
     "csv_import": "Import from CSV",
     "team": "Team and roles",
     "priority_support": "Priority support",
-    "custom_permissions": "Custom permissions",
-    "multi_business": "Several businesses on one account",
-    "extended_audit": "Extended activity log"
+    "multi_business": "Several businesses on one account"
   },
   "checkout": {
     "title": "Subscribe to {plan}",

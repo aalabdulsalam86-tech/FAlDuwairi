@@ -27,9 +27,7 @@ export const FEATURES = [
   "csv_import",
   "team",
   "priority_support",
-  "custom_permissions",
   "multi_business",
-  "extended_audit",
 ] as const;
 export type Feature = (typeof FEATURES)[number];
 
@@ -97,7 +95,7 @@ export function resolveEntitlements(sub: SubscriptionSnapshot | null, now: Date 
       trialDaysLeft: null,
       inGracePeriod: false,
       limits: { ordersPerMonth: null, products: null, users: 1, businesses: null },
-      features: new Set(FEATURES.filter((f) => f !== "multi_business" && f !== "custom_permissions")),
+      features: new Set(FEATURES.filter((f) => f !== "multi_business")),
     };
   }
   const free: Entitlements = {
@@ -183,9 +181,7 @@ export const FEATURE_MIN_PLAN: Record<Feature, PlanId> = {
   csv_import: "business",
   team: "business",
   priority_support: "business",
-  custom_permissions: "pro",
   multi_business: "pro",
-  extended_audit: "pro",
 };
 
 export const TRIAL_DAYS = 14;

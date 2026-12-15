@@ -16,7 +16,7 @@ export interface PublicPlan {
 
 /**
  * Static copy of the plans seeded by supabase/migrations/20261215000002_security_and_seed.sql
- * (plus features appended by later migrations, e.g. 20261216000900_storefront_feature.sql).
+ * (plus later feature changes: 20261216000900_storefront_feature.sql, 20261216001000_unbuilt_pro_features.sql).
  * Used only when the database can't be reached; tests/unit/landing.test.ts keeps it equal to the seed.
  */
 export const STATIC_PLANS: readonly PublicPlan[] = [
@@ -99,9 +99,7 @@ export const STATIC_PLANS: readonly PublicPlan[] = [
       "csv_import",
       "team",
       "priority_support",
-      "custom_permissions",
       "multi_business",
-      "extended_audit",
       "storefront",
     ],
   },
