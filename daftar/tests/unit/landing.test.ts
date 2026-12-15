@@ -33,13 +33,17 @@ function seededPlans() {
     features: m[7]!.split(",").map((f) => f.trim().replace(/^'|'$/g, "")),
     sort: Number(m[8]),
   }));
-  // Later migrations add features with `update app.plans set features = array_append(features, 'x') where id in (...)`.
+  // Later migrations add or remove features with
+  // `update app.plans set features = array_append|array_remove(features, 'x') where id in (...)`.
   const dir = root("supabase/migrations");
-  const append = /update app\.plans set features = array_append\(features, '(\w+)'\) where id in \(([^)]+)\)/g;
+  const change = /update app\.plans set features = (array_append|array_remove)\(features, '(\w+)'\) where id in \(([^)]+)\)/g;
   for (const file of readdirSync(dir).filter((f) => f.endsWith(".sql")).sort()) {
-    for (const m of readFileSync(`${dir}/${file}`, "utf8").matchAll(append)) {
-      const ids = m[2]!.split(",").map((id) => id.trim().replace(/^'|'$/g, ""));
-      for (const plan of plans) if (ids.includes(plan.id ?? "")) plan.features.push(m[1]!);
+    for (const m of readFileSync(`${dir}/${file}`, "utf8").matchAll(change)) {
+      const ids = m[3]!.split(",").map((id) => id.trim().replace(/^'|'$/g, ""));
+      for (const plan of plans) {
+        if (!ids.includes(plan.id ?? "")) continue;
+        plan.features = m[1] === "array_append" ? [...plan.features, m[2]!] : plan.features.filter((f) => f !== m[2]);
+      }
     }
   }
   return plans;
@@ -76,7 +80,7 @@ describe("public plan catalog", () => {
 
   it("lists only what each plan adds, and every offered feature once in the comparison", () => {
     expect(addedFeatures(STATIC_PLANS, 0)).toEqual(STATIC_PLANS[0]!.features);
-    expect(addedFeatures(STATIC_PLANS, 3)).toEqual(["custom_permissions", "multi_business", "extended_audit"]);
+    expect(addedFeatures(STATIC_PLANS, 3)).toEqual(["multi_business"]);
     expect(comparisonFeatures(STATIC_PLANS)).toEqual([...FEATURES]);
   });
 

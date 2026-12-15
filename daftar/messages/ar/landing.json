@@ -318,9 +318,7 @@
       "csv_import": "استيراد من ملف CSV",
       "team": "فريق وصلاحيات",
       "priority_support": "دعم بأولوية",
-      "custom_permissions": "صلاحيات مخصصة",
-      "multi_business": "أكثر من مشروع بحساب واحد",
-      "extended_audit": "سجل نشاط موسّع"
+      "multi_business": "أكثر من مشروع بحساب واحد"
     },
     "compare": {
       "title": "قارن الباقات",
