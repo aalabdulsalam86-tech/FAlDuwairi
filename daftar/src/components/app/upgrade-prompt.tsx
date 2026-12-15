@@ -5,8 +5,21 @@ import { FEATURE_MIN_PLAN, type Feature } from "@/lib/entitlements";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
-/** Respectful upgrade prompt shown in place of a feature the plan does not include. */
-export function UpgradePrompt({ feature, description, canManageBilling = true }: { feature: Feature; description?: string; canManageBilling?: boolean }) {
+/**
+ * Respectful upgrade prompt shown in place of a feature the plan does not include, or when a plan limit
+ * (products, team members) is reached: then pass `description` and no `feature`.
+ */
+export function UpgradePrompt({
+  feature,
+  description,
+  canManageBilling = true,
+  href,
+}: {
+  feature?: Feature;
+  description?: string;
+  canManageBilling?: boolean;
+  href?: string;
+}) {
   const t = useTranslations("common");
   const tp = useTranslations("statuses.plan");
   return (
@@ -14,11 +27,11 @@ export function UpgradePrompt({ feature, description, canManageBilling = true }:
       <span className="flex size-12 items-center justify-center rounded-full bg-secondary-soft text-secondary-foreground">
         <Lock className="size-5" />
       </span>
-      <p className="font-semibold">{t("featureLocked")}</p>
-      <p className="max-w-sm text-sm text-muted">{description ?? t("upgradeTo", { plan: tp(FEATURE_MIN_PLAN[feature]) })}</p>
+      <p className="font-semibold">{feature ? t("featureLocked") : t("planLimitReached")}</p>
+      <p className="max-w-sm text-sm text-muted">{description ?? (feature ? t("upgradeTo", { plan: tp(FEATURE_MIN_PLAN[feature]) }) : t("upgradeGeneric"))}</p>
       {canManageBilling ? (
         <Button asChild>
-          <Link href={`/app/subscription?feature=${feature}`}>{t("upgrade")}</Link>
+          <Link href={href ?? (feature ? `/app/subscription?feature=${feature}` : "/app/subscription")}>{t("upgrade")}</Link>
         </Button>
       ) : null}
     </Card>

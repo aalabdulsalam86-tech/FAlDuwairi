@@ -101,5 +101,7 @@
   "notFoundBody": "يمكن الرابط غلط أو الصفحة انحذفت.",
   "goHome": "الرجوع للرئيسية",
   "minutes": "{count} دقيقة",
-  "items": "{count, plural, one {منتج واحد} two {منتجان} few {# منتجات} other {# منتج}}"
+  "items": "{count, plural, one {منتج واحد} two {منتجان} few {# منتجات} other {# منتج}}",
+  "planLimitReached": "وصلت إلى الحد المسموح في باقتك",
+  "upgradeGeneric": "رقِّ باقتك لرفع هذا الحد."
 }

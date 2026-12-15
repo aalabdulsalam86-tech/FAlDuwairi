@@ -1,1 +1,98 @@
-{}
+{
+  "title": "Team",
+  "description": "Add your staff and choose what each person can do.",
+  "invite": "Invite member",
+  "seats": "{used} of {limit} users",
+  "seatsUnlimited": "{used} users",
+  "limitReached": "You have reached your plan's user limit ({limit}).",
+  "limitReachedHint": "Upgrade to add more members, or cancel a pending invitation.",
+  "upgrade": "Upgrade plan",
+  "members": "Members",
+  "you": "You",
+  "noName": "No name",
+  "joined": "Joined {date}",
+  "status": {
+    "active": "Active",
+    "suspended": "Suspended",
+    "removed": "Removed"
+  },
+  "roleHints": {
+    "manager": "Everything except team, subscription and business settings.",
+    "sales": "Orders, customers, payments and invoices.",
+    "preparation": "Sees orders assigned to them and updates their status.",
+    "driver": "Sees deliveries assigned to them and updates them.",
+    "accountant": "Payments, expenses, financial reports and exports."
+  },
+  "actions": {
+    "menu": "Actions for {name}",
+    "changeRole": "Change role",
+    "suspend": "Suspend",
+    "reactivate": "Reactivate",
+    "remove": "Remove from team"
+  },
+  "changeRoleTitle": "Change {name}'s role",
+  "role": "Role",
+  "roleChanged": "Role changed",
+  "suspendTitle": "Suspend {name}?",
+  "suspendDescription": "They cannot open the business until you reactivate them. Their data and history stay.",
+  "suspended": "Member suspended",
+  "reactivated": "Member reactivated",
+  "removeTitle": "Remove {name} from the team?",
+  "removeDescription": "They lose access to the business. Orders and records they created stay. You can invite them again later.",
+  "removed": "Member removed",
+  "invitations": "Pending invitations",
+  "noInvitations": "No pending invitations.",
+  "invitedBy": "Invited by {name}",
+  "expiresOn": "Expires {date}",
+  "expired": "Expired",
+  "resend": "New link",
+  "revoke": "Cancel invitation",
+  "revokeTitle": "Cancel the invitation for {email}?",
+  "revokeDescription": "The link that was sent will stop working.",
+  "revoked": "Invitation cancelled",
+  "inviteForm": {
+    "title": "Invite a team member",
+    "description": "We email them the invitation link, and you can copy it to send yourself. The link is valid for {days} days.",
+    "email": "Email",
+    "emailHint": "They must sign in with this same email.",
+    "role": "Role",
+    "send": "Send invitation"
+  },
+  "linkReady": {
+    "title": "Invitation link ready",
+    "emailSent": "We emailed the invitation to {email}. You can also copy the link and send it on WhatsApp.",
+    "emailFailed": "We could not email {email}. Copy the link and send it yourself.",
+    "link": "Invitation link",
+    "copy": "Copy link",
+    "once": "This link is shown only once. If it gets lost, use \"New link\"."
+  },
+  "errors": {
+    "already_member": "This email is already on the team.",
+    "owner": "The business owner cannot be changed.",
+    "self": "You cannot change your own role or account.",
+    "users": "You have reached your plan's user limit."
+  },
+  "email": {
+    "subject": "Join {business} on Daftar",
+    "greeting": "Hello,",
+    "body": "{inviter} invited you to join the {business} team on Daftar as: {role}.",
+    "action": "Accept invitation",
+    "expiry": "The link is valid for {days} days. Sign in with this email ({email}).",
+    "ignore": "If you were not expecting this invitation, you can ignore this email."
+  },
+  "accept": {
+    "metaTitle": "Team invitation",
+    "title": "You're invited",
+    "body": "You have been invited to join {business} as: {role}.",
+    "sentTo": "The invitation was sent to {email}",
+    "signedInAs": "You are signed in as {email}",
+    "button": "Accept invitation",
+    "notFound": "This invitation link is not valid.",
+    "expired": "This invitation has expired. Ask the business owner for a new link.",
+    "revoked": "This invitation was cancelled.",
+    "accepted": "This invitation has already been accepted.",
+    "emailMismatch": "This invitation is for a different email. Sign out and sign in with the invited email.",
+    "switchAccount": "Use another account",
+    "goToApp": "Go to Daftar"
+  }
+}
