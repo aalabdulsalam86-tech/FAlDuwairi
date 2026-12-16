@@ -4,6 +4,8 @@ Multi-tenant SaaS for Kuwaiti social-media sellers. Next.js 16 App Router, React
 next-intl (ar default, RTL), Supabase (Postgres + Auth + Storage). This folder is independent of the madrisati site
 in the repository root: the root CLAUDE.md design rules (Tajawal, navy/gold) do NOT apply here.
 
+**Resuming work:** read `HANDOFF.md` in this folder first. It holds the current status, open decisions and next steps.
+
 Next.js 16 differs from older versions: `src/proxy.ts` replaces middleware, `cookies()`, `headers()`, `params`
 and `searchParams` are async. Read `node_modules/next/dist/docs/` before using an unfamiliar API.
 
