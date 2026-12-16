@@ -79,6 +79,20 @@ export function buildEnvelope(
 }
 
 /** Sends one error report. Never throws and gives up after 3 seconds. */
+/** Sends one envelope; returns the HTTP status (used by reportError and by scripts/check-integrations.ts). */
+export async function sendEnvelope(parsed: ParsedDsn, body: string, timeoutMs = 3000): Promise<number> {
+  const response = await fetch(parsed.envelopeUrl, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-sentry-envelope",
+      "X-Sentry-Auth": `Sentry sentry_version=7, sentry_key=${parsed.publicKey}, sentry_client=daftar/1.0`,
+    },
+    body,
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  return response.status;
+}
+
 export async function reportError(error: unknown, ctx: ErrorContext): Promise<void> {
   const parsed = parseDsn(process.env.SENTRY_DSN);
   if (!parsed) return;
@@ -88,15 +102,7 @@ export async function reportError(error: unknown, ctx: ErrorContext): Promise<vo
       environment: process.env.VERCEL_ENV ?? process.env.NODE_ENV ?? "development",
       release: process.env.VERCEL_GIT_COMMIT_SHA,
     });
-    await fetch(parsed.envelopeUrl, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/x-sentry-envelope",
-        "X-Sentry-Auth": `Sentry sentry_version=7, sentry_key=${parsed.publicKey}, sentry_client=daftar/1.0`,
-      },
-      body,
-      signal: AbortSignal.timeout(3000),
-    });
+    await sendEnvelope(parsed, body);
   } catch {
     // Reporting must never break a request.
   }

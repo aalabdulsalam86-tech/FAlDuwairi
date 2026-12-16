@@ -629,7 +629,7 @@
           "Account details: your name, email address, and preferred language and appearance. Your password is handled by our sign-in provider and is never stored by us in readable form.",
           "Business details: business name, logo and invoice settings.",
           "Your customers' details that you enter: names, phone numbers, addresses, notes, orders and payments.",
-          "Files you upload, such as order photos and your logo.",
+          "Files you upload: your logo, product photos, order attachments and expense receipts.",
           "Technical data: sign-in and error logs, and IP addresses used to protect the service from abuse.",
           "Messages you send through the contact form: your name, how to reach you and your message.",
           "Subscription details: your plan and payment status. Card details are handled by the payment provider and are not stored by us."
@@ -663,7 +663,8 @@
           "Hosting: [hosting provider]",
           "Database, file storage and sign-in: [database provider]",
           "Email: [email provider]",
-          "Subscription payments: [payment provider]"
+          "Subscription payments: [payment provider]",
+          "Error monitoring: [error monitoring provider] (technical error reports, with emails, phone numbers and identifiers removed)"
         ],
         "after": [
           "We may also disclose data when a competent authority lawfully requires it."
@@ -691,22 +692,22 @@
         "title": "How long we keep data",
         "body": [
           "We keep your data for as long as your account exists. Moving to a smaller plan or letting your subscription end does not delete anything.",
-          "If you ask us to delete your business or account, we delete the data within [number] days, except what the law requires us to keep. Backups are erased automatically within [number] days. Contact form messages are kept for [period]."
+          "If you delete your business or account, or ask us to, its data is permanently deleted 30 days later, except what the law requires us to keep. Backups are erased automatically within [number] days. Contact form messages are kept for [period]."
         ]
       },
       {
         "title": "Your choices",
         "list": [
           "See and edit your data inside the app.",
-          "Export your data at any time (CSV, Excel or PDF).",
-          "Ask us to delete your account or business.",
+          "Export all your data at any time as a ZIP of CSV files, and your reports as CSV, Excel or PDF.",
+          "Delete your account or business yourself in Settings, or ask us to.",
           "Ask us any question about how your data is used."
         ]
       },
       {
         "title": "Cookies and storage on your device",
         "body": [
-          "We use only necessary cookies: to keep you signed in, to remember your language and to remember the business you're working in. Your device also stores your appearance choice and order drafts that haven't been saved yet. We don't use advertising cookies."
+          "We use only necessary cookies: to keep you signed in, to remember your language and to remember the business you're working in. Your device also stores your appearance choice, order drafts that haven't been saved yet, and a copy of the app's files so it can open offline. We don't use advertising cookies."
         ]
       },
       {
@@ -767,7 +768,7 @@
         "title": "Plans and payment",
         "list": [
           "Plan prices are shown on the pricing page in Kuwaiti dinars.",
-          "Renewal and cancellation details are shown on the subscription page inside the app before you pay.",
+          "Subscriptions don't renew automatically: you pay for each period yourself. Cancellation details are shown on the subscription page inside the app before you pay.",
           "The free trial needs no card. Afterwards, the account moves to the Free plan unless you subscribe.",
           "If you cancel, your plan keeps working until the end of the period you paid for.",
           "Moving to a smaller plan or letting a subscription end does not delete your data; only the new plan's limits apply.",

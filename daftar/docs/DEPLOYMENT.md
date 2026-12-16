@@ -82,6 +82,50 @@ Generate secrets with `openssl rand -hex 32`. Use different values for preview a
 - Run the smoke checklist in PRODUCTION_READINESS.md.
 - Check `/admin/health`: last cron runs should appear within a day.
 
+## 5. Email domain and error reporting
+
+These need your own accounts. Each step ends with a check that proves it works. Run the checks with the
+production variables (for example `vercel env pull .env.production.local`, then replace `.env.local` in the
+`check:integrations` npm script with that file for one run; never commit it).
+
+**Email (Resend)**
+1. In Resend, add the sending domain (for example `mail.<your-domain>` or the main domain) and create an API key
+   with sending access.
+2. Add the DNS records Resend shows at your registrar: SPF and MX on the `send` subdomain, DKIM on
+   `resend._domainkey`. Also add DMARC: `_dmarc.<domain>` TXT `v=DMARC1; p=none; rua=mailto:<your inbox>`. Raise
+   it to `p=quarantine` once reports look clean.
+3. Check: `npm run check:integrations -- email-dns <domain>`. It must pass SPF, DKIM, DMARC and, with
+   `RESEND_API_KEY` set, show "Resend domain: status verified".
+4. In Vercel, set `EMAIL_PROVIDER=resend`, `RESEND_API_KEY`, `EMAIL_FROM="Daftar <no-reply@<domain>>"` and
+   `SUPPORT_EMAIL`.
+5. In Supabase, go to Project Settings → Auth → SMTP Settings and turn on custom SMTP:
+
+   | Setting | Value |
+   |---|---|
+   | Host | `smtp.resend.com` |
+   | Port | 465 |
+   | Username | `resend` |
+   | Password | the Resend API key |
+   | Sender | the `EMAIL_FROM` address and name |
+
+   Without custom SMTP, Supabase's built-in sender is rate-limited and not meant for production. Upload the
+   bilingual templates from `supabase/templates/` (confirmation, recovery, email change) under Auth → Email
+   Templates.
+6. Check: `npm run check:integrations -- email-send <your own address>`. One email should arrive and not land in
+   spam. Then sign up with a second address of yours on the production site, confirm it, and use
+   "forgot password". This tests the Supabase emails.
+
+When no provider is configured, emails are not sent. Outside development, only the subject is logged.
+
+**Error reporting (Sentry)**
+1. Create a Sentry project (platform: Next.js or Node). Copy its DSN.
+2. Set `SENTRY_DSN` in Vercel (production; preview optional) and redeploy.
+3. Check: `npm run check:integrations -- sentry`. It must print "accepted (HTTP 200)", and the test error must
+   appear in the project's Issues.
+
+Daftar sends server errors itself (`src/instrumentation.ts`, `src/lib/monitoring`), without the Sentry SDK. Emails,
+phone-like numbers, ids and tokens are removed before sending. Browser errors are not reported.
+
 ## Migrations later
 
 Always: open a pull request with the new migration, let CI run the database tests, take a manual backup
