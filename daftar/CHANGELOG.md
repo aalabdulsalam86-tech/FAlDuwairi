@@ -58,5 +58,7 @@ All notable changes to Daftar. Dates are in Kuwait time.
   - Arabic font limited to the Arabic subset and three weights, so the fonts are 150 KB instead of 244 KB;
   - toasts load after the page is interactive;
   - `scripts/lighthouse.sh` measures the main pages.
+- The pricing page no longer zooms out on phones (a hidden table caption made the page wider than the screen);
+  an end-to-end test checks that public pages fit a 360px screen.
 - `npm run check:integrations` checks a live Sentry DSN, email DNS records and a real email send.
 - Privacy and terms drafts corrected against what the software does; `docs/LEGAL_REVIEW.md` for the lawyer.

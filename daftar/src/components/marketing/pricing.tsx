@@ -138,7 +138,7 @@ export async function PlanComparison({ plans }: { plans: readonly PublicPlan[] }
   const cell = "px-3 py-3 text-center";
   const rowHead = "sticky start-0 z-10 bg-surface px-4 py-3 text-start font-normal";
   return (
-    <div className="overflow-x-auto rounded-xl border border-border bg-surface" tabIndex={0} role="region" aria-labelledby="compare-title">
+    <div className="relative overflow-x-auto rounded-xl border border-border bg-surface" tabIndex={0} role="region" aria-labelledby="compare-title">
       <table className="w-full min-w-[640px] border-collapse text-sm">
         <caption className="sr-only">{t("compare.caption")}</caption>
         <thead>
