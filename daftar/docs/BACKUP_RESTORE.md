@@ -28,13 +28,35 @@ endpoint with any S3 sync tool.
 
 ## Restore drill (do this before launch and every quarter)
 
-1. Create a scratch Supabase project (or run `npm run db:start` locally).
-2. Apply migrations: `npx supabase db push` (scratch project) or `npm run db:reset` (local).
-3. Restore data: `pg_restore --data-only --disable-triggers --schema=app -d "$SCRATCH_DATABASE_URL" daftar-YYYY-MM-DD.dump`
-   (`--disable-triggers` is needed because payments, history and audit tables are append-only).
-4. Run `npm run test:db` against the scratch database (`ALLOW_REMOTE_DB_TESTS=true` only for a scratch database).
-5. Spot-check: number of businesses, orders and payments matches the source; open a few orders and compare totals.
-6. Record the time taken (this is the real recovery time objective).
+Use `pg_dump`/`pg_restore`/`psql` of at least the server's major version (Supabase runs Postgres 17). Locally, run
+them inside the database container (`docker exec supabase_db_daftar ...`).
+
+1. Fingerprint the source: `psql "$SOURCE_DATABASE_URL" -f scripts/db-fingerprint.sql > before.txt`.
+2. Take the dump as in "Independent logical backup" above. Keep it outside the database host: a local
+   `supabase db reset` recreates the database container and deletes files stored inside it.
+3. Prepare an empty database with the schema: a scratch Supabase project with `npx supabase db push`, or locally
+   `npm run db:reset`.
+4. Load the data: `scripts/restore-data.sh "$SCRATCH_DATABASE_URL" daftar-YYYY-MM-DD.dump`. In one transaction, it:
+   - sets `session_replication_role = replica`, so foreign-key and append-only triggers stay off during the load
+     (this works with the normal `postgres` role; `--disable-triggers` needs a superuser, which Supabase does not
+     give);
+   - empties the rows the migrations seeded in `app` (plans, roles, permissions, feature flags), so the backup's
+     copies replace them;
+   - loads all `app` and `auth` data except `auth.schema_migrations`, which the auth server writes itself.
+
+   Restoring `app` without `auth` leaves every account unable to sign in.
+5. Fingerprint the restored database and `diff before.txt after.txt`: it must print nothing.
+6. Run `npm run test:db` against it (only on a scratch or local database), then sign in as a known user and open a
+   few orders.
+7. Restore storage files separately (see above): `storage.objects` lives in the `storage` schema, which these
+   dumps do not include, and re-uploading the files recreates it.
+8. Record the time taken: this is the real recovery time objective.
+
+### Drill log
+
+| Date | Where | Data | Result | Time |
+|---|---|---|---|---|
+| 2026-12-16 | Local stack (Postgres 17) | Demo business: 250 orders, 321 payments, 62 customers, 1 user; 510 KB dump | The procedure in the previous version of this file failed: `--disable-triggers` refused (not a superuser), seeded `app` rows clashed, and accounts were not restored. With the procedure above, the fingerprint was identical, `npm run test:db` passed (28 tests), and the demo owner signed in with their old password and saw the same figures. Storage files were not part of the drill (the bucket was empty). | Schema rebuild about 1 minute; data load 1 second |
 
 ## Restoring a single business
 

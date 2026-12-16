@@ -502,7 +502,8 @@ export async function listOrders(ctx: BusinessContext, f: OrderFilters): Promise
   const tomorrow = addDaysIso(today, 1);
   const open = OPEN_ORDER_STATUSES as readonly string[];
   const showMoney = canSeeMoney(ctx);
-  const sort = SORTS[f.sort ?? "newest"] ?? SORTS.newest!;
+  // Own keys only: "constructor" or "__proto__" from the query string must not reach ORDER BY.
+  const sort = f.sort && Object.hasOwn(SORTS, f.sort) ? SORTS[f.sort]! : SORTS.newest!;
   return tenantTx(ctx, async (tx) => {
     const q = f.q?.trim();
     const conditions = [

@@ -35,6 +35,8 @@ export async function saveTemplate(ctx: BusinessContext, key: string, language: 
   });
 }
 
+const COMMUNICATION_ACTIONS = ["link_opened", "copied", "shared"] as const;
+
 /** Records that the merchant opened/copied a message. This never means the customer received it. */
 export async function logCommunication(
   ctx: BusinessContext,
@@ -43,6 +45,9 @@ export async function logCommunication(
   action: "link_opened" | "copied" | "shared",
 ): Promise<void> {
   if (orderId && !isUuid(orderId)) return;
+  // The action comes from the browser: only known templates and actions are logged (SECURITY_REVIEW SR-13).
+  if (!(TEMPLATE_KEYS as readonly string[]).includes(templateKey)) throw new AppError("validation");
+  if (!(COMMUNICATION_ACTIONS as readonly string[]).includes(action)) throw new AppError("validation");
   await tenantTx(ctx, (tx) => tx`
     insert into app.communication_events (business_id, order_id, template_key, action, created_by)
     values (${ctx.business.id}, ${orderId}, ${templateKey}, ${action}, ${ctx.userId})`);

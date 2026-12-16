@@ -18,8 +18,13 @@ export interface EmailMessage {
 export async function sendEmail(message: EmailMessage): Promise<{ id: string | null }> {
   const e = env();
   if (e.EMAIL_PROVIDER === "console" || !e.RESEND_API_KEY) {
-    if (e.EMAIL_PROVIDER === "resend") console.warn("[daftar] RESEND_API_KEY missing: email printed instead of sent");
-    console.info(`[daftar] email to=${message.to} subject=${JSON.stringify(message.subject)}\n${message.text}`);
+    if (e.EMAIL_PROVIDER === "resend") console.warn("[daftar] RESEND_API_KEY missing: email not sent");
+    // Bodies carry invitation and document links with tokens: print them only in development (SECURITY_REVIEW SR-08).
+    if (process.env.NODE_ENV === "development") {
+      console.info(`[daftar] email to=${message.to} subject=${JSON.stringify(message.subject)}\n${message.text}`);
+    } else {
+      console.warn(`[daftar] email not sent (EMAIL_PROVIDER=${e.EMAIL_PROVIDER}): subject=${JSON.stringify(message.subject)}`);
+    }
     return { id: null };
   }
   const response = await fetch("https://api.resend.com/emails", {

@@ -4,6 +4,7 @@ import {
   deleteAccountSchema,
   emailKey,
   isDeleteWord,
+  isRecentRecoveryAuth,
   loginSchema,
   mfaCodeSchema,
   passwordStrength,
@@ -115,5 +116,24 @@ describe("account deletion", () => {
     expect(isDeleteWord("delete me")).toBe(false);
     expect(issues(deleteAccountSchema.safeParse({ confirmation: "yes", deleteBusinesses: false }))).toMatchObject({ confirmation: "confirmationMismatch" });
     expect(deleteAccountSchema.safeParse({ confirmation: "delete", password: "x", deleteBusinesses: "on" }).data?.deleteBusinesses).toBe(true);
+  });
+});
+
+describe("isRecentRecoveryAuth (password reset without the current password)", () => {
+  const now = 1_800_000_000;
+  it("accepts a session opened from the recovery email within the hour", () => {
+    expect(isRecentRecoveryAuth([{ method: "otp", timestamp: now - 120 }], now)).toBe(true);
+    expect(isRecentRecoveryAuth([{ method: "recovery", timestamp: now - 3500 }], now)).toBe(true);
+    // After the second factor the recovery entry is still there.
+    expect(isRecentRecoveryAuth([{ method: "totp", timestamp: now - 10 }, { method: "otp", timestamp: now - 60 }], now)).toBe(true);
+  });
+  it("refuses ordinary sign-in sessions, old links and malformed claims", () => {
+    expect(isRecentRecoveryAuth([{ method: "password", timestamp: now - 10 }], now)).toBe(false);
+    expect(isRecentRecoveryAuth([{ method: "oauth", timestamp: now - 10 }], now)).toBe(false);
+    expect(isRecentRecoveryAuth([{ method: "otp", timestamp: now - 3700 }], now)).toBe(false);
+    expect(isRecentRecoveryAuth([{ method: "otp", timestamp: "x" }], now)).toBe(false);
+    expect(isRecentRecoveryAuth(undefined, now)).toBe(false);
+    expect(isRecentRecoveryAuth("otp", now)).toBe(false);
+    expect(isRecentRecoveryAuth([null], now)).toBe(false);
   });
 });

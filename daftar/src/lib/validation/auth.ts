@@ -111,6 +111,32 @@ export function safeNext(raw: unknown, fallback = "/app/dashboard"): string {
   }
 }
 
+/** How long after following a recovery link the password can be set without the current one. */
+export const RECOVERY_SESSION_MAX_AGE_SECONDS = 60 * 60;
+
+/** Authentication methods that prove control of the mailbox (the recovery email's token_hash or PKCE link). */
+const RECOVERY_METHODS = new Set(["otp", "recovery", "magiclink"]);
+
+/**
+ * Whether a session's `amr` claim (Supabase: [{ method, timestamp }]) shows that it was opened from an email
+ * link recently. Only such sessions may set a new password without the current one; a session from a normal
+ * password or OAuth sign-in must use the change-password form, which asks for the current password.
+ */
+export function isRecentRecoveryAuth(amr: unknown, nowSeconds: number = Math.floor(Date.now() / 1000)): boolean {
+  if (!Array.isArray(amr)) return false;
+  return amr.some((entry) => {
+    if (typeof entry !== "object" || entry === null) return false;
+    const { method, timestamp } = entry as { method?: unknown; timestamp?: unknown };
+    return (
+      typeof method === "string" &&
+      RECOVERY_METHODS.has(method) &&
+      typeof timestamp === "number" &&
+      timestamp <= nowSeconds + 60 &&
+      nowSeconds - timestamp <= RECOVERY_SESSION_MAX_AGE_SECONDS
+    );
+  });
+}
+
 export interface PasswordStrength {
   /** 0 = empty, 1 = weak, 2 = fair, 3 = good, 4 = strong */
   score: 0 | 1 | 2 | 3 | 4;
