@@ -1,6 +1,10 @@
 "use client";
 
-import { Toaster as Sonner } from "sonner";
+import dynamic from "next/dynamic";
+
+// Loaded after hydration: no page shows a toast before the user does something, and pages that never toast
+// (the marketing site) no longer download the library up front.
+const Sonner = dynamic(() => import("sonner").then((m) => m.Toaster), { ssr: false });
 
 export function Toaster({ dir }: { dir: "rtl" | "ltr" }) {
   return (

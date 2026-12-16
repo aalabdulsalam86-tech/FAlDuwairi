@@ -101,21 +101,38 @@ The mobile project runs the language switch, mobile navigation, sign-in form and
 
 ## Lighthouse (local production build)
 
-Lighthouse 12.8.2, mobile profile, run 2026-12-15 against `next start` on the test container (not a CDN). The scores are medians of three runs per page. Simulated throttling is the Lighthouse default; it replays everything that loaded before the first paint (fonts and scripts) on a slow 4G model.
+Lighthouse 12.8.2, mobile profile, against `next start` on the test container (not a CDN), with nothing else running.
+Each cell is three runs per page. Two throttling methods:
 
-| Page | Performance (simulated) | LCP (simulated) | Performance (DevTools throttling) | LCP (DevTools) | TBT (DevTools) | CLS | Accessibility | Best practices | SEO |
+- **Simulated** (the Lighthouse and PageSpeed Insights default) replays everything that loaded before the first
+  paint on a slow 4G model. On localhost that is every font and script, so it is pessimistic.
+- **DevTools** applies slow 4G and a 4x slower CPU to the real page load.
+
+Latest (2026-12-16, after the changes listed below):
+
+| Page | Performance, simulated (median) | LCP, simulated | Performance, DevTools | LCP, DevTools | TBT, DevTools | CLS | Accessibility | Best practices | SEO |
 |---|---|---|---|---|---|---|---|---|---|
-| `/` | 76–79 | 4.6–4.8 s | 89 | 2.1 s | ~350 ms | 0.003 | 100 | 100 | 100 |
-| `/login` | 86 | 4.1 s | 90–96 | 1.9–2.6 s | 160–190 ms | 0 | 100 | 96 | 63 (deliberately `noindex`) |
-| `/pricing` | 84–86 | 3.6–4.4 s | not measured | | | 0 | 98 | 100 | 100 |
+| `/` | 83 | 3.7 s | 91–92 | 2.0 s | ~305 ms | 0 | 100 | 100 | 100 |
+| `/login` | 90 | 3.3 s | 95 | 1.8 s | ~215 ms | 0 | 100 | 96 | 63 (deliberately `noindex`) |
+| `/pricing` | 89 | 3.4 s | 91–93 | 1.9 s | ~305 ms | 0 | 98 | 100 | 100 |
 
-The performance target (above 90 on mobile) is not met under simulated throttling. Under DevTools throttling, LCP is within 2.5 s, but the home page's blocking time from hydrating the landing page is too high. Already done:
-- Each page sends the browser only the message namespaces its area uses. The home page HTML went from 422 KB to 270 KB, and the login page to 57 KB.
+Before the changes (2026-12-15), simulated scores were 79, 86 and 86, with LCP 3.6–4.8 s.
 
-Next steps:
-- Smaller font payload (four weights of IBM Plex Sans Arabic in two subsets, about 244 KB in all).
-- Less client JavaScript on the landing page.
-- Measure on the production domain.
+Changes made:
+- Each page sends only the message namespaces its area uses. The home page HTML went from 422 KB to 270 KB.
+- Fonts went from 244 KB to 150 KB:
+  - Inter supplies Latin text in both languages, so IBM Plex Sans Arabic's Latin files are not downloaded.
+  - Only Plex's Arabic subset is preloaded.
+  - Plex weight 600 was dropped: Arabic semibold text renders at 700.
+- The toast library loads after the page is interactive.
+
+Tried without effect:
+- Splitting hydration with Suspense boundaries.
+- A custom Arabic font subset (only about 10% smaller).
+
+The target is met under DevTools throttling. It is not yet met under simulated throttling on `/` and `/pricing`. What remains is about 250–300 ms of blocking time from hydrating the landing and pricing pages, which have about 1,200 elements, a third of them icon SVG parts. Fewer or CSS-drawn icons would reduce it, but that is a design change.
+
+Re-measure on the production domain with `scripts/lighthouse.sh`. A CDN, HTTP/2 and Brotli change the picture, so production numbers are the ones that count.
 
 ## Known gaps
 

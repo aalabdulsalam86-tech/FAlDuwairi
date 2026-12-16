@@ -14,3 +14,4 @@ supabase/.temp/
 supabase/.branches/
 .vercel
 .DS_Store
+lighthouse-reports/
