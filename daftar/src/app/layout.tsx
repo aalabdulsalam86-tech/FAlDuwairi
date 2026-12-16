@@ -11,8 +11,10 @@ import "./globals.css";
 import "@/i18n/types";
 
 const plexArabic = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700"],
+  // Only the Arabic files are preloaded; Latin text uses Inter (see --font-sans in globals.css).
+  subsets: ["arabic"],
+  // No 600: Arabic text marked semibold uses 700 (one font file fewer); Inter is variable and keeps 600 for Latin.
+  weight: ["400", "500", "700"],
   variable: "--font-plex-arabic",
   display: "swap",
 });
