@@ -44,3 +44,19 @@ All notable changes to Daftar. Dates are in Kuwait time.
 - Removed `exceljs` (vulnerable dependencies) in favour of a small tested XLSX writer; `npm audit` reports 0 issues.
 - Pro plan no longer lists custom permissions and the extended activity log (not built yet).
 - Storefront became a Business/Pro plan feature.
+
+### Go-live hardening
+- Internal security review (docs/SECURITY_REVIEW.md). Fixed:
+  - the app's database role can write only the profile, business and membership columns users may change;
+  - a password reset now needs a recent recovery sign-in;
+  - email bodies with tokens are no longer printed in production logs;
+  - the business seed function is no longer callable by users;
+  - communication log entries are validated.
+- Restore drill script and data fingerprint (`scripts/restore-data.sh`, `scripts/db-fingerprint.sql`); the documented
+  restore procedure was corrected after the drill showed it failed without superuser rights.
+- Lighter pages:
+  - Arabic font limited to the Arabic subset and three weights, so the fonts are 150 KB instead of 244 KB;
+  - toasts load after the page is interactive;
+  - `scripts/lighthouse.sh` measures the main pages.
+- `npm run check:integrations` checks a live Sentry DSN, email DNS records and a real email send.
+- Privacy and terms drafts corrected against what the software does; `docs/LEGAL_REVIEW.md` for the lawyer.

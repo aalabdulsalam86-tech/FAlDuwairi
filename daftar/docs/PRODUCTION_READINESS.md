@@ -22,12 +22,14 @@ against a simulated provider; **Needs credentials** = code path exists but was n
 
 ## Before inviting the first paying customer (owner actions)
 
-- [ ] Legal review of `/privacy` and `/terms` by a Kuwaiti lawyer (pages are marked as drafts); fill in the real company
-      name, address, commercial licence and sub-processors list.
+- [ ] Legal review of `/privacy` and `/terms` by a Kuwaiti lawyer (pages are marked as drafts). Give the lawyer
+      `docs/LEGAL_REVIEW.md`: the blanks to fill, how the software handles data, and the open questions.
 - [ ] Commercial licence and a MyFatoorah (or Tap) merchant account in the company's name.
 - [ ] Complete and verify the MyFatoorah adapter in its test environment (KNET + cards), including webhook signature
       verification and refunds; then a supervised first live payment.
-- [ ] Domain, email sending domain (SPF/DKIM/DMARC), support inbox.
+- [ ] Domain, email sending domain (SPF/DKIM/DMARC), support inbox: steps in DEPLOYMENT.md section 5, then
+      `npm run check:integrations -- email-dns <domain>` and `email-send <address>`.
+- [ ] Sentry project (EU region), DSN in Vercel, then `npm run check:integrations -- sentry`.
 - [ ] Decide final prices (the seeded prices are the ones in the brief) and whether VAT/e-invoicing applies.
 - [ ] Supabase Pro + Vercel Pro accounts in the company's name; enable 2FA on both, GitHub and the registrar.
 
@@ -39,11 +41,15 @@ against a simulated provider; **Needs credentials** = code path exists but was n
       email templates set, SMTP configured, email rate limit raised.
 - [ ] All secrets generated fresh for production; `BILLING_SANDBOX_ALLOWED=false`; preview deployments use a separate
       Supabase project.
-- [ ] Restore drill done once (BACKUP_RESTORE.md); weekly encrypted `pg_dump` scheduled outside Supabase.
+- [ ] Restore drill on production-like data (BACKUP_RESTORE.md); weekly encrypted `pg_dump` scheduled outside
+      Supabase. The drill passed locally on 2026-12-16 (`scripts/restore-data.sh`, identical fingerprint); files in
+      Storage were not part of it.
 - [ ] Platform admin account with 2FA; `/admin/health` shows all four cron jobs running.
 - [ ] Lighthouse mobile on `/`, `/pricing`, `/login`, `/app/dashboard` (targets: Performance > 90, LCP < 2.5 s,
-      INP < 200 ms, CLS < 0.1); measure on the production domain, not locally.
-- [ ] External penetration test or at least an independent security review of auth, RLS and webhooks.
+      INP < 200 ms, CLS < 0.1); measure on the production domain with `scripts/lighthouse.sh https://<domain>`.
+      Local results are in TESTING.md.
+- [ ] External penetration test. An internal review was done (SECURITY_REVIEW.md); fix or accept its open findings
+      first.
 - [ ] Uptime check on `/api/health` (200 when the database is reachable) and alerting on failed cron runs.
 
 ## Smoke test after each production deploy (10 minutes)

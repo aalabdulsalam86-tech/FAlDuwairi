@@ -22,7 +22,8 @@
     "db:migrate": "supabase migration up --include-all",
     "demo:generate": "tsx --conditions=react-server --env-file=.env.local scripts/demo-generate.ts",
     "check": "npm run lint && npm run typecheck && npm run test",
-    "env:local": "node scripts/local-env.mjs"
+    "env:local": "node scripts/local-env.mjs",
+    "check:integrations": "tsx --conditions=react-server --env-file=.env.local scripts/check-integrations.ts"
   },
   "dependencies": {
     "@date-fns/tz": "1.5.0",
