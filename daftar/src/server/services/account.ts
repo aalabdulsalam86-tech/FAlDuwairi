@@ -24,6 +24,7 @@ import {
   deleteAccountSchema,
   emailKey,
   emailOnlySchema,
+  isRecentRecoveryAuth,
   loginSchema,
   mfaCodeSchema,
   registerSchema,
@@ -209,11 +210,25 @@ export async function sendPasswordReset(raw: unknown): Promise<null> {
   return null;
 }
 
+/**
+ * Whether this request's session was opened from a password recovery (or other email) link within the last hour,
+ * read from the verified JWT's `amr` claim. Ordinary sign-in sessions must change the password with the current one.
+ */
+export async function isPasswordRecoverySession(): Promise<boolean> {
+  const supabase = await supabaseServer();
+  const { data, error } = await supabase.auth.getClaims();
+  if (error || !data?.claims) return false;
+  return isRecentRecoveryAuth((data.claims as { amr?: unknown }).amr);
+}
+
 /** Sets a new password after the recovery link signed the user in. Other sessions are signed out. */
 export async function completePasswordReset(raw: unknown): Promise<{ redirectTo: string }> {
   const state = await getSessionState();
   if (!state) throw new FlowError("session_missing");
   if (state.mfaRequired) throw new FlowError("reauth_required");
+  // Without this, any signed-in session (a borrowed device, a stolen cookie) could replace the password here
+  // without knowing the current one, bypassing the check in changePassword().
+  if (!(await isPasswordRecoverySession())) throw new FlowError("session_missing");
   const input = parseInput(resetPasswordSchema, raw);
   await rateLimit(`reset:update:${state.user.id}`, 10, 3600);
   const supabase = await supabaseServer();
