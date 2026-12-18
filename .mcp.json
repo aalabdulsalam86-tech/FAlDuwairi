@@ -3,6 +3,15 @@
     "context7": {
       "type": "http",
       "url": "https://mcp.context7.com/mcp?client=claude-code-plugin"
+    },
+    "claude-flow": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "ruflo@3.88.0",
+        "mcp",
+        "start"
+      ]
     }
   }
 }
