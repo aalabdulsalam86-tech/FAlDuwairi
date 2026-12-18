@@ -26,3 +26,6 @@ When using it here: keep Tajawal and RTL, keep the existing brand colours (navy 
 
 ## ui-ux-pro-max
 `.claude/skills/` holds the seven skills of the ui-ux-pro-max plugin v2.15.0 (github.com/nextlevelbuilder/ui-ux-pro-max-skill, MIT): `ui-ux-pro-max`, `design`, `design-system`, `ui-styling`, `brand`, `banner-design`, `slides`. Same rule as taste-skill: its palette, font and style suggestions never replace the design system above (Tajawal, RTL, navy and gold on light). Its shadcn/Tailwind advice does not apply to this no-build static site.
+
+## Superpowers and context7
+`.claude/skills/` also holds the 15 skills of Superpowers v7.1.0 (github.com/obra/superpowers, MIT), from `brainstorming` to `writing-skills`. Their `superpowers:` name prefixes were removed so the references between them resolve as project skills. The plugin's session-start hook was not copied; open `using-superpowers` to start. `.mcp.json` adds the context7 documentation server (mcp.context7.com), which asks you to sign in to Context7 the first time.
