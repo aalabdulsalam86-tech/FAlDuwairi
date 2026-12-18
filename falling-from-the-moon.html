@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Falling from the Moon</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b1424;overflow:hidden;
+    font-family:"Helvetica Neue",Arial,system-ui,sans-serif}
+  #stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    overflow:hidden;background:linear-gradient(#3f9cf2 0%,#7cc0fa 55%,#cfeaff 100%);--u:8px}
+  #stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+  .ov{position:absolute;pointer-events:none;will-change:transform,opacity}
+  #chip{left:31%;top:46%;transform:translate(-50%,-50%);background:#fff;color:#1b2333;
+    font-weight:700;font-size:calc(var(--u)*2.3);padding:calc(var(--u)*.9) calc(var(--u)*1.6);
+    border-radius:999px;box-shadow:0 calc(var(--u)*.4) calc(var(--u)*1.2) rgba(0,0,0,.2);white-space:nowrap}
+  #chip b{color:#2f7de1}
+  #pill{left:0;top:0;background:#e8372f;color:#fff;font-weight:800;font-size:calc(var(--u)*2.4);
+    padding:calc(var(--u)*.7) calc(var(--u)*1.5);border-radius:999px;white-space:nowrap;
+    font-variant-numeric:tabular-nums;box-shadow:0 calc(var(--u)*.4) calc(var(--u)*1) rgba(120,0,0,.3)}
+  #caption{left:6%;right:6%;top:9%;text-align:center;color:#fff;font-weight:900;
+    font-size:calc(var(--u)*4.4);line-height:1.25;
+    text-shadow:0 0 calc(var(--u)*.3) #000,0 calc(var(--u)*.35) 0 #000,0 calc(var(--u)*.35) calc(var(--u)*.8) rgba(0,0,0,.5)}
+  #caption .box{display:inline-block;background:#2f7de1;padding:0 calc(var(--u)*.9);
+    border-radius:calc(var(--u)*.8);text-shadow:none;box-shadow:0 calc(var(--u)*.35) 0 #0f3f86}
+  #bar{left:0;right:0;bottom:0;height:12%;background:rgba(10,20,40,.88);color:#fff;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;gap:calc(var(--u)*.4)}
+  #bar .t1{font-weight:800;font-size:calc(var(--u)*3)}
+  #bar .t2{font-weight:500;font-size:calc(var(--u)*2);color:#ffb26b}
+  #flash{inset:0;background:#fff;opacity:0}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="chip" class="ov">Distance · <b>384,000 km</b></div>
+  <div id="pill" class="ov">0.0 days</div>
+  <div id="caption" class="ov">You'd hit the Earth in just <span class="box">4.8</span> days.</div>
+  <div id="flash" class="ov"></div>
+  <div id="bar" class="ov"><div class="t1">Falling from the Moon</div><div class="t2">with Claude Code</div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+  const LOOP = 7;
+  const q = new URLSearchParams(location.search);
+  const fixedT = q.has('t') ? parseFloat(q.get('t')) : null;   // ?t=1.8 freezes a frame
+
+  const $ = id => document.getElementById(id);
+  const stage = $('stage'), chip = $('chip'), pill = $('pill'), caption = $('caption'), flash = $('flash');
+
+  // ---------- renderer / scene ----------
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  stage.prepend(renderer.domElement);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(55, 9 / 16, 0.1, 400);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x7d93b0, 0.8));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.85);
+  sun.position.set(6, 9, 7); scene.add(sun);
+
+  function resize() {
+    const H = Math.min(innerHeight, innerWidth * 16 / 9), W = H * 9 / 16;
+    stage.style.width = W + 'px'; stage.style.height = H + 'px';
+    stage.style.setProperty('--u', (H / 100) + 'px');
+    renderer.setSize(W, H, false);
+  }
+  addEventListener('resize', resize); resize();
+
+  // ---------- helpers ----------
+  const mat = (color, extra = {}) => new THREE.MeshStandardMaterial(
+    Object.assign({ color, flatShading: true, roughness: 0.92, metalness: 0 }, extra));
+  const hash = (x, y, z) => { const s = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return s - Math.floor(s); };
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const easeOutBack = x => 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2);
+
+  function lowPolySphere(r, detail, jitter) {
+    const g = new THREE.IcosahedronGeometry(r, detail), p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+      const k = 1 + (hash(+x.toFixed(3), +y.toFixed(3), +z.toFixed(3)) - 0.5) * jitter;
+      p.setXYZ(i, x * k, y * k, z * k);
+    }
+    g.computeVertexNormals();
+    return g;
+  }
+  function colorFaces(g, fn) {
+    const p = g.attributes.position, cols = new Float32Array(p.count * 3), c = new THREE.Color();
+    for (let i = 0; i < p.count; i += 3) {
+      const v = new THREE.Vector3(
+        (p.getX(i) + p.getX(i + 1) + p.getX(i + 2)) / 3,
+        (p.getY(i) + p.getY(i + 1) + p.getY(i + 2)) / 3,
+        (p.getZ(i) + p.getZ(i + 1) + p.getZ(i + 2)) / 3);
+      fn(v, c);
+      for (let j = 0; j < 3; j++) cols.set([c.r, c.g, c.b], (i + j) * 3);
+    }
+    g.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+    return g;
+  }
+  const vcMat = () => mat(0xffffff, { vertexColors: true });
+
+  function makeMoon(r) {
+    const g = colorFaces(lowPolySphere(r, 2, 0.09), (v, c) => {
+      const h = hash(+(v.x / r).toFixed(2), +(v.y / r).toFixed(2), +(v.z / r).toFixed(2));
+      c.set(h < 0.16 ? 0x5c6069 : 0x858993).offsetHSL(0, 0, (h - 0.5) * 0.06);
+    });
+    return new THREE.Mesh(g, vcMat());
+  }
+  function makeEarth(r) {
+    const grp = new THREE.Group();
+    const g = colorFaces(lowPolySphere(r, 2, 0.03), (v, c) => {
+      const n = v.clone().normalize();
+      const k = Math.sin(3.1 * n.x + 1.3) * Math.sin(2.7 * n.y + 0.4) + 0.7 * Math.sin(5.3 * n.z + 2.1) * Math.sin(4.1 * n.x);
+      if (Math.abs(n.y) > 0.88) c.set(0xf4f8ff);
+      else if (k > -0.12) c.set(0x4cbc4c).offsetHSL(0, 0, (hash(n.x, n.y, n.z) - 0.5) * 0.08);
+      else c.set(0x2f8de6);
+    });
+    grp.add(new THREE.Mesh(g, vcMat()));
+    grp.add(new THREE.Mesh(new THREE.IcosahedronGeometry(r * 1.07, 2),
+      new THREE.MeshBasicMaterial({ color: 0xbfe4ff, transparent: true, opacity: 0.28, side: THREE.BackSide })));
+    return grp;
+  }
+  function makeCloud(s) {
+    const g = new THREE.Group(), m = mat(0xffffff, { roughness: 1 });
+    [[0, 0, 0, 1], [0.95, -0.15, 0.1, 0.75], [-0.95, -0.2, 0, 0.7], [0.35, 0.5, -0.1, 0.72]].forEach(([x, y, z, r]) => {
+      const b = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), m); b.position.set(x, y, z); g.add(b);
+    });
+    g.scale.setScalar(s);
+    return g;
+  }
+  function makeGuy() {
+    const g = new THREE.Group();
+    const orange = mat(0xff7a18), dark = mat(0xe0620a), skin = mat(0xf2bf96), hair = mat(0x4a2c1a), boot = mat(0x2d2f36), eye = mat(0x111111);
+    const box = (w, h, d, m) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+    const torso = box(0.62, 0.78, 0.38, orange); torso.position.y = 1.06; g.add(torso);
+    const belt = box(0.64, 0.08, 0.4, dark); belt.position.y = 0.7; g.add(belt);
+    const head = new THREE.Mesh(new THREE.IcosahedronGeometry(0.28, 1), skin); head.position.y = 1.7; g.add(head);
+    const hr = box(0.5, 0.14, 0.5, hair); hr.position.set(0, 1.92, -0.03); g.add(hr);
+    [-0.1, 0.1].forEach(x => { const e = box(0.06, 0.08, 0.04, eye); e.position.set(x, 1.73, 0.26); g.add(e); });
+    const limb = (x, y, len, w, m, footM) => {
+      const piv = new THREE.Group(); piv.position.set(x, y, 0);
+      const l = box(w, len, w * 1.1, m); l.position.y = -len / 2; piv.add(l);
+      if (footM) { const f = box(w * 1.05, 0.12, w * 1.6, footM); f.position.set(0, -len + 0.02, 0.07); piv.add(f); }
+      g.add(piv); return piv;
+    };
+    g.userData = {
+      legL: limb(-0.16, 0.7, 0.66, 0.22, dark, boot), legR: limb(0.16, 0.7, 0.66, 0.22, dark, boot),
+      armL: limb(-0.41, 1.4, 0.62, 0.17, orange, null), armR: limb(0.41, 1.4, 0.62, 0.17, orange, null),
+    };
+    return g;
+  }
+  function pose(guy, walk, flail, time) {
+    const u = guy.userData;
+    const s = Math.sin(walk);
+    u.legL.rotation.x = s * 0.7; u.legR.rotation.x = -s * 0.7;
+    const up = flail * Math.PI * 0.85;
+    u.armL.rotation.x = -s * 0.6 * (1 - flail);
+    u.armR.rotation.x = s * 0.6 * (1 - flail);
+    u.armL.rotation.z = -up - flail * 0.35 * Math.sin(time * 22);
+    u.armR.rotation.z = up + flail * 0.35 * Math.sin(time * 22 + 1.5);
+    if (flail > 0) { u.legL.rotation.x += flail * 0.5 * Math.sin(time * 18); u.legR.rotation.x -= flail * 0.5 * Math.sin(time * 18); }
+  }
+
+  // ---------- shot 1: stepping off the Moon ----------
+  const shot1 = new THREE.Group(); scene.add(shot1);
+  const R1 = 3.2;
+  const moon1 = makeMoon(R1); moon1.position.set(0, -R1, 0); shot1.add(moon1);
+  const earth1 = makeEarth(5.5); earth1.position.set(6, -21, -22); shot1.add(earth1);
+  const guy1 = makeGuy(); shot1.add(guy1);
+  [[-6, 2, -14, 1.6], [10, 3, -18, 2.2], [9, -10, -16, 1.8], [-9, -6, -12, 1.5]].forEach(([x, y, z, s]) => {
+    const c = makeCloud(s); c.position.set(x, y, z); shot1.add(c);
+  });
+
+  // ---------- shot 2: the wide view ----------
+  const shot2 = new THREE.Group(); scene.add(shot2);
+  const moon2 = makeMoon(2.4); moon2.position.set(0, 10.5, 0); shot2.add(moon2);
+  const earth2 = makeEarth(3.6); earth2.position.set(0, -10.5, 0); shot2.add(earth2);
+  const guy2 = makeGuy(); guy2.scale.setScalar(0.8); shot2.add(guy2);
+  const Y0 = 8.0, Y1 = -6.8, LX = -3.4;
+  const dashM = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  for (let y = Y0; y > Y1; y -= 0.7) {
+    const d = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.38, 0.09), dashM); d.position.set(LX, y - 0.19, 0); shot2.add(d);
+  }
+  [Y0, Y1].forEach(y => { const t = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.09, 0.09), dashM); t.position.set(LX, y, 0); shot2.add(t); });
+  const streaks = [];
+  const streakM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8 });
+  [-0.35, 0, 0.35].forEach((x, i) => {
+    const s = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1, 0.06), streakM); s.userData.x = x; s.userData.i = i; shot2.add(s); streaks.push(s);
+  });
+  [[-6.5, 4, -6, 1.5], [6, -2, -8, 1.8], [-5.5, -8, -4, 1.4], [5.5, 9, -10, 1.6]].forEach(([x, y, z, s]) => {
+    const c = makeCloud(s); c.position.set(x, y, z); shot2.add(c);
+  });
+
+  // ---------- shot 3: the splash ----------
+  const shot3 = new THREE.Group(); scene.add(shot3);
+  const sea = new THREE.PlaneGeometry(80, 80, 36, 36).toNonIndexed(); sea.rotateX(-Math.PI / 2);
+  colorFaces(sea, (v, c) => c.set(0x1f86e0).offsetHSL(0, 0, (hash(+v.x.toFixed(2), 0, +v.z.toFixed(2)) - 0.5) * 0.07));
+  const seaMesh = new THREE.Mesh(sea, mat(0xffffff, { vertexColors: true, roughness: 0.6 })); shot3.add(seaMesh);
+  const seaBase = Float32Array.from(sea.attributes.position.array);
+  const guy3 = makeGuy(); guy3.scale.setScalar(0.85); shot3.add(guy3);
+  const dropM = [mat(0xffffff), mat(0xbfe6ff), mat(0x8fd0ff)];
+  const drops = [];
+  for (let i = 0; i < 80; i++) {
+    const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.12 + hash(i, 1, 2) * 0.2, 0), dropM[i % 3]);
+    const a = hash(i, 3, 4) * Math.PI * 2, sp = 1 + hash(i, 5, 6) * 3.4;
+    m.userData.v = new THREE.Vector3(Math.cos(a) * sp, 6 + hash(i, 7, 8) * 7, Math.sin(a) * sp);
+    shot3.add(m); drops.push(m);
+  }
+  const columnM = new THREE.MeshStandardMaterial({ color: 0xe8f6ff, flatShading: true, transparent: true, opacity: 0.9, side: THREE.DoubleSide });
+  const column = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 1.3, 1, 9, 1, true), columnM); shot3.add(column);
+  const rings = [0, 0.25].map(delay => {
+    const r = new THREE.Mesh(new THREE.TorusGeometry(1, 0.09, 4, 18),
+      new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true }));
+    r.rotation.x = Math.PI / 2; r.userData.delay = delay; shot3.add(r); return r;
+  });
+  [[-7, 6, -20, 2.4], [8, 8, -26, 3], [0, 10, -40, 3.4]].forEach(([x, y, z, s]) => {
+    const c = makeCloud(s); c.position.set(x, y, z); shot3.add(c);
+  });
+
+  const seaHeight = (x, z, t) => 0.16 * Math.sin(x * 0.7 + t * 1.6) + 0.13 * Math.sin(z * 0.9 - t * 1.3) + 0.08 * Math.sin((x + z) * 1.3 + t * 2);
+
+  // ---------- timeline ----------
+  const tmp = new THREE.Vector3();
+  function frame(t) {
+    const s1 = t < 1, s2 = t >= 1 && t < 2.5, s3 = t >= 2.5;
+    shot1.visible = s1; shot2.visible = s2; shot3.visible = s3;
+    scene.fog = s3 ? new THREE.Fog(0xcfeaff, 18, 60) : null;
+
+    chip.style.opacity = s2 ? 1 : 0;
+    pill.style.opacity = s2 ? 1 : 0;
+
+    if (s1) {
+      camera.fov = 55;
+      const WALK_END = 0.55;
+      let x, y, rot, flail = 0;
+      if (t < WALK_END) {
+        const th = 0.3 + (t / WALK_END) * 0.58;
+        x = R1 * Math.sin(th); y = -R1 + R1 * Math.cos(th); rot = -th;
+        pose(guy1, t * 15, 0, t);
+      } else {
+        const th = 0.88, tau = t - WALK_END;
+        x = R1 * Math.sin(th) + 2.2 * tau; y = -R1 + R1 * Math.cos(th) + 1.0 * tau - 12 * tau * tau;
+        rot = -th - 1.6 * tau; flail = clamp(tau / 0.2);
+        pose(guy1, WALK_END * 15, flail, t);
+      }
+      guy1.position.set(x, y, 0); guy1.rotation.set(0, 0.35, rot);
+      earth1.rotation.y = t * 0.15;
+      camera.position.set(4.5, 1.6 + Math.min(0, y) * 0.4, 12.5);
+      camera.lookAt(1.8, -3.2 + Math.min(0, y) * 0.5, 0);
+    }
+
+    if (s2) {
+      camera.fov = 55;
+      const u = (t - 1) / 1.5, p = u * u;
+      const y = Y0 - (Y0 - Y1) * p;
+      guy2.position.set(0, y, 0);
+      guy2.rotation.set(0, 0.5, u * 3.5);
+      pose(guy2, 0, 1, t);
+      moon2.rotation.y = t * 0.2; earth2.rotation.y = t * 0.3;
+      const speed = 2 * u; // relative speed
+      streaks.forEach(s => {
+        const len = 0.2 + speed * 2.4;
+        s.scale.y = len;
+        s.position.set(s.userData.x, y + 0.9 + len / 2 + (s.userData.i % 2) * 0.3, -0.2);
+        s.visible = u > 0.08;
+      });
+      camera.position.set(0, 0.6, 30); camera.lookAt(0, 0.6, 0);
+      camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+      const days = 4.8 * u;
+      pill.textContent = days.toFixed(1) + ' days';
+      tmp.set(0, y + 0.4, 0).project(camera);
+      const sx = (tmp.x * 0.5 + 0.5) * 100, sy = (-tmp.y * 0.5 + 0.5) * 100;
+      pill.style.left = (sx + 7) + '%'; pill.style.top = clamp(sy, 18, 80) + '%';
+      pill.style.transform = 'translateY(-50%) scale(' + (1 + 0.12 * u) + ')';
+    }
+
+    if (s3) {
+      camera.fov = 52;
+      const tau = t - 2.5;
+      const pos = sea.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const bx = seaBase[i * 3], bz = seaBase[i * 3 + 2];
+        const dist = Math.hypot(bx, bz);
+        const wave = tau < 3 ? 0.5 * Math.sin(dist * 2.2 - tau * 9) * Math.exp(-dist * 0.35) * Math.exp(-tau * 1.2) * (dist < tau * 4.5 ? 1 : 0) : 0;
+        pos.setY(i, seaHeight(bx, bz, t) + wave);
+      }
+      pos.needsUpdate = true; sea.computeVertexNormals();
+
+      const G = -15;
+      drops.forEach(d => {
+        const v = d.userData.v;
+        const y = v.y * tau + 0.5 * G * tau * tau;
+        d.visible = y > -0.2 && tau < 2.2;
+        d.position.set(v.x * tau, y, v.z * tau);
+        d.rotation.set(tau * 5, tau * 3, 0);
+      });
+      const h = tau < 0.9 ? 4.6 * Math.sin(Math.PI * tau / 0.9) : 0;
+      column.visible = h > 0.05; column.scale.set(1 + tau * 0.6, h, 1 + tau * 0.6); column.position.y = h / 2;
+      columnM.opacity = 0.9 * (1 - tau / 0.9);
+      rings.forEach(r => {
+        const k = tau - r.userData.delay;
+        r.visible = k > 0 && k < 2.2;
+        r.scale.setScalar(1 + k * 3.2); r.position.y = 0.12; r.material.opacity = clamp(1 - k / 2.2) * 0.85;
+      });
+
+      // he pops back up and waves
+      const pop = clamp((tau - 1.6) / 0.6);
+      guy3.visible = tau > 1.6;
+      guy3.position.set(0.4, -1.55 + 1.05 * easeOutBack(pop) + 0.08 * Math.sin(t * 3), 0.6);
+      guy3.rotation.set(0, -0.25, 0.06 * Math.sin(t * 2.2));
+      pose(guy3, 0, 0, t);
+      guy3.userData.armR.rotation.z = 2.6 + 0.4 * Math.sin(t * 9);
+      guy3.userData.armL.rotation.z = -0.4;
+
+      const shake = tau < 0.5 ? (1 - tau / 0.5) * 0.25 : 0;
+      camera.position.set(Math.sin(t * 90) * shake, 2.4 + Math.cos(t * 77) * shake, 11.5);
+      camera.lookAt(0, 1.8, 0);
+
+      const c = clamp((tau - 0.2) / 0.3);
+      caption.style.opacity = c;
+      caption.style.transform = 'scale(' + (c < 1 ? 0.6 + 0.4 * easeOutBack(c) : 1) + ')';
+      flash.style.opacity = tau < 0.14 ? 0.85 * (1 - tau / 0.14) : 0;
+    } else {
+      caption.style.opacity = 0; flash.style.opacity = 0;
+    }
+
+    if (s2) {
+      const k = clamp((t - 1) / 0.25);
+      chip.style.transform = 'translate(-50%,-50%) scale(' + (0.6 + 0.4 * easeOutBack(k)) + ')';
+    }
+
+    camera.updateProjectionMatrix();
+    renderer.render(scene, camera);
+  }
+
+  const start = performance.now();
+  (function loop() {
+    const t = fixedT !== null ? fixedT : ((performance.now() - start) / 1000) % LOOP;
+    frame(t);
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>
