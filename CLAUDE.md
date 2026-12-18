@@ -29,3 +29,6 @@ When using it here: keep Tajawal and RTL, keep the existing brand colours (navy 
 
 ## Superpowers and context7
 `.claude/skills/` also holds the 15 skills of Superpowers v7.1.0 (github.com/obra/superpowers, MIT), from `brainstorming` to `writing-skills`. Their `superpowers:` name prefixes were removed so the references between them resolve as project skills. The plugin's session-start hook was not copied; open `using-superpowers` to start. `.mcp.json` adds the context7 documentation server (mcp.context7.com), which asks you to sign in to Context7 the first time.
+
+## Ruflo
+Ruflo 3.88.0 (github.com/ruvnet/ruflo, MIT) was added with `npx ruflo@latest init --no-codex-detect --no-skills-sh`. It adds agents, commands and skills under `.claude/`, hooks and project plugins in `.claude/settings.json`, its runtime config in `.claude-flow/`, and the `claude-flow` MCP server in `.mcp.json`. Its local memory databases (`.swarm/`) and runtime data stay out of git. Same rule as the other skills: ruflo's agents never override the design system above, and this static site still has no build step.
