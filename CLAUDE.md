@@ -23,3 +23,6 @@ npx -y skills add leonxlnx/taste-skill --skill design-taste-frontend --agent cla
 ```
 
 When using it here: keep Tajawal and RTL, keep the existing brand colours (navy and gold on light), and treat its photo-sourcing and contact rules as not applicable (this is a school platform, not a company site).
+
+## ui-ux-pro-max
+`.claude/skills/` holds the seven skills of the ui-ux-pro-max plugin v2.15.0 (github.com/nextlevelbuilder/ui-ux-pro-max-skill, MIT): `ui-ux-pro-max`, `design`, `design-system`, `ui-styling`, `brand`, `banner-design`, `slides`. Same rule as taste-skill: its palette, font and style suggestions never replace the design system above (Tajawal, RTL, navy and gold on light). Its shadcn/Tailwind advice does not apply to this no-build static site.
