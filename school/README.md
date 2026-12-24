@@ -4,7 +4,7 @@
 school.html              ← الصفحة (تسجيل الدخول / التسجيل / إدخال الأسبوع / التحليل / الإدارة)
 school/worker.js         ← الخادم على Cloudflare (المصادقة + قاعدة البيانات)
 school/schema.sql        ← جداول قاعدة البيانات
-school/seed_students.sql ← الشعب الـ22 والطلاب الـ593 (العام 2026/2027)
+seed_students.sql        ← ملف خاص لا يُرفع إلى GitHub (أسماء الشعب والطلاب)
 school/migrate_staff_and_own_classes.sql ← قائمة معلمي المدرسة + شعب المعلمين من خارج المدرسة
 ```
 
@@ -17,7 +17,7 @@ school/migrate_staff_and_own_classes.sql ← قائمة معلمي المدرس�
 1. dash.cloudflare.com → **Workers & Pages → D1 SQL Database → Create** — سمّها `falduwairi-school`.
 2. افتح القاعدة → تبويب **Console**.
 3. الصق محتوى `schema.sql` بالكامل → **Execute**.
-4. الصق محتوى `seed_students.sql` بالكامل → **Execute**. (إن رفض الحجم، الصقه على دفعتين عند أي سطر يبدأ بـ `INSERT`.)
+4. الصق محتوى `seed_students.sql` من نسختك الخاصة (الملف غير موجود في المستودع حفاظاً على خصوصية الطلاب) → **Execute**. (إن رفض الحجم، الصقه على دفعتين عند أي سطر يبدأ بـ `INSERT`.)
 5. تحقق: `SELECT COUNT(*) FROM students;` → 593.
 
 ## ٢. نشر الـ Worker
